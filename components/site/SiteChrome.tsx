@@ -5,6 +5,8 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { normalizeRoutePath } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import AuthButton from "./AuthButton";
+import Analytics from "./Analytics";
+import PageEvents from "./PageEvents";
 
 // The site's shared chrome: a quiet dark bar (brand left, nav grouped next
 // to it, sign-in at the far right when it is configured) and a footer that
@@ -29,6 +31,9 @@ export function SiteHeader({
   return (
     <>
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      {/* measurement: the owner's analytics tags and page_view, on every page */}
+      <Analytics />
+      <PageEvents />
       <header className="site-header">
       <div className="container site-header-bar">
         <a className="brand" href="/">
@@ -79,7 +84,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <p className="footer-small">
           © {new Date().getFullYear()} {config.brandName}. Not affiliated with any record label,
-          artist or music platform.
+          artist or music platform. <a href="https://shipsite.ai">Made with ShipSite.ai</a>
         </p>
       </div>
     </footer>

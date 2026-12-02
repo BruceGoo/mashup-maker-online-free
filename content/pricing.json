@@ -1,6 +1,6 @@
 {
   "title": "Mashup maker pricing – Online Free",
-  "description": "Mix and download free in your browser. Pro is $9 a month for 60 cloud stem separations, WAV export and 12-minute songs, or $90 billed yearly. Cancel anytime.",
+  "description": "Mashup Maker Online Free pricing: mix and download free in your browser. Pro (60 separations, WAV export) is coming soon, not on sale yet.",
   "h1": "Mashup Maker pricing",
   "heroText": "One plan for trying the tool, one for people who mash up every week. The free path never asks for a card; Pro buys cloud quality and longer songs. Pick monthly or yearly — same features, the yearly one works out cheaper per month.",
   "ctas": [
@@ -95,7 +95,7 @@
           {
             "cells": [
               "Processing queue",
-              "Standard (on your device)",
+              "None — mixing runs in your browser",
               "Priority",
               "Priority"
             ],
@@ -109,13 +109,13 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Refunds, cancelling and payment, in plain terms. Secure checkout through Stripe. Cancel anytime."
+      "body": "Refunds, cancelling and payment, in plain terms — for when Pro launches. Pro is coming soon, not on sale yet, so there is nothing to pay today."
     }
   ],
   "faq": [
     {
       "question": "How do I cancel Pro?",
-      "answer": "Cancel any time from your account after checkout. Your plan stays active until the end of the period you paid for, then drops back to the [free path](/) automatically — your browser mixing and MP3 downloads keep working."
+      "answer": "Once Pro is on sale you can cancel any time from your account after checkout. Your plan stays active until the end of the period you paid for, then drops back to the [free path](/) automatically — your browser mixing and MP3 downloads keep working."
     },
     {
       "question": "Can I get a refund?",
@@ -123,7 +123,7 @@
     },
     {
       "question": "How do I pay?",
-      "answer": "Checkout runs through Stripe and takes major cards. Monthly Pro bills $9 on the same date each month; the yearly plan is one charge of $90 at signup and again every twelve months until you cancel."
+      "answer": "Not today — Pro is coming soon, not on sale yet. When it launches, checkout will run through Stripe and take major cards: monthly Pro bills $9 on the same date each month, and the yearly plan is one charge of $90 at signup and again every twelve months until you cancel."
     },
     {
       "question": "What happens when I use up my 60 separations?",

@@ -50,7 +50,7 @@
         },
         {
           "title": "Pro: stems for deeper edits",
-          "body": "Cloud separation splits a song into vocals and accompaniment, so you can drop the vocal entirely or build the mix from the instrumental — vocal-remover work comes free with every separation."
+          "body": "Cloud separation is Pro's paid step, coming soon: the song goes to the separation provider, which splits it into vocals and accompaniment. That step is sold, never given away free — $9 a month for 60 separations — and every separation includes the vocal-remover work."
         }
       ]
     },
@@ -63,7 +63,7 @@
   "faq": [
     {
       "question": "How is this different from other online mashup tools?",
-      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-04), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path."
+      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-02), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path."
     },
     {
       "question": "Can I use songs from YouTube?",

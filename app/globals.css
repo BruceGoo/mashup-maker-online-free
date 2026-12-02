@@ -268,7 +268,7 @@ img { max-width: 100%; display: block; }
   opacity: 0.45;
   cursor: not-allowed;
 }
-.btn[aria-disabled="true"]:hover { background: var(--accent); }
+.btn[aria-disabled="true"]:hover { background: var(--accent-line); opacity: 0.8; }
 .btn[aria-disabled="true"]:active { background: var(--accent); color: var(--on-accent); }
 .btn:focus-visible,
 a:focus-visible,
@@ -622,6 +622,9 @@ textarea:focus-visible,
 
 /* The hidden file inputs anchor to their own drop zone, never to the page. */
 .deck-drop{position:relative}
+/* The file input inside is visually hidden, so the drop area itself carries
+   the keyboard focus (the global input outline would draw on an opacity-0 box). */
+.deck-drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Quiet line under the tool card (Pro glimpse). */
 .tool-after{margin:12px 0 0;font-size:14px}

@@ -203,6 +203,7 @@ async function payCheckoutPost(request, env, url) {
   if (!plan) return jsonResponse({ error: "unknown_plan" }, 400);
   const session = await createCheckout(request, env, url, plan);
   if (!session?.url) return jsonResponse({ error: "checkout_failed" }, 502);
+  await workerEvent(env, "checkout_started", "/pricing/", { plan });
   return jsonResponse({ url: session.url, id: session.id });
 }
 
@@ -289,6 +290,17 @@ async function payWebhook(request, env) {
         .bind(email)
         .run();
     }
+  }
+  // The funnel's money events: the provider confirmed the charge, so the row
+  // is fact (checkout_completed and purchase on the completed session,
+  // refund when the charge comes back).
+  if (env.DB && (event.type === "checkout.session.completed" || event.type === "customer.subscription.created")) {
+    const usd = typeof obj.amount_total === "number" ? Math.round(obj.amount_total) / 100 : null;
+    await workerEvent(env, "checkout_completed", "/pricing/", { plan: obj.metadata?.plan ?? "pro", amount_usd: usd });
+    await workerEvent(env, "purchase", "/pricing/", { plan: obj.metadata?.plan ?? "pro", amount_usd: usd });
+  } else if (env.DB && event.type === "charge.refunded") {
+    const usd = typeof obj.amount_refunded === "number" ? Math.round(obj.amount_refunded) / 100 : null;
+    await workerEvent(env, "refund", "/pricing/", { plan: obj.metadata?.plan ?? "pro", amount_usd: usd });
   }
   return jsonResponse({ received: true });
 }
@@ -451,6 +463,104 @@ async function contact(request, env) {
   return jsonResponse({ ok: true });
 }
 
+// -------------------------------------------- client events (measurement) ---
+
+const EVENTS_ROUTE = "/api/_site/events";
+const EVENTS_LIMIT_PER_HOUR = 120;
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+// The payment funnel is the Worker's own record: only its checkout and
+// webhook code writes these (with "evs_" ids, after the provider confirmed
+// the charge), so the client route refuses them.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return "evt_" + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// Props are a few short scalars (a format, a duration, a reason code).
+// Anything long or structured is dropped, so what the visitor typed or
+// uploaded — file names included — never reaches the table.
+function cleanEventProps(value) {
+  const out = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, val] of Object.entries(value)) {
+    if (typeof key !== "string" || key.length === 0 || key.length > 40) continue;
+    if (typeof val === "number" && Number.isFinite(val)) out[key] = val;
+    else if (typeof val === "boolean") out[key] = val;
+    else if (typeof val === "string" && val.length > 0 && val.length <= 64) out[key] = val;
+    if (Object.keys(out).length >= 12) break;
+  }
+  return out;
+}
+
+// The Worker's own funnel rows (checkout_started, checkout_completed,
+// purchase, refund): written with "evs_" ids once the provider confirmed the
+// money, never by the browser — the route above refuses these names.
+async function workerEvent(env, name, path, props) {
+  if (!env.DB) return;
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind("evs_" + eventId().slice(4), name, path, JSON.stringify(cleanEventProps(props)), new Date().toISOString(), "")
+      .run();
+  } catch {
+    // A measurement row never breaks the payment path.
+  }
+}
+
+// POST /api/_site/events — the sink of the client helper in lib/measure.ts
+// (owner-accounts.md, "Events"): one anonymous row per measured action, or a
+// 4xx for a body it refuses. Never 404, never a page.
+async function recordEvent(request, env) {
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    body = {};
+  }
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name)) return jsonResponse({ error: "bad_event_name" }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
+  const path = typeof body.path === "string" ? body.path : "";
+  if (!path.startsWith("/") || path.length > 200) return jsonResponse({ error: "bad_path" }, 400);
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  // This site measures in aggregate mode: the page sends no sid, and every
+  // row stays an anonymous count. Rate-limit per visitor (QA's header names
+  // the visit when present).
+  if (!env.DB) return jsonResponse({ ok: true, stored: false });
+  const visitor = request.headers.get("x-shipsite-qa-visit") || (await visitorId(request));
+  const period = periodHour();
+  // Measurement must never take a request down with it: a store that is not
+  // migrated yet (a fresh local check database) only loses the event.
+  let used = 0;
+  try {
+    used = await quotaCount(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  } catch (error) {
+    console.error("events quota read failed:", error);
+  }
+  if (used >= EVENTS_LIMIT_PER_HOUR) return jsonResponse({ error: "rate_limited" }, 429);
+  try {
+    await quotaBump(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(eventId(), name, path, JSON.stringify(cleanEventProps(body.props)), new Date().toISOString(), sid)
+      .run();
+    // Rows older than 90 days are dead weight: sweep them occasionally rather
+    // than on every insert.
+    if (Math.random() < 0.02) {
+      await env.DB
+        .prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+        .bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString())
+        .run();
+    }
+  } catch (error) {
+    console.error("events insert failed:", error);
+    return jsonResponse({ ok: true, stored: false });
+  }
+  return jsonResponse({ ok: true });
+}
+
 // ---------------------------------------------------------------- router ---
 
 export async function handleApi(request, env, url) {
@@ -476,6 +586,7 @@ export async function handleApi(request, env, url) {
     if (path === "/api/stems/separate" && method === "POST") return await stemsSeparate(request, env);
     if (jobMatch && method === "GET") return await stemsJob(request, env, url);
 
+    if (path === "/api/_site/events" && method === "POST") return await recordEvent(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
 
     return jsonResponse({ error: "not_found" }, 404);

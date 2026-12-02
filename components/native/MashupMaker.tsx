@@ -9,6 +9,7 @@ import { LiveMixer,
   type MixParams,
   encodeWav } from "../../lib/mashup/mixer";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { reportEvent, taskAttemptId } from "../../lib/measure";
 
 // The mashup tool — the site's whole free path lives in this component.
 // Two files are decoded in the browser, analysed for tempo and key, and
@@ -22,6 +23,38 @@ type ToolState = "idle" | "working" | "success" | "error";
 type ErrorReason = "bad_file" | "too_long" | "decode";
 type StageKey = "decode" | "readA" | "readB" | "sync";
 type DeckFile = { file: File; name: string };
+
+// --- measurement (owner-accounts.md, "Events") ------------------------------
+// tool_job's follow-up kinds and the facts a job leaves behind. Only short
+// scalars travel in events: never a file name, never anything that
+// identifies the visitor.
+type JobNext = "play" | "download" | "adjust" | "retry" | "another" | "leave";
+type JobFacts = {
+  outcome: "ok" | "error";
+  reason?: ErrorReason;
+  ms: number;
+  dur_s?: number;
+  fmt: string;
+  tempo_gap_pct?: number;
+  key_dist_st?: number;
+};
+
+const ROOT_SEMITONE: Record<string, number> = {
+  C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6,
+  G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11,
+};
+
+// Distance between the two songs' keys in semitones (0-6). An unknown root
+// makes it undefined, and the event omits it rather than reporting a guess.
+function keyDistanceSt(a: string, b: string): number | undefined {
+  const ra = ROOT_SEMITONE[a];
+  const rb = ROOT_SEMITONE[b];
+  if (ra === undefined || rb === undefined) return undefined;
+  const dist = Math.abs(ra - rb);
+  return Math.min(dist, 12 - dist);
+}
+
+const fileExt = (name: string) => name.split(".").pop()?.toLowerCase() ?? "";
 
 class ToolError extends Error {
   constructor(readonly reason: ErrorReason) {
@@ -128,6 +161,55 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
 
   const ready = Boolean(deckA && deckB) && state !== "working";
 
+  // One job record per run; the visitor's first action after the result or
+  // the failure flushes it as tool_job. task_start fires when a job actually
+  // begins (never on page load), task_complete / task_error when it ends,
+  // and the download click fires export — all through lib/measure.ts.
+  const startedOnceRef = useRef(false);
+  const jobStartMsRef = useRef(0);
+  const jobFilesRef = useRef<{ a: DeckFile | null; b: DeckFile | null }>({ a: null, b: null });
+  const jobFactsRef = useRef<JobFacts | null>(null);
+
+  function flushJob(next: JobNext) {
+    const job = jobFactsRef.current;
+    if (!job) return;
+    jobFactsRef.current = null;
+    const { outcome, reason, ms, dur_s, fmt, tempo_gap_pct, key_dist_st } = job;
+    reportEvent("tool_job", {
+      next,
+      outcome,
+      ...(reason ? { reason } : {}),
+      ...(ms !== undefined ? { ms } : {}),
+      ...(dur_s !== undefined ? { dur_s } : {}),
+      ...(fmt ? { fmt } : {}),
+      ...(tempo_gap_pct !== undefined ? { tempo_gap_pct } : {}),
+      ...(key_dist_st !== undefined ? { key_dist_st } : {}),
+    });
+  }
+
+  function jobBegin(a: DeckFile, b: DeckFile) {
+    jobStartMsRef.current = performance.now();
+    jobFilesRef.current = { a, b };
+    jobFactsRef.current = { outcome: "ok", ms: 0, fmt: `${fileExt(a.file.name)}+${fileExt(b.file.name)}` };
+  }
+
+  function jobEnd(outcome: JobFacts["outcome"], facts: Partial<JobFacts> = {}) {
+    jobFactsRef.current = {
+      ...(jobFactsRef.current ?? { fmt: "" }),
+      ...facts,
+      outcome,
+      ms: Math.round(performance.now() - jobStartMsRef.current),
+    };
+  }
+
+  // A visit that ends with a finished result and no further click still
+  // reports its job (sendBeacon carries it on pagehide).
+  useEffect(() => {
+    const onHide = () => flushJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, []);
+
   function ensureCtx(): AudioContext {
     if (!ctxRef.current) ctxRef.current = new AudioContext();
     return ctxRef.current;
@@ -137,6 +219,8 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
     setReason(nextReason);
     setState("error");
     setHint(message);
+    jobEnd("error", { reason: nextReason });
+    reportEvent("task_error", { reason: nextReason, attempt_id: taskAttemptId() });
   }
 
   async function decodeFile(file: File): Promise<AudioBuffer> {
@@ -164,6 +248,16 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
     }
     if (stateRef.current === "working") return;
 
+    // task_start fires here, at the moment a job actually begins — never on
+    // page load, and never for the empty-deck hints above. A start after the
+    // first one on this page load reports retry; the finished job before it
+    // flushes as retry/another.
+    const sameJob = jobFilesRef.current.a === fa && jobFilesRef.current.b === fb;
+    flushJob(sameJob ? "retry" : "another");
+    const retry = startedOnceRef.current;
+    startedOnceRef.current = true;
+    jobBegin(fa, fb);
+    reportEvent("task_start", retry ? { retry: true, attempt_id: taskAttemptId() } : { attempt_id: taskAttemptId() });
     setHint("");
     setReason("");
     setState("working");
@@ -228,6 +322,12 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         keyLabel: infoA.key.label,
         duration: mashupDuration(bufA, bufB, { mix: mixRef.current, offset: offsetRef.current, ratio, align }),
       });
+      jobEnd("ok", {
+        dur_s: Math.round(Math.max(bufA.duration, bufB.duration)),
+        tempo_gap_pct: Math.round(Math.abs(((infoB.bpm - infoA.bpm) / infoA.bpm) * 100)),
+        key_dist_st: keyDistanceSt(infoA.key.root, infoB.key.root),
+      });
+      reportEvent("task_complete", { attempt_id: taskAttemptId() });
       setState("success");
       setProgress(100);
     } catch (error) {
@@ -395,6 +495,8 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       link.href = URL.createObjectURL(blob);
       link.download = "mashup.wav";
       link.click();
+      flushJob("download");
+      reportEvent("export", { format: "wav" });
       window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
     } finally {
       setWavBusy(false);
@@ -743,7 +845,13 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
 
             <div className="download-row">
               {downloadUrl ? (
-                <a className="btn btn-primary" href={downloadUrl} download={fileName}>
+                <a
+                  className="btn btn-primary"
+                  href={downloadUrl}
+                  onClick={() => {
+                    flushJob("download");
+                    reportEvent("export", { format: "mp3" });
+                  }} download={fileName}>
                   {s.download}
                 </a>
               ) : encodePct !== null ? (

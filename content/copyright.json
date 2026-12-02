@@ -1,0 +1,38 @@
+{
+  "title": "Copyright & DMCA — Mashup Maker Online Free",
+  "description": "How copyright applies to the mashups you make here, and how to file a DMCA notice to Mashup Maker Online Free.",
+  "h1": "Copyright & DMCA",
+  "heroText": "This site stores no music and publishes no mashups. Here is what that means for copyright — for you and for rights holders.",
+  "ctas": [
+    {
+      "label": "Back to the mashup maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-responsibility",
+      "title": "Your responsibility",
+      "body": "A mashup that uses commercial recordings usually needs permission from the rights holders before it is published or monetised. The tool gives you the mixed file; what you may lawfully do with it depends on the songs you chose and your country's law. Nothing on this site is legal advice."
+    },
+    {
+      "id": "dmca",
+      "title": "Filing a DMCA notice",
+      "body": "The site does not host or publish user uploads or exports, so there is normally nothing here to take down. If you believe otherwise — that content made with or from your recordings appears on this site — send a notice through the contact form with the work you own, the material you believe infringes it, where it appears, your contact details, and a statement made in good faith, and it will be handled as a DMCA notice. False claims carry liability under the DMCA's own terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Copyright & DMCA",
+    "author": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Terms of Service — Mashup Maker Online Free",
+  "description": "The terms for using Mashup Maker Online Free: your responsibilities with the music you upload and the plan you buy.",
+  "h1": "Terms of Service",
+  "heroText": "By using Mashup Maker Online Free you agree to these terms. They are short and written in plain language.",
+  "ctas": [
+    {
+      "label": "Back to the mashup maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-music",
+      "title": "The music you upload",
+      "body": "You may only upload recordings you have the right to process. The tool works on files you give it; it does not supply music, and the rights to the songs stay with their owners. You are responsible for how you use what you export."
+    },
+    {
+      "id": "your-account",
+      "title": "Accounts and the paid plan",
+      "body": "Free mixing needs no account. Buying Pro creates your account when you check out, and the plan renews on its billing period until you cancel; cancelling through the payment processor stops the next charge. The terms of the payment processor apply to the payment itself."
+    },
+    {
+      "id": "conduct",
+      "title": "Fair use of the site",
+      "body": "Do not use the site to process recordings you have no right to hold, to attack the service, or to resell its output as a service of your own. The site may limit use that endangers it for everyone else."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site is provided as it is, with no promise that every file will mix cleanly or that a result will sound the way you hoped. To the fullest extent the law allows, the owner is not liable for losses that come from using or being unable to use the site. This site is independent and is not affiliated with, endorsed by, or connected to any record label, artist or music platform it may be used with."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    }
+  }
+}

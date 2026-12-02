@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy — Mashup Maker Online Free",
+  "description": "What Mashup Maker Online Free keeps, what it never keeps, and how to ask for a deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what happens to your audio files and your messages when you use Mashup Maker Online Free. It was written for this site, not copied from a template.",
+  "ctas": [
+    {
+      "label": "Back to the mashup maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "audio-files",
+      "title": "Your audio files",
+      "body": "Mixing runs in your browser: the two files you pick are processed on your own device and are not sent anywhere. Only a paid stem separation is different — that job runs on the site's server, so the uploaded file travels over an encrypted connection and is processed there. Separation jobs are not used to train anything and are not shared."
+    },
+    {
+      "id": "messages",
+      "title": "Messages you send",
+      "body": "A message through the contact page is kept so it can be answered. It contains what you wrote and nothing you did not choose to include. Ask for a deletion through the same form and it is carried out."
+    },
+    {
+      "id": "tracking",
+      "title": "Tracking and ads",
+      "body": "The site runs no advertising trackers and sells no data. The paid plan uses a payment processor for checkout; a payment is covered by the processor's own privacy terms, which you see at checkout."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    }
+  }
+}

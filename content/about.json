@@ -1,0 +1,53 @@
+{
+  "title": "About Mashup Maker Online Free",
+  "description": "Who runs Mashup Maker Online Free, how a two-song mashup is made in your browser, and what the tool honestly does and does not do.",
+  "h1": "About Mashup Maker Online Free",
+  "heroText": "Mashup Maker Online Free is an independent site for making a two-song mashup in your browser. You upload two audio files, the tool lines them up and mixes them, and you export an MP3. No sign-up is needed to make a mix.",
+  "ctas": [
+    {
+      "label": "Make a mashup",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "It is built for people who want to hear two songs together — DJs planning a live set, producers sketching an idea, or anyone curious whether a track pairs well with another. If you can pick two MP3s, you can use it. The whole mix runs free on your own device: there is no daily count and no account to create."
+    },
+    {
+      "id": "how-a-mix-is-made",
+      "title": "How a mix is made",
+      "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key before they are layered. Where the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
+    },
+    {
+      "id": "stem-separation",
+      "title": "Stem separation is the paid extra",
+      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — runs on the site's server, because it needs more computing power than a browser holds. That step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation and stays free."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The site does not host a music library or fetch songs for you: you bring files you have the right to use. It does not publish, share or distribute what you make — a mashup is exported to your device and stays there. It does not record your listening history. And it is not a full digital audio workstation; if you need multitrack editing, you will move the exported MP3 into other software."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "The site is run independently by its owner. If a mix sounds wrong, a file will not load, or you want a feature it does not have, write through the form on the contact page — that is the fastest way to reach the person who can fix it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Mashup Maker Online Free",
+    "author": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    }
+  }
+}

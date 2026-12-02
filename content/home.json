@@ -1,0 +1,115 @@
+{
+  "title": "Mashup Maker Online Free – Mix Two Songs in Your Browser",
+  "description": "Mix two songs into a beat-matched mashup in your browser. Free MP3 download, key detection and tempo sync, no sign-up. Pro adds cloud stem separation.",
+  "h1": "Mashup Maker Online Free: Mix Two Songs in Your Browser",
+  "heroText": "Pick two songs from your computer and get a finished song mashup: this mashup maker lines up the beats automatically, shows you a live waveform preview, and lets you download the MP3 free. The free path runs in your browser with no sign-up and no queue — you mix, you listen, you keep the file.",
+  "ctas": [
+    {
+      "label": "Mix my two songs now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps from two files to one track, with no account and no waiting room before your first mix.",
+      "steps": [
+        {
+          "title": "Add your two songs",
+          "body": "Choose two audio files from your device. Mixing starts right away in your browser — no sign up, nothing to install."
+        },
+        {
+          "title": "The beats and keys get matched",
+          "body": "Tempo sync stretches the slower song to fit the faster one, and key detection tells you whether the two keys sit together or clash before you commit."
+        },
+        {
+          "title": "Preview with the waveform",
+          "body": "Play the blend in the page and nudge the offset and mix balance while you watch the waveform, until the drop lands where you want it."
+        },
+        {
+          "title": "Download the MP3",
+          "body": "Export the finished mashup as an MP3 and keep it. The download is part of the free path, not a paid extra."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Formats and limits",
+      "body": "What goes in, what comes out, and where the heavy work runs.",
+      "items": [
+        {
+          "title": "Free: MP3 download",
+          "body": "Export your mix as an MP3, free, with songs up to 6 minutes each."
+        },
+        {
+          "title": "Pro: stems for deeper edits",
+          "body": "Cloud separation splits a song into vocals and accompaniment, so you can drop the vocal entirely or build the mix from the instrumental — vocal-remover work comes free with every separation."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Mashup maker FAQ",
+      "body": "Questions people ask before their first mix."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is this different from other online mashup tools?",
+      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-04), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path."
+    },
+    {
+      "question": "Can I use songs from YouTube?",
+      "answer": "No. The tool works with audio files you already have on your device, because extracting audio from YouTube and similar platforms breaks their terms of service. Rip nothing — pick two local files and mix those."
+    },
+    {
+      "question": "Do my songs get uploaded?",
+      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation sends your audio to our server for higher quality; that is the only step that ever uploads anything."
+    },
+    {
+      "question": "My song is longer than 6 minutes. What are my options?",
+      "answer": "The free path caps each song at 6 minutes. Pro raises the cap to 12 minutes per song and adds lossless WAV export, so longer tracks are what [Pro](/pricing/) is for."
+    },
+    {
+      "question": "Does the mashup stay in sync the whole way through?",
+      "answer": "Tempo sync matches the two songs at the start and keeps them aligned for the full length of the mix. You can still nudge the offset by ear with the waveform preview if a particular section sits better shifted."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mashup Maker Online Free",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern web browser",
+    "description": "Browser-based tool that mixes two local songs into a beat-aligned mashup with tempo sync, key detection, waveform preview and free MP3 export.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9",
+        "priceCurrency": "USD",
+        "description": "60 cloud stem separations per month, WAV export, 12-minute songs"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro (annual)",
+        "price": "90",
+        "priceCurrency": "USD",
+        "description": "Pro plan billed yearly, 60 cloud stem separations per month"
+      }
+    ]
+  }
+}

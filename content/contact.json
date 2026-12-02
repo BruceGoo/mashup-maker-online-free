@@ -1,0 +1,56 @@
+{
+  "title": "Contact — Mashup Maker Online Free",
+  "description": "Write to the people behind Mashup Maker Online Free: report a wrong result, ask for a feature, or raise a billing or privacy question.",
+  "h1": "Contact",
+  "heroText": "The message form below reaches the site's owner directly. Most messages get a reply within a few days.",
+  "ctas": [
+    {
+      "label": "Back to the mashup maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Tell us when something does not work as described, when you want a feature, or when you have a question about your plan.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the two songs you mixed (titles are enough), the tempo and key the tool reported for each, and the result you expected. That is what makes the mix reproducible."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. The clearest requests shape what gets built next."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and the date of the charge, so the payment record can be found."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed. See the privacy policy for what the site keeps in the first place."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "The site cannot clear the rights to a song for you, and cannot advise on whether your mashup is legal to publish — that is between you and the rights holders, as the copyright page explains. It also cannot recover files you did not export before closing the browser tab."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Mashup Maker Online Free",
+    "author": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker Online Free"
+    }
+  }
+}

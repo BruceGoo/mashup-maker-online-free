@@ -62,7 +62,8 @@
             "cells": [
               "Price",
               "$0",
-              "$9 / month"
+              "$9 / month",
+              "$7.50 / month, billed $90 a year"
             ],
             "recordKey": "price",
             "observedAt": "2026-12-02T08:25:10.231Z"
@@ -71,6 +72,7 @@
             "cells": [
               "Cloud stem separations",
               "None",
+              "60 / month",
               "60 / month"
             ],
             "recordKey": "cloud-stem-separations",
@@ -80,6 +82,7 @@
             "cells": [
               "Song length limit",
               "6 minutes",
+              "12 minutes",
               "12 minutes"
             ],
             "recordKey": "song-length-limit",
@@ -89,6 +92,7 @@
             "cells": [
               "Export format",
               "MP3",
+              "WAV and MP3",
               "WAV and MP3"
             ],
             "recordKey": "export-format",
@@ -98,6 +102,7 @@
             "cells": [
               "Processing queue",
               "Standard (on your device)",
+              "Priority",
               "Priority"
             ],
             "recordKey": "processing-queue",

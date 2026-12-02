@@ -59,5 +59,17 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-1392213b-068-mashup-maker-on.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-1392213b-068-mashup-maker-on.489593014.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mashup-maker-preview"
+database_id = "f2fb35ea-7d94-4ca5-b15e-4ff72988677a"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "mashup-maker-production"
+database_id = "c1da833d-ac79-413b-a5b9-2d5a3aeb3f85"
+migrations_dir = "migrations"

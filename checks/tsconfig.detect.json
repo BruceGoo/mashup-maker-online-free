@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "target": "es2022",
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "../lib/mashup",
+    "outDir": "../.cache/detect"
+  },
+  "include": ["../lib/mashup/detect.ts"]
+}

@@ -1,3 +1,5 @@
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -114,6 +116,34 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    // In production a request to the worker's own workers.dev host moves to
+    // the site's public address (NEXT_PUBLIC_SITE_URL): the owner's domain
+    // once it serves, until then the production address itself. GET and HEAD
+    // move with 301, every other method keeps its method and body with 308.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      try {
+        const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
+        if (requestUrl.hostname.endsWith(".workers.dev") && requestUrl.hostname !== siteUrl.hostname) {
+          const target = new URL(requestUrl.toString());
+          target.protocol = siteUrl.protocol;
+          target.hostname = siteUrl.hostname;
+          target.port = siteUrl.port;
+          const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+          return new Response(null, { status, headers: { Location: target.toString() } });
+        }
+      } catch {}
+    }
+    // The site's own API (accounts, payments, contact). Responses keep the
+    // security headers; on the preview they stay out of search as well.
+    if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, requestUrl);
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -134,6 +164,7 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {

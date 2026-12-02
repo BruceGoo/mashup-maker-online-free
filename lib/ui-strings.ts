@@ -2,53 +2,164 @@
 //
 // Page copy lives in content/*.json. Everything else a visitor reads comes
 // from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// states, error messages and fixes, image captions the pages' own code
+// adds. Client tools receive these as props (uiStringsFor); they never
+// import site config. {name} style placeholders are filled by formatMessage.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type UiStrings = {
+  skipToContent: string;
+  navLabel: string;
+  signIn: string;
+  deckA: string;
+  deckB: string;
+  deckHintA: string;
+  deckHintB: string;
+  chooseFile: string;
+  mixLabel: string;
+  offsetLabel: string;
+  liveHint: string;
+  startNotReady: string;
+  startReady: string;
+  startWorking: string;
+  progressLabel: string;
+  stages: { decode: string; readA: string; readB: string; sync: string };
+  factsLine: string;
+  tempoLabel: string;
+  balanceLabel: string;
+  offsetReadout: string;
+  keyLabel: string;
+  play: string;
+  pause: string;
+  seekLabel: string;
+  waveLabel: string;
+  encoding: string;
+  download: string;
+  downloadNote: string;
+  wavLabel: string;
+  wavBusyLabel: string;
+  exampleLabel: string;
+  exampleLinkA: string;
+  exampleLinkB: string;
+  exampleLicence: string;
+  exampleVia: string;
+  exampleLoading: string;
+  exampleFail: string;
+  startOver: string;
+  errors: {
+    needA: string;
+    needB: string;
+    badFile: string;
+    tooLong: string;
+    decode: string;
+  };
+  errorTitles: { bad_file: string; too_long: string; decode: string };
+  boothAlt: string;
+  boothCaption: string;
+  bedroomAlt: string;
+  bedroomCaption: string;
+  mixGraphCaption: string;
+  closingLine: string;
+  floorAlt: string;
+  floorCaption: string;
+  contactEmail: string;
+  contactMessage: string;
+  contactSend: string;
+  contactSending: string;
+  contactOk: string;
+  contactFail: string;
+  pricesRecorded: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+const en: UiStrings = {
+  skipToContent: "Skip to content",
+  navLabel: "Main",
+  signIn: "Sign in",
+  deckA: "Song A",
+  deckB: "Song B",
+  deckHintA: "The song that leads the mix",
+  deckHintB: "The song that layers on top",
+  chooseFile: "Choose file",
+  mixLabel: "Mix balance — Song A's share",
+  offsetLabel: "Offset — nudges Song B later",
+  liveHint: "Both sliders follow the mix live while it plays — no re-render wait.",
+  startNotReady: "Add both songs to start",
+  startReady: "Make my mashup",
+  startWorking: "Mixing…",
+  progressLabel: "Mixing progress",
+  stages: {
+    decode: "Reading both songs…",
+    readA: "Reading Song A — tempo and key…",
+    readB: "Reading Song B — tempo and key…",
+    sync: "Matching the tempos and lining up the beats…",
+  },
+  factsLine: "Song {song} · {bpm} BPM · {key}",
+  tempoLabel: "Mashup tempo",
+  balanceLabel: "Balance",
+  offsetReadout: "Offset",
+  keyLabel: "Key",
+  play: "Play",
+  pause: "Pause",
+  seekLabel: "Seek in the mashup",
+  waveLabel: "Song B above the line, Song A below, across the mashup's timeline",
+  encoding: "Encoding your MP3… {pct}%",
+  download: "Download MP3",
+  downloadNote: "Encoded in your browser — no sign-up.",
+  wavLabel: "Download WAV",
+  wavBusyLabel: "Rendering WAV…",
+  exampleLabel: "Try an example mix (about 12 MB)",
+  exampleLinkA: "“Ambient Flight (Electro Vocal Mix)” by Zeropage",
+  exampleLinkB: "“Quand je serai grand (Instrumental)” by Löhstana David",
+  exampleLicence: "CC BY 3.0",
+  exampleVia: "via Jamendo",
+  exampleLoading: "Loading the example songs…",
+  exampleFail: "The example songs could not load — check your connection and try again.",
+  startOver: "Start over",
+  errors: {
+    needA: "Choose Song A first — that deck is still empty.",
+    needB: "Choose Song B first — that deck is still empty.",
+    badFile: "That file didn't open as audio. MP3, WAV, M4A, OGG or FLAC all work.",
+    tooLong: "This song runs past the {minutes}-minute cap — trim it or split it first.",
+    decode: "The browser couldn't decode {name}. Try a different file.",
+  },
+  errorTitles: {
+    bad_file: "A file did not open as audio",
+    too_long: "A song runs past the free 6-minute cap",
+    decode: "The browser could not decode a song",
+  },
+  boothAlt: "A hand adjusting the knobs on a DJ mixer under warm club lighting",
+  boothCaption: "Beat-matching by hand — the work this tool does for you here.",
+  bedroomAlt: "A producer working on a track with headphones on in a home studio, in daylight",
+  bedroomCaption: "Two local files, one browser: the whole mix runs on this machine — nothing is uploaded.",
+  mixGraphCaption: "The mix the tool actually wires: Song A at full band, Song B high-passed at 150 Hz and resampled to Song A's tempo, summed through one equal-power balance and encoded to MP3.",
+  closingLine: "Two songs in, one mashup out — every mix still runs free in your browser.",
+  floorAlt: "A dance floor at night under moving lights",
+  floorCaption: "Where the blend ends up: two songs, one floor.",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Thanks — your message is in. A reply goes to your email within a few days.",
+  contactFail: "That didn't go through (error {code}). Try again in a moment.",
+  pricesRecorded: "Prices recorded ",
+};
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    values[key] !== undefined ? String(values[key]) : match,
+  );
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
+export function formatNumber(value: number, language = "en"): string {
+  return new Intl.NumberFormat(language || "en").format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}
+
+const translations: Record<string, UiStrings> = { en };
+
+export function uiStringsFor(language?: string): UiStrings {
+  const code = (language ?? "en").toLowerCase().split(/[-_]/)[0];
+  return translations[code] ?? translations.en;
 }

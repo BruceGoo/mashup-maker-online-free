@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/bedroom-session.png",
+    "/images/booth-hands.png",
+    "/images/home-studio-producer.png",
+    "/images/night-floor.png",
+    "/images/two-vinyl.png",
+    "/images/vision-manifest.json",
+    "/images/weekly-desk.png",
+    "/images/writing-message.png",
+    "/images/entities/price.svg",
+    "/images/entities/cloud-stem-separations.svg",
+    "/images/entities/song-length-limit.svg",
+    "/images/entities/export-format.svg",
+    "/images/entities/processing-queue.svg"
+  ],
+  "missing": []
+}

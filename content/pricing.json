@@ -1,0 +1,180 @@
+{
+  "title": "Mashup maker pricing – Online Free",
+  "description": "Mix and download free in your browser. Pro is $9 a month for 60 cloud stem separations, WAV export and 12-minute songs, or $90 billed yearly. Cancel anytime.",
+  "h1": "Mashup Maker pricing",
+  "heroText": "One plan for trying the tool, one for people who mash up every week. The free path never asks for a card; Pro buys cloud quality and longer songs. Pick monthly or yearly — same features, the yearly one works out cheaper per month.",
+  "ctas": [
+    {
+      "label": "Start mixing free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Coming soon",
+      "href": "/pricing/",
+      "soon": true
+    },
+    {
+      "label": "Coming soon",
+      "href": "/pricing/",
+      "soon": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan mixes two songs in your browser and downloads an MP3. The difference is separation quality, song length and export format.",
+      "items": [
+        {
+          "title": "Free — for your first mashup",
+          "body": "$0. Browser mixing with tempo sync and key detection, waveform preview, MP3 export, songs up to 6 minutes. No account, no card, no cloud processing."
+        },
+        {
+          "title": "Pro — for weekly mashup makers",
+          "body": "$9 a month. 60 cloud stem separations a month (about 30 mashups), lossless WAV export, priority processing, songs up to 12 minutes."
+        },
+        {
+          "title": "Pro yearly — the same Pro, two months free",
+          "body": "$7.50 a month, billed $90 yearly — save 17% against paying monthly. Identical features to monthly Pro."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the only differences between the three plans.",
+      "table": {
+        "caption": "Free vs Pro, month vs year",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro yearly"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 / month",
+              "$7.50 / month, billed $90 a year"
+            ],
+            "recordKey": "price",
+            "observedAt": "2026-12-02T08:25:10.231Z"
+          },
+          {
+            "cells": [
+              "Cloud stem separations",
+              "None",
+              "60 / month",
+              "60 / month"
+            ],
+            "recordKey": "cloud-stem-separations",
+            "observedAt": "2026-12-02T08:25:10.231Z"
+          },
+          {
+            "cells": [
+              "Song length limit",
+              "6 minutes",
+              "12 minutes",
+              "12 minutes"
+            ],
+            "recordKey": "song-length-limit",
+            "observedAt": "2026-12-02T08:25:10.231Z"
+          },
+          {
+            "cells": [
+              "Export format",
+              "MP3",
+              "WAV and MP3",
+              "WAV and MP3"
+            ],
+            "recordKey": "export-format",
+            "observedAt": "2026-12-02T08:25:10.231Z"
+          },
+          {
+            "cells": [
+              "Processing queue",
+              "Standard (on your device)",
+              "Priority",
+              "Priority"
+            ],
+            "recordKey": "processing-queue",
+            "observedAt": "2026-12-02T08:25:10.231Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02T08:25:10.231Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Refunds, cancelling and payment, in plain terms. Secure checkout through Stripe. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel any time from your account after checkout. Your plan stays active until the end of the period you paid for, then drops back to the [free path](/) automatically — your browser mixing and MP3 downloads keep working."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Cancelling stops all future charges. If a charge went wrong or a purchase was made by mistake, send us a message through the [contact form](/contact/) with the date and amount, and we will sort it out with you directly."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "Checkout runs through Stripe and takes major cards. Monthly Pro bills $9 on the same date each month; the yearly plan is one charge of $90 at signup and again every twelve months until you cancel."
+    },
+    {
+      "question": "What happens when I use up my 60 separations?",
+      "answer": "Your count resets at the start of each billing month. Until then you can keep making mashups on the free device path — browser mixing and MP3 export never stop."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Mashup Maker Online Free Pro",
+        "description": "Paid plan for the browser mashup maker: cloud stem separations, WAV export, longer songs.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "9",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel Pro?"
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?"
+          },
+          {
+            "@type": "Question",
+            "name": "How do I pay?"
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up my 60 separations?"
+          }
+        ]
+      }
+    ]
+  }
+}

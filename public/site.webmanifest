@@ -1,0 +1,16 @@
+{
+  "name": "Mashup Maker Online Free",
+  "short_name": "Mashup Maker Online Free",
+  "description": "Make a mashup from two songs right in your browser. Free, no sign-up, nothing uploaded — beat-matched, mixed on your device and downloadable as MP3.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#101d1a",
+  "theme_color": "#101d1a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

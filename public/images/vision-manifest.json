@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T12:18:10.782Z",
+  "assets": {
+    "/images/bedroom-session.png": {
+      "path": "/images/bedroom-session.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Desaturated photo of music gear arranged on a bed: an electric guitar, laptop, headphones, small MIDI keyboard, audio interface and a handwritten notebook.",
+      "subjectTags": [
+        "bedroom-studio",
+        "guitar",
+        "headphones",
+        "laptop",
+        "midi-keyboard",
+        "home-music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "b25bc7baf7b59d74a024cd7779ff6f69"
+    },
+    "/images/booth-hands.png": {
+      "path": "/images/booth-hands.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand adjusting knobs on a DJ mixer in a dim venue, warm red lighting with blurred bokeh lights and a cable in the foreground.",
+      "subjectTags": [
+        "dj",
+        "mixer",
+        "hands",
+        "nightclub",
+        "low-light",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "e946f4beefc5fd4b2447940949d645b6"
+    },
+    "/images/home-studio-producer.png": {
+      "path": "/images/home-studio-producer.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Studio equipment under purple and pink lighting: headphones on a stand, a condenser microphone with pop filter, and an audio interface with illuminated knobs.",
+      "subjectTags": [
+        "headphones",
+        "microphone",
+        "audio-interface",
+        "studio",
+        "music-production",
+        "neon-lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "75d58702d6fa910833156e845876a901"
+    },
+    "/images/night-floor.png": {
+      "path": "/images/night-floor.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Silhouetted crowd at an indoor event at night, several raised hands against warm backlighting, haze and ceiling fans visible.",
+      "subjectTags": [
+        "crowd",
+        "concert",
+        "night",
+        "silhouettes",
+        "party",
+        "haze"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "f3893fb65c44677a68b38df54a092bf2"
+    },
+    "/images/two-vinyl.png": {
+      "path": "/images/two-vinyl.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Macro close-up of a vinyl record's grooves catching light, curving across a dark frame with soft motion-blurred reflections.",
+      "subjectTags": [
+        "vinyl",
+        "record",
+        "macro",
+        "grooves",
+        "texture",
+        "music"
+      ],
+      "composition": "texture",
+      "textDensity": "none",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "atmospheric-background",
+        "decorative-texture",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "490976cb7dd884b36cae666499bd9db9"
+    },
+    "/images/weekly-desk.png": {
+      "path": "/images/weekly-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A laptop on a case running DJ software with visible waveforms and controls, next to a DJ mixer in a dimly lit room with warm blurred background lights.",
+      "subjectTags": [
+        "laptop",
+        "dj-software",
+        "mixer",
+        "music",
+        "evening",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "8f408fb46f354c1b9b775ac85fca73b8"
+    },
+    "/images/writing-message.png": {
+      "path": "/images/writing-message.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Hands typing on a laptop keyboard with the screen showing a Slack chat interface with purple sidebar and message text.",
+      "subjectTags": [
+        "hands",
+        "typing",
+        "laptop",
+        "keyboard",
+        "slack",
+        "messaging"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:18:10.782Z",
+      "sourceEtag": "f8f31b31d84b11d576b5846b634ad0c3"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T12:18:10.782Z"
+  }
+}

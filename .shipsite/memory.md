@@ -14,6 +14,8 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-02 · Maker chose write_prd: No feature, plan, price or free-first decision changes. Only the processing-location (privacy) fact is corrected and scoped, so every page and the fact sheet st — why: QA blocked on two content:site-fact-conflict findings, and the diff-3 differentiator ("音频不上传服务器") is only partial because the privacy story is stated two contradictory ways. The plan's own contracts already agree on the truth (backend-contr (from run_63c9d7a9-65f-infra-qa)
+- 2026-12-02 · Canonical privacy fact, always stated scoped (never blanket): the FREE mix runs entirely in the visitor's browser and neither file is ever uploaded; only Pro's cloud stem separation uploads — to the separation provider ( — why: QA run_63c9d7a9-65f blocked on two site-fact-conflict findings: the plan's fact sheet row said free files go to a server while the tester proved two 150 s files mixed and exported with zero upload; /about/ argued with itself ("nothing is uploaded" beside "runs (from run_63c9d7a9-65f-infra-qa)
 - 2026-12-02 · Free-first launch: no checkout control and no sign-in UI anywhere. Paid plans on /pricing/ render as a quiet "Coming soon" (.plan-soon) with no /api/pay/checkout link; the header's AuthButton renders nothing while google — why: free_first_entry_points blocks any data-shipsite-checkout control while the site launches free first; a dead sign-in button would promise an account the site cannot create yet. (from run_63c9d7a9-65f)
 
 ## Open issues

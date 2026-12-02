@@ -129,7 +129,7 @@ const en: UiStrings = {
   boothAlt: "A hand adjusting the knobs on a DJ mixer under warm club lighting",
   boothCaption: "Beat-matching by hand — the work this tool does for you here.",
   bedroomAlt: "A producer working on a track with headphones on in a home studio, in daylight",
-  bedroomCaption: "Two local files, one browser: the whole mix runs on this machine — nothing is uploaded.",
+  bedroomCaption: "Two local files, one browser: the free mix runs entirely on this machine and uploads nothing — only Pro's paid stem separation sends a file out, to the cloud separation provider for the processing run only.",
   mixGraphCaption: "The mix the tool actually wires: Song A at full band, Song B high-passed at 150 Hz and resampled to Song A's tempo, summed through one equal-power balance and encoded to MP3.",
   closingLine: "Two songs in, one mashup out — every mix still runs free in your browser.",
   floorAlt: "A dance floor at night under moving lights",

@@ -14,7 +14,7 @@
     {
       "id": "audio-files",
       "title": "Your audio files",
-      "body": "Mixing runs in your browser: the two files you pick are processed on your own device and are not sent anywhere. Only a paid stem separation is different — that job runs on the site's server, so the uploaded file travels over an encrypted connection and is processed there. Separation jobs are not used to train anything and are not shared."
+      "body": "Mixing runs in your browser: the two files you pick are processed on your own device and are not sent anywhere. Only a paid stem separation is different — the file travels over an encrypted connection and is passed through to the cloud separation provider for the processing run only, deleted as soon as the job finishes. Separation jobs are not used to train anything and are not shared."
     },
     {
       "id": "messages",

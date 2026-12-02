@@ -2,7 +2,7 @@
   "title": "About Mashup Maker Online Free",
   "description": "Who runs Mashup Maker Online Free, how a two-song mashup is made in your browser, and what the tool honestly does and does not do.",
   "h1": "About Mashup Maker Online Free",
-  "heroText": "Mashup Maker Online Free is an independent site for making a two-song mashup in your browser. You upload two audio files, the tool lines them up and mixes them, and you export an MP3. No sign-up is needed to make a mix.",
+  "heroText": "Mashup Maker Online Free is an independent site for making a two-song mashup in your browser. You pick two audio files, the tool lines them up and mixes them, and you export an MP3. No sign-up is needed to make a mix.",
   "ctas": [
     {
       "label": "Make a mashup",
@@ -24,7 +24,7 @@
     {
       "id": "stem-separation",
       "title": "Stem separation is the paid extra",
-      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — runs on the site's server, because it needs more computing power than a browser holds. That step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation and stays free."
+      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser, because it needs more computing power than a browser holds: the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes. That step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
     },
     {
       "id": "what-it-does-not-do",

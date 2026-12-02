@@ -16,7 +16,7 @@ type TableShape = {
   lastCheckedAt?: string;
 };
 
-type CtaExtra = { action?: string; product?: string };
+type CtaExtra = { soon?: boolean };
 
 const PRICE_RE = /^(\$[\d.]+)\s*(a month|a year|\/month|\/mo)?[.,]?\s*/;
 
@@ -51,7 +51,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <p className="hero-lede">{renderCopy(content.heroText)}</p>
           <div className="hero-ctas">
             {content.ctas
-              .filter((c) => (c as CtaExtra).action !== "checkout")
+              .filter((c) => !(c as CtaExtra).soon)
               .map((c) => (
                 <a key={c.href} className={c.primary ? "btn btn-primary" : "btn btn-secondary"} href={c.href}>
                   {c.label}
@@ -76,7 +76,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     const ctaExtra = cta as unknown as CtaExtra | undefined;
                     const { name, tag } = splitTitle(item.title);
                     const { figure, unit, rest } = splitPrice(item.body);
-                    const checkout = ctaExtra?.action === "checkout";
+                    const soon = ctaExtra?.soon === true;
                     return (
                       <article className={i === 2 ? "plan plan-featured" : "plan"} key={item.title}>
                         <h3 className="plan-name">{name}</h3>
@@ -87,10 +87,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         </p>
                         <p className="plan-fine">{figure ? rest : item.body}</p>
                         {cta ? (
-                          checkout ? (
+                          soon ? (
                             // The site launches free first: there is nothing
                             // to buy today, so a paid plan stays as a quiet
-                            // "Coming soon" note with no checkout control.
+                            // "Coming soon" note with nothing to click.
                             <p className="plan-soon">Coming soon</p>
                           ) : (
                             <a

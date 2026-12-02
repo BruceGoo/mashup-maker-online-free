@@ -954,3 +954,16 @@ input[type="range"]::-moz-range-track{height:14px;background:transparent;border-
 input[type="range"]::-moz-range-thumb{width:24px;height:24px;background:var(--accent);border:2px solid #241503;border-radius:50%}
 input[type="range"]:hover::-webkit-slider-thumb{background:#f7c65e}
 input[type="range"]:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+
+/* ---------- Formats table, status notes, chrome tap targets ---------- */
+.formats-table{max-width:720px}
+.formats-table caption{text-align:left;color:var(--text-muted);font-size:.9rem;padding:0 0 10px}
+.formats-table th{text-align:left;color:var(--text-muted);font-weight:600;vertical-align:top;padding:10px 14px 10px 0}
+.plan-soon{color:var(--text-muted);font-size:.95rem;padding:10px 0;margin:0}
+.updated{margin:0;font-size:.9rem;color:var(--text-muted)}
+@media (min-width:761px){
+  .site-nav{margin-left:28px}
+  .nav-cta{margin-left:auto}
+}
+.site-nav a{padding-top:12px;padding-bottom:12px}
+.footer-links a{padding-top:12px;padding-bottom:12px}

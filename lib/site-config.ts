@@ -176,6 +176,10 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** Launch-state record: capabilities deliberately held back on the
+   *  free-first launch (own_domain, google_sign_in, payment_platform).
+   *  Controls whether the chrome renders its sign-in slot. */
+  freeFirstLaunch?: { reason?: string; deferred?: string[] };
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];

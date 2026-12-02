@@ -76,9 +76,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     const ctaExtra = cta as unknown as CtaExtra | undefined;
                     const { name, tag } = splitTitle(item.title);
                     const { figure, unit, rest } = splitPrice(item.body);
-                    const href = ctaExtra?.product
-                      ? `/api/pay/checkout?plan=${ctaExtra.product}`
-                      : cta?.href ?? "#plans";
+                    const checkout = ctaExtra?.action === "checkout";
                     return (
                       <article className={i === 2 ? "plan plan-featured" : "plan"} key={item.title}>
                         <h3 className="plan-name">{name}</h3>
@@ -89,15 +87,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         </p>
                         <p className="plan-fine">{figure ? rest : item.body}</p>
                         {cta ? (
-                          <a
-                            className={cta.primary ? "btn btn-primary" : "btn btn-secondary"}
-                            href={href}
-                            {...(ctaExtra?.action === "checkout"
-                              ? { "data-shipsite-checkout": "true", "data-product": ctaExtra.product ?? "" }
-                              : {})}
-                          >
-                            {cta.label}
-                          </a>
+                          checkout ? (
+                            // The site launches free first: there is nothing
+                            // to buy today, so a paid plan stays as a quiet
+                            // "Coming soon" note with no checkout control.
+                            <p className="plan-soon">Coming soon</p>
+                          ) : (
+                            <a
+                              className={cta.primary ? "btn btn-primary" : "btn btn-secondary"}
+                              href={cta.href ?? "#plans"}
+                            >
+                              {cta.label}
+                            </a>
+                          )
                         ) : null}
                       </article>
                     );

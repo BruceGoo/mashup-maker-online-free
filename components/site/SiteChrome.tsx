@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { normalizeRoutePath } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -8,9 +11,21 @@ import AuthButton from "./AuthButton";
 // carries every top-level page. Both take their words and links from
 // lib/site-config.json; the platform paints nothing itself.
 
-export function SiteHeader({ route, config }: { route: Route; config: SiteConfig }) {
+export function SiteHeader({
+  route,
+  config,
+  currentPath,
+}: {
+  route: Route;
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
   const s = uiStringsFor(config.language);
-  const here = normalizeRoutePath(route.path);
+  // aria-current follows the real URL: usePathname by default, with
+  // currentPath as an explicit override and route.path as the prerender
+  // fallback.
+  const here = normalizeRoutePath(pathname ?? currentPath ?? route.path);
   return (
     <>
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

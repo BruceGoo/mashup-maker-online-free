@@ -203,6 +203,7 @@ async function payCheckoutPost(request, env, url) {
   if (!plan) return jsonResponse({ error: "unknown_plan" }, 400);
   const session = await createCheckout(request, env, url, plan);
   if (!session?.url) return jsonResponse({ error: "checkout_failed" }, 502);
+  await recordWorkerEvent(env, "checkout_started", { plan }, "/api/pay/checkout");
   return jsonResponse({ url: session.url, id: session.id });
 }
 
@@ -283,6 +284,16 @@ async function payWebhook(request, env) {
         )
         .bind(email, active ? obj.status : "canceled", obj.current_period_end ? obj.current_period_end * 1000 : null)
         .run();
+      if (event.type === "checkout.session.completed") {
+        const plan = obj.metadata?.plan ?? "pro";
+        const amountUsd = typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
+        await recordWorkerEvent(env, "checkout_completed", {
+          plan,
+          ...(amountUsd !== null ? { amount_usd: amountUsd } : {}),
+          ...(String(env.PAYMENT_SECRET_KEY ?? "").startsWith("sk_test") ? { test: true } : {}),
+        }, "/api/pay/webhook");
+        if (active) await recordWorkerEvent(env, "purchase", { plan }, "/api/pay/webhook");
+      }
     } else if (event.type === "customer.subscription.deleted") {
       await env.DB
         .prepare("UPDATE shipsite_subscriptions SET tier = 'free', status = 'canceled' WHERE account_email = ?")
@@ -453,6 +464,92 @@ async function contact(request, env) {
 
 // ---------------------------------------------------------------- router ---
 
+// -------------------------------------------------------- event record ---
+// POST /api/_site/events: the client half of the site's one measurement
+// helper (lib/analytics.ts). One anonymous row per event in shipsite_events
+// (id "evt_" + 16 hex). purchase, refund, checkout_started and
+// checkout_completed are Worker-only — a browser can POST anything, and a
+// payment a page claims is no payment — so this route refuses those names
+// with 400 and stores nothing; only recordWorkerEvent writes them
+// (id "evs_" + 16 hex).
+
+const EVENTS_ROUTE = "/api/_site/events";
+const EVENTS_LIMIT_PER_HOUR = 120;
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const SID_RE = /^[0-9a-f]{16}$/;
+
+function hex16() {
+  return [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+// The table normally exists via migrations/0002_events.sql; the Worker makes
+// sure of it before the first insert of an isolate's life, so a deploy that
+// reaches a database before its migration still records events. Same columns
+// as the migration, exactly.
+let eventsTableChecked = false;
+async function ensureEventsTable(env) {
+  if (eventsTableChecked || !env.DB) return;
+  await env.DB
+    .prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')"
+    )
+    .run();
+  eventsTableChecked = true;
+}
+
+// Worker-side funnel events, written straight into shipsite_events at the
+// moment each happens. Best-effort: measurement never breaks the payment it
+// observes.
+async function recordWorkerEvent(env, name, props = {}, path = "") {
+  if (!env.DB) return;
+  try {
+    await ensureEventsTable(env);
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')")
+      .bind(`evs_${hex16()}`, name, path, JSON.stringify(props), new Date().toISOString())
+      .run();
+  } catch {
+    // analytics only; the payment outcome is already durable
+  }
+}
+
+async function siteEvent(request, env) {
+  if (!env.DB) return jsonResponse({ error: "internal_error" }, 500);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return jsonResponse({ error: "bad_name" }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
+  const visitor = await visitorId(request);
+  const period = periodHour();
+  const used = await quotaCount(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  if (used >= EVENTS_LIMIT_PER_HOUR) return jsonResponse({ error: "rate_limited" }, 429);
+  await quotaBump(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  const rawProps = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = {};
+  for (const [key, value] of Object.entries(rawProps).slice(0, 20)) {
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+      props[String(key).slice(0, 40)] = value;
+    }
+  }
+  const path = typeof body?.path === "string" ? body.path.slice(0, 300) : "/";
+  const sid = typeof body?.sid === "string" && SID_RE.test(body.sid) ? body.sid : "";
+  await ensureEventsTable(env);
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(`evt_${hex16()}`, name, path, JSON.stringify(props), new Date().toISOString(), sid)
+    .run();
+  // Analytics runs in aggregate mode (anonymous rows); still, nothing older
+  // than 90 days is kept.
+  if (Math.random() < 0.02) {
+    const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+  }
+  return jsonResponse({ ok: true });
+}
+
 export async function handleApi(request, env, url) {
   const path = url.pathname;
   const method = request.method;
@@ -470,6 +567,7 @@ export async function handleApi(request, env, url) {
     if (path === "/api/pay/checkout" && method === "POST") return await payCheckoutPost(request, env, url);
     if (path === "/api/pay/checkout" && method === "GET") return await payCheckoutGet(request, env, url);
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
+    if (path === "/api/_site/events" && method === "POST") return await siteEvent(request, env);
     if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env, url);
     if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env, url);
 

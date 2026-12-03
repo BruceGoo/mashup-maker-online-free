@@ -9,6 +9,7 @@ import { LiveMixer,
   type MixParams,
   encodeWav } from "../../lib/mashup/mixer";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { currentAttemptId, nextAttempt, trackEvent } from "../../lib/analytics";
 
 // The mashup tool — the site's whole free path lives in this component.
 // Two files are decoded in the browser, analysed for tempo and key, and
@@ -137,6 +138,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
     setReason(nextReason);
     setState("error");
     setHint(message);
+    trackEvent("task_error", { attempt_id: currentAttemptId(), reason: nextReason });
   }
 
   async function decodeFile(file: File): Promise<AudioBuffer> {
@@ -164,6 +166,8 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
     }
     if (stateRef.current === "working") return;
 
+    const attempt = nextAttempt();
+    trackEvent("task_start", { attempt_id: attempt.attempt_id, retry: attempt.retry });
     setHint("");
     setReason("");
     setState("working");
@@ -230,6 +234,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       });
       setState("success");
       setProgress(100);
+      trackEvent("task_complete", { attempt_id: currentAttemptId(), bpm: infoA.bpm });
     } catch (error) {
       if (error instanceof ToolError) {
         if (error.reason === "decode") {
@@ -386,6 +391,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
   }
 
   function downloadWav() {
+    trackEvent("export", { attempt_id: currentAttemptId(), format: "wav" });
     const mixed = mixedRef.current;
     if (!mixed || wavBusy) return;
     setWavBusy(true);
@@ -743,7 +749,12 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
 
             <div className="download-row">
               {downloadUrl ? (
-                <a className="btn btn-primary" href={downloadUrl} download={fileName}>
+                <a
+                  className="btn btn-primary"
+                  href={downloadUrl}
+                  download={fileName}
+                  onClick={() => trackEvent("export", { attempt_id: currentAttemptId(), format: "mp3" })}
+                >
                   {s.download}
                 </a>
               ) : encodePct !== null ? (

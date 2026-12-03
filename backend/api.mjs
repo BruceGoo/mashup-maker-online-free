@@ -524,9 +524,25 @@ async function siteEvent(request, env) {
   if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
   const visitor = await visitorId(request);
   const period = periodHour();
-  const used = await quotaCount(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
-  if (used >= EVENTS_LIMIT_PER_HOUR) return jsonResponse({ error: "rate_limited" }, 429);
-  await quotaBump(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  // Quota metering is best-effort: a missing quota table must never turn an
+  // analytics write into a 500 on the page's press path. The event insert
+  // below stays strict so events still record, and the 429 still fires
+  // whenever the quota table answers.
+  let used = 0;
+  let quotaLive = true;
+  try {
+    used = await quotaCount(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  } catch {
+    quotaLive = false;
+  }
+  if (quotaLive && used >= EVENTS_LIMIT_PER_HOUR) return jsonResponse({ error: "rate_limited" }, 429);
+  if (quotaLive) {
+    try {
+      await quotaBump(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+    } catch {
+      // counting failed; the event itself still records
+    }
+  }
   const rawProps = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
   const props = {};
   for (const [key, value] of Object.entries(rawProps).slice(0, 20)) {

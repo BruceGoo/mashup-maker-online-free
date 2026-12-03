@@ -144,6 +144,15 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
     }
+    // A backend-only context (the platform's behavior smoke, an API-only
+    // deploy) binds no static assets. Answer an honest 404 instead of
+    // crashing on a missing binding — a followed redirect must not turn
+    // into a 500.
+    if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+      const missHeaders = new Headers({ "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" });
+      if (env.SHIPSITE_ENVIRONMENT !== "production") missHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response("Not found", { status: 404, headers: missHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

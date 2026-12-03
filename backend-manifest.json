@@ -1,0 +1,23 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": true,
+  "routes": [
+    { "method": "GET", "path": "/api/health", "implementation": "handler", "samples": [{ "responseKeys": ["ok"] }] },
+    { "method": "GET", "path": "/api/auth/config", "implementation": "handler", "samples": [{ "responseKeys": ["sign_in_ready"] }] },
+    { "method": "GET", "path": "/api/auth/google/start", "implementation": "handler", "samples": [null] },
+    { "method": "GET", "path": "/api/auth/google/callback", "implementation": "handler", "samples": [null] },
+    { "method": "GET", "path": "/api/auth/me", "implementation": "handler", "auth": true },
+    { "method": "GET", "path": "/api/auth/logout", "implementation": "handler", "samples": [null] },
+    { "method": "GET", "path": "/api/pay/plan", "implementation": "handler", "samples": [{ "responseKeys": ["tier", "separations_limit", "separations_used", "song_cap_seconds", "cloud_separation"] }] },
+    { "method": "POST", "path": "/api/pay/checkout", "implementation": "handler", "auth": true },
+    { "method": "GET", "path": "/api/pay/checkout", "implementation": "handler", "samples": [null] },
+    { "method": "POST", "path": "/api/pay/webhook", "implementation": "handler", "samples": [null] },
+    { "method": "GET", "path": "/api/pay/return", "implementation": "handler", "samples": [null] },
+    { "method": "GET", "path": "/api/pay/portal", "implementation": "handler", "samples": [null] },
+    { "method": "POST", "path": "/api/stems/separate", "implementation": "handler", "auth": true },
+    { "method": "GET", "path": "/api/stems/jobs/:id", "implementation": "handler", "auth": true },
+    { "method": "POST", "path": "/api/_site/contact", "implementation": "handler", "samples": [null, { "request": { "body": { "email": "qa-smoke@example.com", "message": "Backend behavior smoke sample message" } } }] },
+    { "method": "POST", "path": "/api/_site/events", "implementation": "handler", "samples": [null, { "request": { "body": { "name": "page_view", "path": "/", "props": {} } }, "responseKeys": ["ok"] }] }
+  ]
+}

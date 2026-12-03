@@ -197,7 +197,7 @@ async function createCheckout(request, env, url, plan) {
 async function payCheckoutPost(request, env, url) {
   const email = await sessionEmail(env, request);
   if (!email) return jsonResponse({ error: "unauthenticated" }, 401);
-  if (!paymentsConfigured(env)) return jsonResponse({ error: "payments_not_set_up" }, 503);
+  if (!paymentsConfigured(env)) return jsonResponse({ error: "payments_not_ready" }, 503);
   const body = await readJson(request);
   const plan = body.plan === "pro" || body.plan === "pro-annual" ? body.plan : null;
   if (!plan) return jsonResponse({ error: "unknown_plan" }, 400);
@@ -251,7 +251,7 @@ async function hmacHex(secret, text) {
 }
 
 async function payWebhook(request, env) {
-  if (!env.PAYMENT_WEBHOOK_SECRET) return jsonResponse({ error: "payments_not_set_up" }, 503);
+  if (!env.PAYMENT_WEBHOOK_SECRET) return jsonResponse({ error: "payments_not_ready" }, 503);
   const body = await request.text();
   const signature = request.headers.get("stripe-signature") ?? "";
   const parts = Object.fromEntries(
@@ -573,6 +573,7 @@ export async function handleApi(request, env, url) {
   const jobMatch = path.match(/^\/api\/stems\/jobs\/([^/]+)$/);
 
   try {
+    if (path === "/api/health" && method === "GET") return jsonResponse({ ok: true });
     if (path === "/api/auth/config" && method === "GET") return await authConfig(env);
     if (path === "/api/auth/google/start" && method === "GET") return await authStart(request, env, url);
     if (path === "/api/auth/google/callback" && method === "GET") return await authCallback(request, env, url);

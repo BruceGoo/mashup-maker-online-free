@@ -4,8 +4,8 @@ import { renderCopy } from "../../lib/copy";
 import type { NativeRouteProps } from "./registry";
 
 // The about page: who runs the site, how a mashup is made here, and the
-// honest limits — one reading column, the photograph beside the long part,
-// the mix graph drawn from the mixer's real wiring, ending back at the tool.
+// honest limits — one reading column, a wide band photograph under the free
+// includes, the mix graph drawn from the mixer's real wiring, ending at the tool.
 export default function AboutPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   const primaryCta = content.ctas?.[0];
@@ -45,14 +45,7 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             return (
               <section className="section container" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>
-                <div className="split">
-                  <div className="prose">{paragraphs(section)}</div>
-                  <figure className="photo tall">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/bedroom-session.png" alt={s.bedroomAlt} loading="lazy" width={800} height={1000} />
-                    <figcaption>{s.bedroomCaption}</figcaption>
-                  </figure>
-                </div>
+                <div className="prose">{paragraphs(section)}</div>
                 <figure className="mixgraph">
                   <svg viewBox="0 0 980 300" role="img" aria-label={s.mixGraphCaption}>
                     <title>{s.mixGraphCaption}</title>
@@ -92,14 +85,21 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
               <h2 className="section-title">{section.title}</h2>
               <div className="prose">{paragraphs(section)}</div>
               {section.items?.length ? (
-                <ul className="cards">
+                <ul className="cards-2">
                   {section.items.map((item) => (
-                    <li key={item.title}>
+                    <li key={item.title} className="card">
                       <strong>{item.title}</strong>
                       <p>{renderCopy(item.body)}</p>
                     </li>
                   ))}
                 </ul>
+              ) : null}
+              {section.id === "what-free-includes" ? (
+                <figure className="band">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/bedroom-session.png" alt={s.bedroomAlt} loading="lazy" width={1880} height={1253} />
+                  <figcaption>{s.bedroomCaption}</figcaption>
+                </figure>
               ) : null}
               {index === content.sections.length - 1 && primaryCta ? (
                 <p className="closing">

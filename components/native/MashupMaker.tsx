@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { track } from "../../lib/site-events";
 import { analyzeDeck, toMono, wrapBeat } from "../../lib/mashup/detect";
 import { LiveMixer,
   encodeMp3,
@@ -116,6 +117,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
   const mixerRef = useRef<LiveMixer | null>(null);
   const urlRef = useRef("");
   const encodeToken = useRef(0);
+  const attemptRef = useRef("");
   const lastEncoded = useRef("");
   const encodeTimer = useRef<number | null>(null);
   const stateRef = useRef(state);
@@ -134,6 +136,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
   }
 
   function fail(nextReason: ErrorReason, message: string) {
+    if (attemptRef.current) track("task_error", { attempt_id: attemptRef.current, reason: nextReason });
     setReason(nextReason);
     setState("error");
     setHint(message);
@@ -163,6 +166,12 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       return;
     }
     if (stateRef.current === "working") return;
+
+    // One attempt id per mix: task_start sets it, task_complete / task_error
+    // / export reuse it (owner-accounts.md "Events").
+    const attempt = `at_${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 6)}`;
+    attemptRef.current = attempt;
+    track("task_start", { attempt_id: attempt });
 
     setHint("");
     setReason("");
@@ -229,6 +238,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         duration: mashupDuration(bufA, bufB, { mix: mixRef.current, offset: offsetRef.current, ratio, align }),
       });
       setState("success");
+      track("task_complete", { attempt_id: attempt, bpm: Math.round(infoA.bpm) });
       setProgress(100);
     } catch (error) {
       if (error instanceof ToolError) {
@@ -395,6 +405,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       link.href = URL.createObjectURL(blob);
       link.download = "mashup.wav";
       link.click();
+      track("export", { format: "wav", attempt_id: attemptRef.current });
       window.setTimeout(() => URL.revokeObjectURL(link.href), 4000);
     } finally {
       setWavBusy(false);
@@ -743,7 +754,12 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
 
             <div className="download-row">
               {downloadUrl ? (
-                <a className="btn btn-primary" href={downloadUrl} download={fileName}>
+                <a
+                  className="btn btn-primary"
+                  href={downloadUrl}
+                  download={fileName}
+                  onClick={() => track("export", { format: "mp3", attempt_id: attemptRef.current })}
+                >
                   {s.download}
                 </a>
               ) : encodePct !== null ? (

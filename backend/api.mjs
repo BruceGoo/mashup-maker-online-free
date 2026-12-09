@@ -34,6 +34,18 @@ const PRO_SONG_CAP_SECONDS = 720; // 12 minutes
 const PRO_SEPARATIONS_PER_MONTH = 60;
 const CONTACT_LIMIT_PER_HOUR = 5;
 const CONTACT_ROUTE = "/api/_site/contact";
+const EVENTS_ROUTE = "/api/_site/events";
+const EVENTS_LIMIT_PER_HOUR = 240;
+// Funnel events a page must never claim for itself: the Worker writes them
+// at the moment each happens (memory 2026-12-03), and this route refuses
+// those names with 400 so nothing page-sent can fake a payment.
+const WORKER_ONLY_EVENTS = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const SEPARATE_ROUTE = "stems/separate";
 
 const SITE_LINKS = [
@@ -203,6 +215,7 @@ async function payCheckoutPost(request, env, url) {
   if (!plan) return jsonResponse({ error: "unknown_plan" }, 400);
   const session = await createCheckout(request, env, url, plan);
   if (!session?.url) return jsonResponse({ error: "checkout_failed" }, 502);
+  await recordWorkerEvent(env, "checkout_started", { plan }, "/api/pay/checkout");
   return jsonResponse({ url: session.url, id: session.id });
 }
 
@@ -234,6 +247,7 @@ async function payCheckoutGet(request, env, url) {
       preview,
     });
   }
+  await recordWorkerEvent(env, "checkout_started", { plan }, "/api/pay/checkout");
   return Response.redirect(session.url, 303);
 }
 
@@ -283,6 +297,20 @@ async function payWebhook(request, env) {
         )
         .bind(email, active ? obj.status : "canceled", obj.current_period_end ? obj.current_period_end * 1000 : null)
         .run();
+      if (event.type === "checkout.session.completed") {
+        // The plan is granted now: report completion and the purchase at
+        // this moment, never on page load.
+        await recordWorkerEvent(env, "checkout_completed", { plan: obj.metadata?.plan ?? "pro" }, "/api/pay/webhook");
+        await recordWorkerEvent(
+          env,
+          "purchase",
+          {
+            plan: obj.metadata?.plan ?? "pro",
+            amount_usd: obj.amount_total != null ? obj.amount_total / 100 : null,
+          },
+          "/api/pay/webhook",
+        );
+      }
     } else if (event.type === "customer.subscription.deleted") {
       await env.DB
         .prepare("UPDATE shipsite_subscriptions SET tier = 'free', status = 'canceled' WHERE account_email = ?")
@@ -431,6 +459,54 @@ async function stemsJob(request, env, url) {
   });
 }
 
+// -------------------------------------------------------------- events ---
+
+// A funnel row the Worker writes itself: "evt_" + 16 hex, at the moment the
+// event happens (checkout started / completed, purchase). Browser rows come
+// in through siteEvent below; every row in shipsite_events uses evt_.
+async function recordWorkerEvent(env, name, props, path) {
+  if (!env.DB) return;
+  const id = `evt_${[...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")}`;
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')")
+    .bind(id, name, path, JSON.stringify(props ?? {}), new Date().toISOString())
+    .run();
+}
+
+// The browser's event record: page_view and the tool funnel rows
+// (task_start, task_complete, task_error, export). The Worker-written funnel
+// names are refused here with 400 and stored nowhere — that is the design
+// (memory 2026-12-03): a payment a page claims is no payment.
+async function siteEvent(request, env) {
+  const body = await readJson(request);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return jsonResponse({ error: "bad_name" }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
+  if (!env.DB) return jsonResponse({ error: "not_set_up" }, 503);
+  const path = typeof body.path === "string" ? body.path.slice(0, 300) : "";
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  const visitor = await visitorId(request);
+  const period = periodHour();
+  const used = await quotaCount(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  if (used >= EVENTS_LIMIT_PER_HOUR) return jsonResponse({ error: "rate_limited" }, 429);
+  await quotaBump(env, { visitorId: visitor, route: EVENTS_ROUTE, period });
+  const id = `evt_${[...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")}`;
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid)
+    .run();
+  // Rows older than 90 days are noise: drop them opportunistically.
+  if (Math.random() < 0.02) {
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < datetime('now', '-90 days')").run();
+  }
+  return jsonResponse({ ok: true });
+}
+
 // ---------------------------------------------------------------- contact ---
 
 async function contact(request, env) {
@@ -477,6 +553,7 @@ export async function handleApi(request, env, url) {
     if (jobMatch && method === "GET") return await stemsJob(request, env, url);
 
     if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
+    if (path === EVENTS_ROUTE && method === "POST") return await siteEvent(request, env);
 
     return jsonResponse({ error: "not_found" }, 404);
   } catch (error) {

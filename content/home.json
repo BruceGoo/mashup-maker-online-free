@@ -27,7 +27,7 @@
         },
         {
           "title": "The beats and keys get matched",
-          "body": "Tempo sync stretches the slower song to fit the faster one, and key detection tells you whether the two keys sit together or clash before you commit."
+          "body": "Tempo sync stretches the second song to match the first one's tempo, and key detection tells you whether the two keys sit together or clash before you commit."
         },
         {
           "title": "Preview with the waveform",
@@ -71,7 +71,7 @@
     },
     {
       "question": "Do my songs get uploaded?",
-      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation sends your audio to our server for higher quality; that is the only step that ever uploads anything."
+      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation passes your audio to the cloud separation provider for that one processing run; that is the only step that ever uploads anything."
     },
     {
       "question": "My song is longer than 6 minutes. What are my options?",

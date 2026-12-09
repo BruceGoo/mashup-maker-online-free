@@ -2,7 +2,7 @@
   "title": "About Mashup Maker Online Free",
   "description": "Who runs Mashup Maker Online Free, how a two-song mashup is made in your browser, and what the tool honestly does and does not do.",
   "h1": "About Mashup Maker Online Free",
-  "heroText": "Mashup Maker Online Free is an independent site for making a two-song mashup in your browser. You pick two audio files, the tool lines them up and mixes them, and you export an MP3. No sign-up is needed to make a mix.",
+  "heroText": "Mashup Maker Online Free is an independent site for making a two-song mashup in your browser. You pick two audio files, the tool lines them up and mixes them, and you export an MP3. Making a mix costs nothing and needs no sign-up, and the free mix never leaves your device.",
   "ctas": [
     {
       "label": "Make a mashup",
@@ -22,6 +22,29 @@
       "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key before they are layered. Where the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
     },
     {
+      "id": "what-free-includes",
+      "title": "What free includes",
+      "body": "The free path is the whole core job: two songs in, one finished mashup out, on your own device.",
+      "items": [
+        {
+          "title": "Browser mixing, start to finish",
+          "body": "Tempo sync, key detection, a live waveform preview, mix and offset sliders and a crossfade — all in the page, with nothing to install."
+        },
+        {
+          "title": "Free MP3 download",
+          "body": "Export the finished mashup as an MP3 and keep the file. The download is part of the free path, not a paid extra."
+        },
+        {
+          "title": "Songs up to 6 minutes",
+          "body": "Each of your two files can run to six minutes on the free path, enough for a full song in most cases."
+        },
+        {
+          "title": "No account, no ads, no queue",
+          "body": "There is no sign-up wall, no advertising and no waiting room before your first mix — you open the page and start."
+        }
+      ]
+    },
+    {
       "id": "stem-separation",
       "title": "Stem separation is the paid extra",
       "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser, because it needs more computing power than a browser holds: the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes. That step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
@@ -37,18 +60,54 @@
       "body": "The site is run independently by its owner. If a mix sounds wrong, a file will not load, or you want a feature it does not have, write through the form on the contact page — that is the fastest way to reach the person who can fix it."
     }
   ],
+  "faq": [
+    {
+      "question": "Is Mashup Maker Online Free really free?",
+      "answer": "Yes. Mixing two songs, previewing the blend and downloading the finished MP3 all cost nothing, with no account and no card. The paid Pro plan — cloud stem separation, WAV export and 12-minute songs — is coming soon."
+    },
+    {
+      "question": "Do I need to sign up?",
+      "answer": "No. There is no sign-in anywhere on the site and nothing to install. You open the home page, pick two audio files from your device and the mix starts."
+    },
+    {
+      "question": "Are my songs uploaded to a server?",
+      "answer": "No. The free mix runs entirely in your browser and neither file is ever uploaded. Only Pro's cloud stem separation passes audio anywhere — to the cloud separation provider for that one processing run — and that step is not part of the free mix."
+    },
+    {
+      "question": "What audio files can I use?",
+      "answer": "Common audio files from your device: MP3, WAV, M4A, OGG and FLAC. The free path caps each song at 6 minutes; the coming Pro plan raises the cap to 12 minutes per song."
+    },
+    {
+      "question": "Where does the finished mashup go?",
+      "answer": "It is exported to your device and stays there. The site does not host a music library, publish your mixes or record your listening history."
+    }
+  ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About Mashup Maker Online Free",
-    "author": {
-      "@type": "Organization",
-      "name": "Mashup Maker Online Free"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Mashup Maker Online Free"
-    },
-    "dateModified": "2026-12-02"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About Mashup Maker Online Free",
+        "author": {
+          "@type": "Organization",
+          "name": "Mashup Maker Online Free"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mashup Maker Online Free"
+        },
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is Mashup Maker Online Free really free?" },
+          { "@type": "Question", "name": "Do I need to sign up?" },
+          { "@type": "Question", "name": "Are my songs uploaded to a server?" },
+          { "@type": "Question", "name": "What audio files can I use?" },
+          { "@type": "Question", "name": "Where does the finished mashup go?" }
+        ]
+      }
+    ]
   }
 }

@@ -91,6 +91,16 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             <section className="section container" id={section.id} key={section.id}>
               <h2 className="section-title">{section.title}</h2>
               <div className="prose">{paragraphs(section)}</div>
+              {section.items?.length ? (
+                <ul className="cards">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p>{renderCopy(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {index === content.sections.length - 1 && primaryCta ? (
                 <p className="closing">
                   <a className="closing-link" href={primaryCta.href}>
@@ -101,6 +111,20 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             </section>
           );
         })}
+
+        {content.faq?.length ? (
+          <section className="section container" id="faq">
+            <h2 className="section-title">Common questions</h2>
+            <div className="faq-list">
+              {content.faq.map((qa) => (
+                <details className="faq" key={qa.question}>
+                  <summary>{qa.question}</summary>
+                  <p>{renderCopy(qa.answer)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

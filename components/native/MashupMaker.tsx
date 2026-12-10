@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { trackEvent } from "../../lib/telemetry";
 import { analyzeDeck, toMono, wrapBeat } from "../../lib/mashup/detect";
 import { LiveMixer,
   encodeMp3,
@@ -167,6 +168,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
     setHint("");
     setReason("");
     setState("working");
+    trackEvent("task_start");
     setProgress(3);
     setFactsA("");
     setFactsB("");
@@ -229,6 +231,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         duration: mashupDuration(bufA, bufB, { mix: mixRef.current, offset: offsetRef.current, ratio, align }),
       });
       setState("success");
+      trackEvent("task_complete");
       setProgress(100);
     } catch (error) {
       if (error instanceof ToolError) {
@@ -535,7 +538,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       className="tool"
       noValidate
       data-tool
-      data-state={state}
+      data-state={state === "success" && !downloadUrl ? "encoding" : state}
       data-capability="mashup-maker"
       data-operation="tool-spec"
       data-task-reason={reason || undefined}
@@ -743,7 +746,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
 
             <div className="download-row">
               {downloadUrl ? (
-                <a className="btn btn-primary" href={downloadUrl} download={fileName}>
+                <a className="btn btn-primary" href={downloadUrl} download={fileName} onClick={() => trackEvent("export")}>
                   {s.download}
                 </a>
               ) : encodePct !== null ? (

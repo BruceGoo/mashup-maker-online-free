@@ -431,6 +431,37 @@ async function stemsJob(request, env, url) {
   });
 }
 
+// ---------------------------------------------------------------- events ---
+
+const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "export"]);
+// A payment a page claims is no payment: these names are recorded by the
+// Worker itself where they happen, never accepted from a page (2026-12-03).
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+async function eventsPost(request, env) {
+  const body = await readJson(request);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAMES.has(name)) return jsonResponse({ error: "unknown_event" }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
+  const path = typeof body.path === "string" ? body.path.slice(0, 200) : "";
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  // Self-create, so a database migrated before this table existed still works.
+  // This is the schema the remote D1 databases already carry (occurred_at, sid).
+  await env.DB
+    .prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
+    )
+    .run();
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid)
+    .run();
+  return jsonResponse({ ok: true });
+}
+
 // ---------------------------------------------------------------- contact ---
 
 async function contact(request, env) {
@@ -443,10 +474,17 @@ async function contact(request, env) {
   const period = periodHour();
   const used = await quotaCount(env, { visitorId: id, route: CONTACT_ROUTE, period });
   if (used >= CONTACT_LIMIT_PER_HOUR) return jsonResponse({ error: "rate_limited" }, 429);
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const msgId = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   await quotaBump(env, { visitorId: id, route: CONTACT_ROUTE, period });
+  // The remote D1 schema stores each message as a JSON payload with the page
+  // path it came from, not as bare email/message columns.
+  const pagePath = typeof body.path === "string" ? body.path.slice(0, 200) : "/contact/";
+  const name = typeof body.name === "string" ? body.name.trim().slice(0, 200) : "";
+  const payload = JSON.stringify({ name, email, message });
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), email, message, Date.now())
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(msgId, pagePath, payload, Date.now())
     .run();
   return jsonResponse({ ok: true });
 }
@@ -477,6 +515,7 @@ export async function handleApi(request, env, url) {
     if (jobMatch && method === "GET") return await stemsJob(request, env, url);
 
     if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
+    if (path === "/api/_site/events" && method === "POST") return await eventsPost(request, env);
 
     return jsonResponse({ error: "not_found" }, 404);
   } catch (error) {

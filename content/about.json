@@ -19,7 +19,7 @@
     {
       "id": "how-a-mix-is-made",
       "title": "How a mix is made",
-      "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key before they are layered. Where the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
+      "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow — before they are layered.\n\nWhere the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
     },
     {
       "id": "what-free-includes",
@@ -28,15 +28,15 @@
       "items": [
         {
           "title": "Browser mixing, start to finish",
-          "body": "Tempo sync, key detection, a live waveform preview, mix and offset sliders and a crossfade — all in the page, with nothing to install."
+          "body": "Tempo sync, key detection, a live waveform preview, mix and offset sliders and a crossfade — all in the page, played through the browser's own [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), with nothing to install."
         },
         {
           "title": "Free MP3 download",
           "body": "Export the finished mashup as an MP3 and keep the file. The download is part of the free path, not a paid extra."
         },
         {
-          "title": "Songs up to 6 minutes",
-          "body": "Each of your two files can run to six minutes on the free path, enough for a full song in most cases."
+          "title": "Room for a full song",
+          "body": "Each of your two files can run the length of a typical track on the free path, so you rarely have to trim a song before mixing it."
         },
         {
           "title": "No account, no ads, no queue",
@@ -47,7 +47,7 @@
     {
       "id": "stem-separation",
       "title": "Stem separation is the paid extra",
-      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser, because it needs more computing power than a browser holds: the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes. That step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
+      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser. It needs more computing power than a browser holds, so the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes.\n\nThat step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
     },
     {
       "id": "what-it-does-not-do",
@@ -57,7 +57,7 @@
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "The site is run independently by its owner. If a mix sounds wrong, a file will not load, or you want a feature it does not have, write through the form on the contact page — that is the fastest way to reach the person who can fix it."
+      "body": "Mashup Maker Online Free is run independently by its owner. If a mix sounds wrong, a file will not load, or you want a feature it does not have, write through the form on the contact page — that is the fastest way to reach the person who can fix it."
     }
   ],
   "faq": [

@@ -22,6 +22,11 @@
       "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow — before they are layered.\n\nWhere the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
     },
     {
+      "id": "how-audio-is-processed",
+      "title": "How your audio is processed in the browser",
+      "body": "The whole free mix runs on your own device. Your two files are read by the browser, decoded, beat-matched and played through the browser's own [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) — nothing is installed, and neither file is ever uploaded. Only the paid Pro step, cloud stem separation, passes audio anywhere: it sends one file to the cloud separation provider for that single processing run and deletes it as soon as the job finishes."
+    },
+    {
       "id": "what-free-includes",
       "title": "What free includes",
       "body": "The free path is the whole core job: two songs in, one finished mashup out, on your own device.",
@@ -53,6 +58,16 @@
       "id": "what-it-does-not-do",
       "title": "What it does not do",
       "body": "The site does not host a music library or fetch songs for you: you bring files you have the right to use. It does not publish, share or distribute what you make — a mashup is exported to your device and stays there. It does not record your listening history. And it is not a full digital audio workstation; if you need multitrack editing, you will move the exported MP3 into other software."
+    },
+    {
+      "id": "first-mix",
+      "title": "How to start your first mix",
+      "body": "Open the tool, pick two audio files from your device (MP3, WAV, M4A, OGG or FLAC), and the mix starts right away — no sign-up, nothing to install. Play the blend, nudge the offset and mix balance over the waveform until it sits right, then export the MP3 to your device and keep it."
+    },
+    {
+      "id": "who-we-are",
+      "title": "Who we are",
+      "body": "Mashup Maker Online Free is an independent, owner-run site with one job: make a two-song mashup in your browser. It was built for people who want to hear two songs together — DJs planning a live set, producers sketching an idea, or anyone curious whether a track pairs well with another. If you can pick two MP3s, you can use it."
     },
     {
       "id": "who-runs-it",

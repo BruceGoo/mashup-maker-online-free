@@ -481,11 +481,27 @@
           },
           {
             "type": "prose",
+            "source": "how-audio-is-processed"
+          },
+          {
+            "type": "prose",
+            "source": "what-free-includes"
+          },
+          {
+            "type": "prose",
             "source": "stem-separation"
           },
           {
             "type": "prose",
             "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "first-mix"
+          },
+          {
+            "type": "prose",
+            "source": "who-we-are"
           },
           {
             "type": "prose",

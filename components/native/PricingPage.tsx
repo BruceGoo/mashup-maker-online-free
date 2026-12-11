@@ -181,6 +181,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <p className="closing container">
           <a className="closing-link" href="/">{content.ctas[0]?.label}</a>
         </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/mashup-maker-online-free-mp3/">
+            How to export your mashup as an MP3 online, free — formats, quality and limits
+          </a>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

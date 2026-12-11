@@ -1,0 +1,90 @@
+import MashupMaker from "./MashupMaker";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { renderCopy } from "../../lib/copy";
+import type { NativeRouteProps } from "./registry";
+
+// The MP3-export guide: the same free engine as the home, embedded as the
+// page's own working tool, with the copy agent's frozen words rendered as
+// they are below it. A searcher lands here asking how to get an MP3 out of
+// a mashup for free; the answer sits at the top (try it right here) and the
+// detail — formats, quality, limits — follows in the page's sections. The
+// last line hands the reader back to /pricing/, where Pro's extras live.
+export default function Mp3ExportPage({ route, content, config }: NativeRouteProps) {
+  const s = uiStringsFor(config.language);
+  const primaryCta = content.ctas?.[0];
+
+  return (
+    <>
+      <a className="skip-link" href="#main">{s.skipToContent}</a>
+      <SiteHeader route={route} config={config} />
+      <main id="main">
+        <div className="top-flow">
+          <section className="hero container">
+            <h1 className="hero-title">{content.h1}</h1>
+          </section>
+          <div className="container lede-item">
+            <p className="hero-lede">{renderCopy(content.heroText)}</p>
+          </div>
+          <section className="container tool-section" id="tool">
+            <MashupMaker s={s} />
+          </section>
+        </div>
+
+        {primaryCta ? (
+          <div className="container tool-after">
+            <p>
+              <a className="quiet-link" href={primaryCta.href}>
+                {primaryCta.label}
+              </a>
+            </p>
+          </div>
+        ) : null}
+
+        {content.sections.map((section) => {
+          if (section.id === "what-free-includes" || section.id === "limits") {
+            return (
+              <section className="container section" id={section.id} key={section.id}>
+                <h2 className="section-title">{section.title}</h2>
+                {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+                <div className="two-col">
+                  {section.items?.map((item) => (
+                    <div className="plan" key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{renderCopy(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          }
+          return (
+            <section className="container section" id={section.id} key={section.id}>
+              <h2 className="section-title">{section.title}</h2>
+              {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+            </section>
+          );
+        })}
+
+        {content.faq?.length ? (
+          <section className="container section" id="faq">
+            <h2 className="section-title">Questions about exporting MP3s</h2>
+            <div className="faq">
+              {content.faq.map((qa) => (
+                <details key={qa.question}>
+                  <summary>{qa.question}</summary>
+                  <p>{renderCopy(qa.answer)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <p className="closing container">
+          <a className="quiet-link" href="/pricing/">Compare the free tool with Pro on the pricing page</a>
+        </p>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

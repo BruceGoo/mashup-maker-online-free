@@ -128,6 +128,10 @@
     {
       "question": "What happens when I use up my 60 separations?",
       "answer": "Your count resets at the start of each billing month. Until then you can keep making mashups on the free device path — browser mixing and MP3 export never stop."
+    },
+    {
+      "question": "How do I export my finished mashup as an MP3?",
+      "answer": "The free path already downloads an MP3 straight from your browser. [How to export your mashup as an MP3 online for free](/mashup-maker-online-free-mp3/) walks through formats, quality settings and the song-length limits in detail."
     }
   ],
   "schema": {

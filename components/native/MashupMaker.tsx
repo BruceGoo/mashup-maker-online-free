@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { trackEvent } from "../../lib/telemetry";
+import { trackEvent, trackOnce } from "../../lib/telemetry";
 import { analyzeDeck, toMono, wrapBeat } from "../../lib/mashup/detect";
 import { LiveMixer,
   encodeMp3,
@@ -238,6 +238,14 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         if (error.reason === "decode") {
           fail("decode", formatMessage(s.errors.decode, { name: fileARef.current?.name ?? fileBRef.current?.name ?? "the file" }));
         } else {
+          if (error.reason === "too_long") {
+            // The free 6-minute cap just stopped the mix — mark the funnel
+            // step, once per session, with the reason the cap gave.
+            trackOnce("free_limit_hit", {
+              reason: "max_song_length",
+              cap_minutes: Math.round(capRef.current / 60),
+            });
+          }
           fail(
           error.reason,
           error.reason === "too_long"

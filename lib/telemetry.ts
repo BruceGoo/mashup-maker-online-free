@@ -20,3 +20,16 @@ export function trackEvent(name: string, props?: Record<string, unknown>): void 
     // never let telemetry break the page
   }
 }
+
+/** Fire an event at most once per tab session (survives client-side navigation). */
+export function trackOnce(name: string, props?: Record<string, unknown>): void {
+  if (typeof window === "undefined") return;
+  try {
+    const key = `shipsite_once:${name}`;
+    if (window.sessionStorage.getItem(key)) return;
+    window.sessionStorage.setItem(key, "1");
+  } catch {
+    // no sessionStorage: still send — the server log tolerates repeats
+  }
+  trackEvent(name, props);
+}

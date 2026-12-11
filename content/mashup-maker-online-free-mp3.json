@@ -1,0 +1,96 @@
+{
+  "title": "Export Your Mashup as an MP3 Free – Formats & Limits",
+  "description": "Export your mashup as an MP3 online for free, right in your browser. See what the free MP3 download includes, its limits, and when Pro's WAV export matters.",
+  "h1": "How to export your mashup as an MP3 online for free",
+  "heroText": "Yes. The free tool on this page exports your mashup as an MP3 in your browser — no sign-up, no upload. Your two songs mix on your own device, and the finished MP3 downloads straight from it. Below: what the free MP3 includes, why it suits most uses, and when WAV is worth having.",
+  "ctas": [
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-free-includes",
+      "title": "What the free MP3 export includes",
+      "body": "The whole export lives on this page and runs in your browser. Nothing is uploaded, nothing waits in a queue, and you never create an account.",
+      "items": [
+        {
+          "title": "Browser mixing, on your device",
+          "body": "Load two songs from your device and the engine aligns their tempo, detects their key, and shows you waveform previews while you listen. All of it happens locally, so your audio never leaves your phone or computer."
+        },
+        {
+          "title": "A finished MP3 download",
+          "body": "When your mashup sounds right, one click saves the mix as an MP3 file straight to your device — ready to send, post, or play."
+        },
+        {
+          "title": "Songs up to 6 minutes",
+          "body": "Each of your two source songs can run up to 6 minutes, which covers the large majority of pop, rock, and electronic tracks."
+        }
+      ]
+    },
+    {
+      "id": "why-mp3",
+      "title": "Why MP3 is the right export — and when it isn't",
+      "body": "For almost everything a mashup is made for, MP3 is the format you want. There is one kind of work where a lossless file earns its keep.",
+      "items": [
+        {
+          "title": "MP3 plays everywhere",
+          "body": "Phones, laptops, messaging apps, social platforms, car stereos, DJ software — every one of them takes MP3 without a second thought. It's the format your listeners already receive everything else in."
+        },
+        {
+          "title": "It keeps the file light",
+          "body": "An MP3 mashup is small enough to send in a chat, attach to an email, or drop into a video editor without filling your storage."
+        },
+        {
+          "title": "When WAV matters instead",
+          "body": "If you plan to keep editing — mastering the mix, layering it under a video's audio, or reworking it in a DAW — a lossless WAV avoids the small quality cost that MP3 compression carries. For a finished track you share and play, you won't hear the difference."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "The limits, plainly",
+      "body": "One export format sits on the free path, and it's the one most people need.",
+      "items": [
+        {
+          "title": "Free exports MP3 only",
+          "body": "The free download is an MP3, full stop. WAV export is part of Pro, alongside longer 12-minute songs and faster cloud processing — the full split is on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "No watermark on the free MP3",
+          "body": "Your free download is the complete mashup, clean from start to finish. No voice tag, no overlay, nothing stamped into the audio."
+        }
+      ]
+    },
+    {
+      "id": "export-yours",
+      "title": "Export yours now",
+      "body": "The tool at the top of this page is the same free engine described above — pick your two songs, let them sync, listen, and download the MP3.",
+      "items": [
+        {
+          "title": "Mix and export free",
+          "body": "Scroll up to the mixer, drop in your songs, and make your mashup — your MP3 downloads straight from your browser."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What bitrate is the free MP3?",
+      "answer": "The export is a standard MP3 encoded at a fixed quality chosen for clear listening at a shareable file size. You don't pick a bitrate — one click saves the finished file."
+    },
+    {
+      "question": "What file formats can I load?",
+      "answer": "You pick audio files stored on your device. Standard audio files work, and MP3s are the most common starting point."
+    },
+    {
+      "question": "Does the MP3 keep the tempo and key fix?",
+      "answer": "Yes. The tempo sync and key detection happen while your mashup is mixed in the browser, so the MP3 you download is the aligned, finished mix — nothing needs fixing afterwards."
+    },
+    {
+      "question": "Is it really free?",
+      "answer": "Really. The browser mixing, the MP3 export, and the download cost nothing, need no account, and never ask for a card. Your audio stays on your device the whole time."
+    }
+  ]
+}

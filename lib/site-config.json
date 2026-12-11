@@ -212,6 +212,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/mashup-maker-online-free-mp3/",
+      "contentKey": "mashup-maker-online-free-mp3",
+      "role": "tool_adjacent",
+      "title": "Export Your Mashup as an MP3 Free – Formats & Limits",
+      "description": "Export your mashup as an MP3 online for free, right in your browser. See what the free MP3 download includes, its limits, and when Pro's WAV export matters.",
+      "index": true,
+      "navLabel": "MP3 export",
+      "lastModified": "2026-12-11",
+      "canonical": "/mashup-maker-online-free-mp3/"
     }
   ],
   "nav": [
@@ -222,6 +233,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "MP3 export",
+      "href": "/mashup-maker-online-free-mp3/"
     }
   ],
   "navGroups": [],
@@ -1038,8 +1053,7 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   }
 }

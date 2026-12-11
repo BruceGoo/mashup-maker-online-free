@@ -433,7 +433,14 @@ async function stemsJob(request, env, url) {
 
 // ---------------------------------------------------------------- events ---
 
-const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "export"]);
+const EVENT_NAMES = new Set([
+  "page_view",
+  "task_start",
+  "task_complete",
+  "export",
+  "free_limit_hit",
+  "paywall_shown",
+]);
 // A payment a page claims is no payment: these names are recorded by the
 // Worker itself where they happen, never accepted from a page (2026-12-03).
 const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
@@ -460,6 +467,23 @@ async function eventsPost(request, env) {
     .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid)
     .run();
   return jsonResponse({ ok: true });
+}
+
+// Real, count-only proof for the pricing page: how many free mixes actually
+// finished in the last 7 days. No names, no sessions — one number from the
+// same event log the funnel reads.
+async function statsGet(env) {
+  await env.DB
+    .prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
+    )
+    .run();
+  const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const row = await env.DB
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?")
+    .bind(cutoff)
+    .first();
+  return jsonResponse({ ok: true, mashups7d: Number(row?.n ?? 0) });
 }
 
 // ---------------------------------------------------------------- contact ---
@@ -516,6 +540,7 @@ export async function handleApi(request, env, url) {
 
     if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
     if (path === "/api/_site/events" && method === "POST") return await eventsPost(request, env);
+    if (path === "/api/_site/stats" && method === "GET") return await statsGet(env);
 
     return jsonResponse({ error: "not_found" }, 404);
   } catch (error) {

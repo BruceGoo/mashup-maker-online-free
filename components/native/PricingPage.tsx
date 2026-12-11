@@ -2,6 +2,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy";
 import type { NativeRouteProps } from "./registry";
+import PlanTrust from "./PlanTrust";
 
 // The pricing page's role: the buyer scans three plans side by side, checks
 // what each includes against the comparison table, and reaches the tool's
@@ -105,6 +106,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     );
                   })}
                 </div>
+                <PlanTrust />
               </section>
             );
           }

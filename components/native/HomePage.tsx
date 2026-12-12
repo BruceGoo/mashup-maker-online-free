@@ -14,12 +14,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   const primaryCta = content.ctas?.[0];
   const secondaryCta = content.ctas?.[1];
-  const lastCheckedAt = (content as { lastCheckedAt?: string }).lastCheckedAt ?? "";
-  const lastCheckedLabel = lastCheckedAt
-    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(
-        new Date(lastCheckedAt),
-      )
-    : "";
 
   return (
     <>
@@ -29,11 +23,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="top-flow">
           <section className="hero container">
             <h1 className="hero-title">{content.h1}</h1>
-            {lastCheckedLabel ? (
-              <p className="updated">
-                Last updated <time dateTime={lastCheckedAt}>{lastCheckedLabel}</time>
-              </p>
-            ) : null}
           </section>
           <section className="container tool-section" id="tool">
             <MashupMaker s={s} />

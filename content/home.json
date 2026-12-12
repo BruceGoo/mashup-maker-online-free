@@ -50,9 +50,9 @@
       "title": "Choosing two songs that fit: key and tempo"
     },
     {
-      "body": "Everything runs in the browser, so the same page works on a phone, a tablet and a desktop computer — nothing to install, no app, no account. On a phone the touch sliders stand in for fine mouse control, and headphones help you judge the mix balance more precisely than speakers do.",
+      "body": "The mixer adapts to the screen you bring it to. On a phone the touch sliders stand in for fine mouse control, and the waveform preview reflows to the smaller display instead of shrinking into a corner; on a desktop the same sliders take fine mouse adjustments. Headphones help you judge the mix balance more precisely than speakers do, whichever device you mix on. And while the mixer works, the two files stay on your own machine — it reads and blends them locally, so the mix you hear exists nowhere but your device until you download it.",
       "id": "devices",
-      "title": "Phone, tablet or computer — nothing to install"
+      "title": "Phone, tablet or computer — one mixer, adapted to each"
     },
     {
       "body": "What goes in, what comes out, and where the heavy work runs.",

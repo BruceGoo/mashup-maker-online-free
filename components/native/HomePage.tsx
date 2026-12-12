@@ -24,12 +24,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <section className="hero container">
             <h1 className="hero-title">{content.h1}</h1>
           </section>
-          <div className="container lede-item">
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-          </div>
           <section className="container tool-section" id="tool">
             <MashupMaker s={s} />
           </section>
+          {/* The lede sits under the tool: the first screen carries the
+              headline and the tool only, and the explanation follows. On a
+              phone the order rules in frame/global CSS keep this order. */}
+          <div className="container lede-item">
+            <p className="hero-lede">{renderCopy(content.heroText)}</p>
+          </div>
         </div>
 
         {secondaryCta ? (

@@ -34,12 +34,12 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
               </p>
             ) : null}
           </section>
-          <div className="container lede-item">
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-          </div>
           <section className="container tool-section" id="tool">
             <MashupMaker s={s} />
           </section>
+          <div className="container lede-item">
+            <p className="hero-lede">{renderCopy(content.heroText)}</p>
+          </div>
         </div>
 
         {primaryCta ? (

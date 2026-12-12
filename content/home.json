@@ -19,24 +19,6 @@
     {
       "body": "Four steps from two files to one track, with no account and no waiting room before your first mix.",
       "id": "how-it-works",
-      "steps": [
-        {
-          "body": "Choose two audio files from your device. Mixing starts right away in your browser — no sign up, nothing to install.",
-          "title": "Add your two songs"
-        },
-        {
-          "body": "Tempo sync stretches the second song to match the first one's tempo, and key detection tells you whether the two keys sit together or clash before you commit.",
-          "title": "The beats and keys get matched"
-        },
-        {
-          "body": "Play the blend in the page and nudge the offset and mix balance while you watch the waveform, until the drop lands where you want it.",
-          "title": "Preview with the waveform"
-        },
-        {
-          "body": "Export the finished mashup as an MP3 and keep it. The download is part of the free path, not a paid extra.",
-          "title": "Download the MP3"
-        }
-      ],
       "title": "How it works"
     },
     {
@@ -47,17 +29,17 @@
     {
       "body": "What goes in, what comes out, and where the heavy work runs.",
       "id": "formats",
+      "title": "Formats and limits",
       "items": [
         {
-          "body": "Export your mix as an MP3, free, with songs up to 6 minutes each.",
+          "body": "Export your mix with a [free MP3 download](/mashup-maker-online-free-mp3/), saved right in your browser, with songs up to 6 minutes each.",
           "title": "Free: MP3 download"
         },
         {
           "body": "Cloud separation splits a song into vocals and accompaniment, so you can drop the vocal entirely or build the mix from the instrumental — vocal-remover work comes free with every separation.",
           "title": "Pro: stems for deeper edits"
         }
-      ],
-      "title": "Formats and limits"
+      ]
     },
     {
       "body": "Questions people ask before their first mix.",

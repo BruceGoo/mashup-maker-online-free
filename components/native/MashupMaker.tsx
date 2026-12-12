@@ -119,6 +119,8 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
   const encodeToken = useRef(0);
   const lastEncoded = useRef("");
   const encodeTimer = useRef<number | null>(null);
+  const waitTimerRef = useRef<number | null>(null);
+  const [waitOffer, setWaitOffer] = useState(false);
   const stateRef = useRef(state);
   const mixRef = useRef(mix);
   const offsetRef = useRef(offset);
@@ -169,6 +171,11 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
     setReason("");
     setState("working");
     trackEvent("task_start");
+    // Wait-offer card: shown beside the progress after 15 s of work, at most
+    // once per attempt. It carries the funnel's wait moment (data-shipsite).
+    setWaitOffer(false);
+    if (waitTimerRef.current) window.clearTimeout(waitTimerRef.current);
+    waitTimerRef.current = window.setTimeout(() => setWaitOffer(true), 15000);
     setProgress(3);
     setFactsA("");
     setFactsB("");
@@ -276,6 +283,17 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       alive = false;
     };
   }, []);
+
+  // The wait-offer card belongs to the attempt only: when the job ends
+  // (success, error or reset) its timer is dropped and the card goes away.
+  useEffect(() => {
+    if (state === "working") return;
+    if (waitTimerRef.current) {
+      window.clearTimeout(waitTimerRef.current);
+      waitTimerRef.current = null;
+    }
+    setWaitOffer(false);
+  }, [state]);
 
   // Keep the export in step with the sliders: any change after a result
   // re-renders the MP3 (debounced), so what downloads is what the sliders
@@ -700,6 +718,26 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
             <p className="stage-line">{s.stages[stage]}</p>
           </div>
         ) : null}
+        {state === "working" && waitOffer ? (
+          <aside
+            className="upsell-card"
+            data-shipsite-paywall
+            data-shipsite-moment="wait"
+            data-shipsite-offer="pro-monthly"
+            data-shipsite-wait-offer="waitlist"
+          >
+            <p className="upsell-title">{s.upsellWaitTitle}</p>
+            <p className="upsell-body">{s.upsellWaitBody}</p>
+            <a
+              className="btn btn-secondary"
+              href="/pricing/"
+              data-shipsite-cta
+              onClick={() => trackEvent("upgrade_clicked", { moment: "wait" })}
+            >
+              {s.upsellCta}
+            </a>
+          </aside>
+        ) : null}
       </div>
 
       <div data-tool-output>
@@ -707,6 +745,20 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
           <p className="notice notice-bad" role="alert">
             {hint}
           </p>
+        ) : null}
+        {state === "error" && reason === "too_long" ? (
+          <aside
+            className="upsell-card"
+            data-shipsite-paywall
+            data-shipsite-moment="limit"
+            data-shipsite-offer="pro-monthly"
+          >
+            <p className="upsell-title">{s.upsellLimitTitle}</p>
+            <p className="upsell-body">{s.upsellLimitBody}</p>
+            <a className="btn btn-secondary" href="/pricing/" data-shipsite-cta>
+              {s.upsellCta}
+            </a>
+          </aside>
         ) : null}
         {state === "success" && result ? (
           <div className="result">

@@ -542,6 +542,23 @@ textarea:focus-visible,
 }
 .notice-bad { background: var(--bad-soft); color: var(--bad); }
 .notice-ok { background: var(--ok-soft); color: var(--ok); }
+.upsell-card {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-control);
+  padding: 0.75rem 1rem;
+  margin-top: var(--space-related);
+}
+.upsell-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 0.35rem;
+}
+.upsell-body {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.65rem;
+}
 
 /* ---------- Cards, steps, bands ---------- */
 .card {

@@ -68,6 +68,11 @@ export type UiStrings = {
   contactOk: string;
   contactFail: string;
   pricesRecorded: string;
+  upsellLimitTitle: string;
+  upsellLimitBody: string;
+  upsellWaitTitle: string;
+  upsellWaitBody: string;
+  upsellCta: string;
 };
 
 const en: UiStrings = {
@@ -141,6 +146,11 @@ const en: UiStrings = {
   contactOk: "Thanks — your message is in. A reply goes to your email within a few days.",
   contactFail: "That didn't go through (error {code}). Try again in a moment.",
   pricesRecorded: "Prices recorded ",
+  upsellLimitTitle: "The free cap stopped this mix",
+  upsellLimitBody: "Each song is capped at 6 minutes on the free plan. Pro is planned to lift the cap — see what it will include.",
+  upsellWaitTitle: "Still mixing…",
+  upsellWaitBody: "Your mix runs free however long it takes. Pro, planned for later, adds longer songs and lossless WAV.",
+  upsellCta: "See the plans",
 };
 
 export function formatMessage(template: string, values: Record<string, string | number>): string {

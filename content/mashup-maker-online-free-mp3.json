@@ -1,6 +1,6 @@
 {
   "title": "Mashup Maker Online Free MP3 – Export Your Mix Free",
-  "description": "Export your mashup as an MP3 free with this mashup maker online free MP3 export guide: browser mixing, what the free MP3 download includes, its limits, and when WAV matters.",
+  "description": "Mashup maker online free MP3 export in your browser: mix two songs, download the MP3 free, and see the free tier's limits and when Pro's WAV matters.",
   "h1": "How to export your mashup as an MP3 online for free",
   "lastCheckedAt": "2026-12-11",
   "heroText": "Yes. The free tool on this page exports your mashup as an MP3 in your browser — no sign-up, no upload. Your two songs mix on your own device, and the finished MP3 downloads straight from it. Below: what the free MP3 includes, why it suits most uses, and when WAV is worth having.",
@@ -27,6 +27,40 @@
       ]
     },
     {
+      "id": "why-mp3",
+      "title": "Why MP3 is the right export — and when it isn't",
+      "body": "For almost everything a mashup is made for, MP3 is the format you want. There is one kind of work where a lossless file earns its keep.",
+      "items": [
+        {
+          "title": "MP3 plays everywhere",
+          "body": "Phones, laptops, messaging apps, social platforms, car stereos, DJ software — every one of them takes MP3 without a second thought. It's the format your listeners already receive everything else in."
+        },
+        {
+          "title": "It keeps the file light",
+          "body": "An MP3 mashup is small enough to send in a chat, attach to an email, or drop into a video editor without filling your storage."
+        },
+        {
+          "title": "When WAV matters instead",
+          "body": "If you plan to keep editing — mastering the mix, layering it under a video's audio, or reworking it in a DAW — a lossless WAV avoids the small quality cost that MP3 compression carries. For a finished track you share and play, you won't hear the difference."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "The limits, plainly",
+      "body": "One export format sits on the free path, and it's the one most people need.",
+      "items": [
+        {
+          "title": "Free exports MP3 only",
+          "body": "The free download is an MP3, full stop. WAV export is part of Pro, alongside longer 12-minute songs and faster cloud processing — the full split is on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "No watermark on the free MP3",
+          "body": "Your free download is the complete mashup, clean from start to finish. No voice tag, no overlay, nothing stamped into the audio."
+        }
+      ]
+    },
+    {
       "body": "Three sliders in this online mashup editor do most of the work. Mix balance sets how loud each song sits — 60/40 keeps the first song leading with the second one layered underneath; slide it toward 50/50 when both vocals deserve equal space. Offset moves the second song earlier or later in time, so a chorus lands on top of a chorus instead of a verse. Crossfade smooths the seam where the two songs overlap, so neither vocal cuts in mid-word. Every change plays back instantly over the waveform preview, and this free mashup editor never locks any of these controls behind a plan.",
       "id": "editor-controls",
       "title": "The editor: what mix balance, offset and crossfade actually do"
@@ -40,6 +74,17 @@
       "body": "The mixer adapts to the screen you bring it to. On a phone the touch sliders stand in for fine mouse control, and the waveform preview reflows to the smaller display instead of shrinking into a corner; on a desktop the same sliders take fine mouse adjustments. Headphones help you judge the mix balance more precisely than speakers do, whichever device you mix on. And while the mixer works, the two files stay on your own machine — it reads and blends them locally, so the mix you hear exists nowhere but your device until you download it.",
       "id": "devices",
       "title": "Phone, tablet or computer — one mixer, adapted to each"
+    },
+    {
+      "id": "export-yours",
+      "title": "Export yours now",
+      "body": "The tool at the top of this page is the same free engine described above — pick your two songs, let them sync, listen, and download the MP3.",
+      "items": [
+        {
+          "title": "Mix and export free",
+          "body": "Scroll up to the mixer, drop in your songs, and make your mashup — your MP3 downloads straight from your browser."
+        }
+      ]
     }
   ],
   "faq": [

@@ -19,7 +19,25 @@
     {
       "body": "Four steps from two files to one track, with no account and no waiting room before your first mix.",
       "id": "how-it-works",
-      "title": "How it works"
+      "title": "How it works",
+      "steps": [
+        {
+          "title": "Add your two songs",
+          "body": "Choose two audio files from your device. Mixing starts right away in your browser — no sign up, nothing to install."
+        },
+        {
+          "title": "The beats and keys get matched",
+          "body": "Tempo sync stretches the slower song to fit the faster one, and key detection tells you whether the two keys sit together or clash before you commit."
+        },
+        {
+          "title": "Preview with the waveform",
+          "body": "Play the blend in the page and nudge the offset and mix balance while you watch the waveform, until the drop lands where you want it."
+        },
+        {
+          "title": "Download the MP3",
+          "body": "Export the finished mashup as an MP3 and keep it. The download is part of the free path, not a paid extra."
+        }
+      ]
     },
     {
       "body": "The [MP3 export guide](/mashup-maker-online-free-mp3/) carries the detail: what mix balance, offset and crossfade actually do, how to choose two songs whose key and tempo fit, and what changes on a phone, tablet or computer.",
@@ -32,7 +50,7 @@
       "title": "Formats and limits",
       "items": [
         {
-          "body": "Export your mix with a [free MP3 download](/mashup-maker-online-free-mp3/), saved right in your browser, with songs up to 6 minutes each.",
+          "body": "Export your mix as an MP3, free, with songs up to 6 minutes each.",
           "title": "Free: MP3 download"
         },
         {
@@ -48,6 +66,26 @@
     }
   ],
   "faq": [
+    {
+      "question": "How is this different from other online mashup tools?",
+      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-04), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path."
+    },
+    {
+      "question": "Can I use songs from YouTube?",
+      "answer": "No. The tool works with audio files you already have on your device, because extracting audio from YouTube and similar platforms breaks their terms of service. Rip nothing — pick two local files and mix those."
+    },
+    {
+      "question": "Do my songs get uploaded?",
+      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation sends your audio to our server for higher quality; that is the only step that ever uploads anything."
+    },
+    {
+      "question": "My song is longer than 6 minutes. What are my options?",
+      "answer": "The free path caps each song at 6 minutes. Pro raises the cap to 12 minutes per song and adds lossless WAV export, so longer tracks are what [Pro](/pricing/) is for."
+    },
+    {
+      "question": "Does the mashup stay in sync the whole way through?",
+      "answer": "Tempo sync matches the two songs at the start and keeps them aligned for the full length of the mix. You can still nudge the offset by ear with the waveform preview if a particular section sits better shifted."
+    },
     {
       "answer": "No. The mixer runs in your browser on this [mashup maker online free mp3](/mashup-maker-online-free-mp3/) page — there is nothing to download or install, and it works the same on phone, tablet and computer.",
       "question": "Do I need to install anything to use it?"

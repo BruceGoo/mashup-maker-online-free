@@ -17,69 +17,92 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Four steps from two files to one track, with no account and no waiting room before your first mix.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Add your two songs",
-          "body": "Choose two audio files from your device. Mixing starts right away in your browser — no sign up, nothing to install."
+          "body": "Choose two audio files from your device. Mixing starts right away in your browser — no sign up, nothing to install.",
+          "title": "Add your two songs"
         },
         {
-          "title": "The beats and keys get matched",
-          "body": "Tempo sync stretches the second song to match the first one's tempo, and key detection tells you whether the two keys sit together or clash before you commit."
+          "body": "Tempo sync stretches the second song to match the first one's tempo, and key detection tells you whether the two keys sit together or clash before you commit.",
+          "title": "The beats and keys get matched"
         },
         {
-          "title": "Preview with the waveform",
-          "body": "Play the blend in the page and nudge the offset and mix balance while you watch the waveform, until the drop lands where you want it."
+          "body": "Play the blend in the page and nudge the offset and mix balance while you watch the waveform, until the drop lands where you want it.",
+          "title": "Preview with the waveform"
         },
         {
-          "title": "Download the MP3",
-          "body": "Export the finished mashup as an MP3 and keep it. The download is part of the free path, not a paid extra."
+          "body": "Export the finished mashup as an MP3 and keep it. The download is part of the free path, not a paid extra.",
+          "title": "Download the MP3"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
-      "id": "formats",
-      "title": "Formats and limits",
+      "body": "Three sliders in this online mashup editor do most of the work. Mix balance sets how loud each song sits — 60/40 keeps the first song leading with the second one layered underneath; slide it toward 50/50 when both vocals deserve equal space. Offset moves the second song earlier or later in time, so a chorus lands on top of a chorus instead of a verse. Crossfade smooths the seam where the two songs overlap, so neither vocal cuts in mid-word. Every change plays back instantly over the waveform preview, and this free mashup editor never locks any of these controls behind a plan.",
+      "id": "editor-controls",
+      "title": "The editor: what mix balance, offset and crossfade actually do"
+    },
+    {
+      "body": "A mashup works when the two songs agree on two things: key and tempo. The tool reads the tempo of each song automatically and stretches the second one to match the first, so a 90 BPM verse and a 120 BPM chorus can still sit together. Key detection tells you before you commit whether the two keys sit comfortably or clash — songs a few semitones apart, or in related keys, blend cleanly; songs in clashing keys sound sour no matter how you balance them. If the detector says they clash, swap Song B for another track — it takes one click to try the next pairing.",
+      "id": "song-choice",
+      "title": "Choosing two songs that fit: key and tempo"
+    },
+    {
+      "body": "Everything runs in the browser, so the same page works on a phone, a tablet and a desktop computer — nothing to install, no app, no account. On a phone the touch sliders stand in for fine mouse control, and headphones help you judge the mix balance more precisely than speakers do.",
+      "id": "devices",
+      "title": "Phone, tablet or computer — nothing to install"
+    },
+    {
       "body": "What goes in, what comes out, and where the heavy work runs.",
+      "id": "formats",
       "items": [
         {
-          "title": "Free: MP3 download",
-          "body": "Export your mix as an MP3, free, with songs up to 6 minutes each."
+          "body": "Export your mix as an MP3, free, with songs up to 6 minutes each.",
+          "title": "Free: MP3 download"
         },
         {
-          "title": "Pro: stems for deeper edits",
-          "body": "Cloud separation splits a song into vocals and accompaniment, so you can drop the vocal entirely or build the mix from the instrumental — vocal-remover work comes free with every separation."
+          "body": "Cloud separation splits a song into vocals and accompaniment, so you can drop the vocal entirely or build the mix from the instrumental — vocal-remover work comes free with every separation.",
+          "title": "Pro: stems for deeper edits"
         }
-      ]
+      ],
+      "title": "Formats and limits"
     },
     {
+      "body": "Questions people ask before their first mix.",
       "id": "faq",
-      "title": "Mashup maker FAQ",
-      "body": "Questions people ask before their first mix."
+      "title": "Mashup maker FAQ"
     }
   ],
   "faq": [
     {
-      "question": "How is this different from other online mashup tools?",
-      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-04), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path."
+      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-04), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path.",
+      "question": "How is this different from other online mashup tools?"
     },
     {
-      "question": "Can I use songs from YouTube?",
-      "answer": "No. The tool works with audio files you already have on your device, because extracting audio from YouTube and similar platforms breaks their terms of service. Rip nothing — pick two local files and mix those."
+      "answer": "No. The tool works with audio files you already have on your device, because extracting audio from YouTube and similar platforms breaks their terms of service. Rip nothing — pick two local files and mix those.",
+      "question": "Can I use songs from YouTube?"
     },
     {
-      "question": "Do my songs get uploaded?",
-      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation passes your audio to the cloud separation provider for that one processing run; that is the only step that ever uploads anything."
+      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation passes your audio to the cloud separation provider for that one processing run; that is the only step that ever uploads anything.",
+      "question": "Do my songs get uploaded?"
     },
     {
-      "question": "My song is longer than 6 minutes. What are my options?",
-      "answer": "The free path caps each song at 6 minutes. Pro raises the cap to 12 minutes per song and adds lossless WAV export, so longer tracks are what [Pro](/pricing/) is for."
+      "answer": "The free path caps each song at 6 minutes. Pro raises the cap to 12 minutes per song and adds lossless WAV export, so longer tracks are what [Pro](/pricing/) is for.",
+      "question": "My song is longer than 6 minutes. What are my options?"
     },
     {
-      "question": "Does the mashup stay in sync the whole way through?",
-      "answer": "Tempo sync matches the two songs at the start and keeps them aligned for the full length of the mix. You can still nudge the offset by ear with the waveform preview if a particular section sits better shifted."
+      "answer": "Tempo sync matches the two songs at the start and keeps them aligned for the full length of the mix. You can still nudge the offset by ear with the waveform preview if a particular section sits better shifted.",
+      "question": "Does the mashup stay in sync the whole way through?"
+    },
+    {
+      "answer": "The export is the last step, not the first: adjust the mix balance, offset and crossfade while the waveform preview plays, and export again once it sounds right. A finished MP3 cannot be unmixed, so keep your two original files and re-export as many times as you like.",
+      "question": "Can I tweak the mashup after export?"
+    },
+    {
+      "answer": "No. The mixer runs in your browser on this [mashup maker online free](/mashup-maker-online-free-mp3/) page — there is nothing to download or install, and it works the same on phone, tablet and computer.",
+      "question": "Do I need to install anything to use it?"
     }
   ],
   "schema": {

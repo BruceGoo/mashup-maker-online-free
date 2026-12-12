@@ -42,7 +42,7 @@
       "copyContractRef": "copy:15731c9a04b7f749166d956fcd02d1cf8ea02e1bc2fe0d7052a88f32e9efa7bb",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
@@ -1049,12 +1049,12 @@
     }
   ],
   "footerNote": "Mashup Maker Online Free is an independent site run by its owner and is not affiliated with any record label, artist or music platform. What you may do with a mashup depends on the rights to the songs you chose — see Copyright & DMCA.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "attribution": false
+  }
 }

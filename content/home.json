@@ -77,31 +77,7 @@
   ],
   "faq": [
     {
-      "answer": "Most free competitors hold something back: LALAL.AI keeps the download behind its paid plans ([its pricing page](https://www.lalal.ai/pricing/), read 2026-12-04), and rave.dj is free but serves ads and picks the songs for you ([rave.dj](https://rave.dj/), read 2026-12-02). Here you choose your own two files and download the MP3 on the free path.",
-      "question": "How is this different from other online mashup tools?"
-    },
-    {
-      "answer": "No. The tool works with audio files you already have on your device, because extracting audio from YouTube and similar platforms breaks their terms of service. Rip nothing — pick two local files and mix those.",
-      "question": "Can I use songs from YouTube?"
-    },
-    {
-      "answer": "The free mix runs entirely on your device, so your files stay there. If you buy Pro, cloud stem separation passes your audio to the cloud separation provider for that one processing run; that is the only step that ever uploads anything.",
-      "question": "Do my songs get uploaded?"
-    },
-    {
-      "answer": "The free path caps each song at 6 minutes. Pro raises the cap to 12 minutes per song and adds lossless WAV export, so longer tracks are what [Pro](/pricing/) is for.",
-      "question": "My song is longer than 6 minutes. What are my options?"
-    },
-    {
-      "answer": "Tempo sync matches the two songs at the start and keeps them aligned for the full length of the mix. You can still nudge the offset by ear with the waveform preview if a particular section sits better shifted.",
-      "question": "Does the mashup stay in sync the whole way through?"
-    },
-    {
-      "answer": "The export is the last step, not the first: adjust the mix balance, offset and crossfade while the waveform preview plays, and export again once it sounds right. A finished MP3 cannot be unmixed, so keep your two original files and re-export as many times as you like.",
-      "question": "Can I tweak the mashup after export?"
-    },
-    {
-      "answer": "No. The mixer runs in your browser on this [mashup maker online free](/mashup-maker-online-free-mp3/) page — there is nothing to download or install, and it works the same on phone, tablet and computer.",
+      "answer": "No. The mixer runs in your browser on this [mashup maker online free mp3](/mashup-maker-online-free-mp3/) page — there is nothing to download or install, and it works the same on phone, tablet and computer.",
       "question": "Do I need to install anything to use it?"
     }
   ],

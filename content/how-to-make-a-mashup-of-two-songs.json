@@ -1,0 +1,99 @@
+{
+  "title": "How to Make a Mashup of Two Songs (Free, In-Browser)",
+  "description": "Step-by-step guide to making a mashup of two songs online for free: load your files, automatic BPM and key detection, blend with a crossfade, and export a free MP3.",
+  "h1": "How to Make a Mashup of Two Songs",
+  "heroText": "You have two songs on your device and want them blended into one track — free, in the browser, without signing up for anything. This guide walks the whole path: load both files, let the tool line up the tempo and key, blend with the sliders, and download the finished MP3. Nothing you load ever leaves your device.",
+  "ctas": [
+    {
+      "label": "Make your mashup free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See export details",
+      "href": "/mashup-maker-online-free-mp3/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-this-is-for",
+      "title": "Who this guide is for",
+      "body": "Anyone with two song files saved locally — a party track, a video backing mix, or just curiosity. No account, no upload, no software to install: the mashup is built entirely in your browser, so your files never leave your device. If you want the result as a downloadable MP3 at no cost, you are in the right place."
+    },
+    {
+      "id": "step-1-load-two-songs",
+      "title": "Step 1 — Load your two songs",
+      "body": "Open the [mashup maker on the home page](/) and pick two audio files from your device. There is no account to create and nothing is uploaded — the files load straight into the page. Assign one as song one and the other as song two; song one is where your mashup starts and song two is what it blends into."
+    },
+    {
+      "id": "step-2-automatic-detection",
+      "title": "Step 2 — Let the tool detect tempo and key",
+      "body": "This is the part that used to take a DJ's ear. As soon as both songs are loaded, the tool runs automatic BPM detection and key detection on each one, so you can see how the two songs line up before you touch a single slider.",
+      "items": [
+        {
+          "title": "What BPM detection gives you",
+          "body": "Each song's beats-per-minute, so you know whether they can sit on the same tempo or need adjusting first."
+        },
+        {
+          "title": "What key detection gives you",
+          "body": "Each song's musical key, so you can spot a clash — like two vocals fighting in different keys — before it reaches your ears."
+        }
+      ]
+    },
+    {
+      "id": "step-3-beat-matching",
+      "title": "Step 3 — Match the beats and keys",
+      "body": "With the detections in hand, beat matching and pitch shift bring the two songs into agreement. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
+    },
+    {
+      "id": "step-4-blend",
+      "title": "Step 4 — Blend song one into song two",
+      "body": "Now the creative part. The mix slider sets how much of each song you hear, and the offset slider decides where song two comes in relative to song one — drop it so the chorus of song two lands on the chorus of song one, or stagger them for a call-and-response feel. Finish with the crossfade to carry the listener smoothly from song one into song two instead of switching hard between them.",
+      "items": [
+        {
+          "title": "A worked blend",
+          "body": "Keep song one alone for the intro, ease the mix slider toward song two during the verse so both play underneath each other, then let the crossfade hand over fully before song two's hook."
+        }
+      ]
+    },
+    {
+      "id": "step-5-preview-and-export",
+      "title": "Step 5 — Preview, then export your MP3",
+      "body": "Listen on the page while the live waveform shows you exactly where each song sits — it is much easier to spot an offset that's slightly off when you can see the two shapes overlap. When the blend sounds right, export and download the finished mashup as an MP3, free. For formats, quality settings and the details around exporting, the [free MP3 export guide](/mashup-maker-online-free-mp3/) has the full picture."
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Three mistakes that make mashups sound wrong",
+      "body": "Most mashups that sound amateur fail for one of these three reasons — each one is easy to avoid.",
+      "items": [
+        {
+          "title": "Mismatched keys",
+          "body": "If key detection shows two clashing keys, use pitch shift on one song before blending. Two songs in different keys produce that sour, wincing sound even when the beats are perfect."
+        },
+        {
+          "title": "Too-wide tempo gaps",
+          "body": "Beat matching can bridge a gap, but two songs far apart in BPM end up sounding rushed or dragged. Pick songs closer in tempo if the stretched one sounds unnatural."
+        },
+        {
+          "title": "Clipping on export",
+          "body": "If both songs play near full volume through the chorus, the combined signal can distort. Pull the mix slider back until the loud section plays clean, then export — the distortion gets baked in if you download first and check later."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Try it with your two songs",
+      "body": "That is the whole process: two files, automatic alignment, a blend you control, a free MP3 out. The tool lives on the [home page](/) — load your songs and hear your first mashup in a couple of minutes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work on a phone?",
+      "answer": "Yes. The whole flow — loading files, blending, previewing and downloading the MP3 — runs in a mobile browser, no app needed."
+    },
+    {
+      "question": "Can I mash up more than two songs?",
+      "answer": "The tool blends two songs at a time. For a longer chain, export a two-song mashup, then load it as song one and blend in a third."
+    }
+  ]
+}

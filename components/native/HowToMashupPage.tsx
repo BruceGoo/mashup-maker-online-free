@@ -1,0 +1,75 @@
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { renderCopy } from "../../lib/copy";
+import type { NativeRouteProps } from "./registry";
+
+// The step-by-step guide page: a content page in the same family as
+// /pricing/ — same header, footer, hero, section and plan-card classes —
+// with the copy agent's frozen words rendered as they are. No tool here:
+// the page walks the reader through the process and hands them to the tool
+// on the home page (primary CTA and the copy's own links), and to the MP3
+// export page for the export details.
+export default function HowToMashupPage({ route, content, config }: NativeRouteProps) {
+  const s = uiStringsFor(config.language);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">{s.skipToContent}</a>
+      <SiteHeader route={route} config={config} />
+      <main id="main">
+        <section className="hero container">
+          <h1 className="hero-title">{content.h1}</h1>
+          <p className="hero-lede">{renderCopy(content.heroText)}</p>
+          {content.ctas?.length ? (
+            <div className="hero-ctas">
+              {content.ctas.map((c) => (
+                <a key={c.href} className={c.primary ? "btn btn-primary" : "btn btn-secondary"} href={c.href}>
+                  {c.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </section>
+
+        {content.sections.map((section) => (
+          <section className="section container" id={section.id} key={section.id}>
+            <h2 className="section-title">{section.title}</h2>
+            {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+            {section.items?.length ? (
+              <div className="two-col">
+                {section.items.map((item) => (
+                  <div className="plan" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{renderCopy(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ))}
+
+        {content.faq?.length ? (
+          <section className="section container" id="faq">
+            <h2 className="section-title">Questions about making a mashup</h2>
+            <div className="faq">
+              {content.faq.map((qa) => (
+                <details key={qa.question}>
+                  <summary>{qa.question}</summary>
+                  <p>{renderCopy(qa.answer)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <p className="closing container">
+          <a className="quiet-link" href="/">Load your two songs and make your mashup on the home page</a>
+        </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/mashup-maker-online-free-mp3/">See the free MP3 export guide for formats and quality</a>
+        </p>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

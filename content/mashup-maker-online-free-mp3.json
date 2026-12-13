@@ -32,7 +32,7 @@
       "title": "The editor: what mix balance, offset and crossfade actually do"
     },
     {
-      "body": "A mashup works when the two songs agree on two things: key and tempo. The tool reads the tempo of each song automatically and stretches the second one to match the first, so a 90 BPM verse and a 120 BPM chorus can still sit together. Key detection tells you before you commit whether the two keys sit comfortably or clash — songs a few semitones apart, or in related keys, blend cleanly; songs in clashing keys sound sour no matter how you balance them. If the detector says they clash, swap Song B for another track — it takes one click to try the next pairing.",
+      "body": "A mashup works when the two songs agree on two things: key and tempo. The tool reads the tempo of each song automatically and stretches the second one to match the first, so a 90 BPM verse and a 120 BPM chorus can still sit together. Key detection tells you before you commit whether the two keys sit comfortably or clash — songs a few semitones apart, or in related keys, blend cleanly; songs in clashing keys sound sour no matter how you balance them. If the detector says they clash, swap Song B for another track — it takes one click to try the next pairing. New to mashups? The [step-by-step guide to making a mashup of two songs](/how-to-make-a-mashup-of-two-songs/) walks through the whole process, from loading the files to exporting.",
       "id": "song-choice",
       "title": "Choosing two songs that fit: key and tempo"
     },

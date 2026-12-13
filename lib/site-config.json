@@ -223,6 +223,17 @@
       "navLabel": "MP3 export",
       "lastModified": "2026-12-11",
       "canonical": "/mashup-maker-online-free-mp3/"
+    },
+    {
+      "path": "/how-to-make-a-mashup-of-two-songs/",
+      "contentKey": "how-to-make-a-mashup-of-two-songs",
+      "role": "guide",
+      "title": "How to Make a Mashup of Two Songs (Free, In-Browser)",
+      "description": "Step-by-step guide to making a mashup of two songs online for free: load your files, automatic BPM and key detection, blend with a crossfade, and export a free MP3.",
+      "index": true,
+      "navLabel": "How to mashup two songs",
+      "lastModified": "2026-12-13",
+      "canonical": "/how-to-make-a-mashup-of-two-songs/"
     }
   ],
   "nav": [
@@ -237,6 +248,10 @@
     {
       "label": "MP3 export",
       "href": "/mashup-maker-online-free-mp3/"
+    },
+    {
+      "label": "How to mashup two songs",
+      "href": "/how-to-make-a-mashup-of-two-songs/"
     }
   ],
   "navGroups": [],

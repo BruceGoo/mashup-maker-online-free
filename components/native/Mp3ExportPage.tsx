@@ -52,15 +52,8 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
           </div>
         ) : null}
 
-        <section className="container section" id="guide-link">
-          <p className="section-body">
-            New to mashups? <a href="/how-to-make-a-mashup-of-two-songs/">How to make a mashup of two songs</a>{" "}
-            walks through the whole process step by step — matching tempo and key, blending the two songs and exporting.
-          </p>
-        </section>
-
         {content.sections.map((section) => {
-          if (section.id === "what-free-includes" || section.id === "limits") {
+          if (section.id === "inside-your-mp3") {
             return (
               <section className="container section" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>
@@ -84,6 +77,16 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
           );
         })}
 
+        <p className="closing container">
+          <a className="quiet-link" href="/how-to-make-a-mashup-of-two-songs/">New to mashups? Follow the step-by-step guide to making a mashup of two songs</a>
+        </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/pricing/">Compare the free tool with Pro on the pricing page</a>
+        </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/songs-to-mashup-together/">Looking for what to mix? Browse the song pairings that mash well together</a>
+        </p>
+
         {content.faq?.length ? (
           <section className="container section" id="faq">
             <h2 className="section-title">Questions about exporting MP3s</h2>
@@ -98,15 +101,6 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
           </section>
         ) : null}
 
-        <p className="closing container">
-          <a className="quiet-link" href="/how-to-make-a-mashup-of-two-songs/">New to mashups? Follow the step-by-step guide to making a mashup of two songs</a>
-        </p>
-        <p className="closing container">
-          <a className="quiet-link" href="/pricing/">Compare the free tool with Pro on the pricing page</a>
-        </p>
-        <p className="closing container">
-          <a className="quiet-link" href="/songs-to-mashup-together/">Looking for what to mix? Browse the song pairings that mash well together</a>
-        </p>
         <div className="closing-section container">
           <p className="closing-line">
             The mixer on this page is the same free tool this guide describes — your two songs never leave your browser.

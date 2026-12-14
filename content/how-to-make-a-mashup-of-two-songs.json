@@ -1,8 +1,8 @@
 {
   "title": "How to Make a Mashup of Two Songs (Free, In-Browser)",
-  "description": "Step-by-step guide to making a mashup of two songs online for free: load your files, automatic BPM and key detection, blend with a crossfade, and export a free MP3.",
+  "description": "How to make a mashup of two songs online for free: load your files, automatic BPM and key detection, blend with a crossfade, and download your MP3.",
   "h1": "How to Make a Mashup of Two Songs",
-  "lastCheckedAt": "2026-12-13",
+  "lastCheckedAt": "2026-12-14",
   "heroText": "You have two songs on your device and want them blended into one track — free, in the browser, without signing up for anything. This guide walks the whole path: load both files, let the tool line up the tempo and key, blend with the sliders, and download the finished MP3. Nothing you load ever leaves your device.",
   "ctas": [
     {
@@ -58,9 +58,9 @@
       ]
     },
     {
-      "id": "step-5-preview-and-export",
-      "title": "Step 5 — Preview, then export your MP3",
-      "body": "Listen on the page while the live waveform shows you exactly where each song sits — it is much easier to spot an offset that's slightly off when you can see the two shapes overlap. When the blend sounds right, export and download the finished mashup as an MP3, free. For formats, quality settings and the details around exporting, the [free MP3 export guide](/mashup-maker-online-free-mp3/) has the full picture."
+      "id": "step-5-listen-back",
+      "title": "Step 5 — Listen back, then save",
+      "body": "Play the mix on the page while the live waveform shows you exactly where each song sits — an offset that is slightly off is much easier to spot when you can see the two shapes overlap. When the blend sounds right, save it straight from the page. That is the whole process: nothing else to configure, nothing to sign."
     },
     {
       "id": "common-mistakes",
@@ -82,9 +82,14 @@
       ]
     },
     {
-      "id": "try-it",
-      "title": "Try it with your two songs",
-      "body": "That is the whole process: two files, automatic alignment, a blend you control, a free MP3 out. The tool lives on the [home page](/) — load your songs and hear your first mashup in a couple of minutes. Not sure which songs to pick? The [song pairings that mash well together](/songs-to-mashup-together/) list combos whose tempo and key line up."
+      "id": "make-your-own-now",
+      "title": "Make your own now",
+      "body": "You know the whole path — pick two songs, let the tool line them up, blend by ear, save the file. [Open the mashup maker on the home page](/) and run these steps on your own two songs while they are still fresh. Stuck on which songs to pair? The [song pairings that mash well together](/songs-to-mashup-together/) list combos whose tempo and key already agree."
+    },
+    {
+      "id": "export-specs",
+      "title": "Export specs",
+      "body": "The file you save is a standard MP3 rendered in your browser — the [free MP3 export page](/mashup-maker-online-free-mp3/) lists exactly what goes into it."
     }
   ],
   "faq": [

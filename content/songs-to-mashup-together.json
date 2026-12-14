@@ -1,0 +1,95 @@
+{
+  "title": "Songs to Mashup Together: Pairings That Work",
+  "description": "Real song pairings that mash well together, how to judge any pair by BPM, key and vocals, and a free browser tool to try each idea — no sign-up.",
+  "h1": "Songs to Mashup Together: Pairings That Work",
+  "heroText": "The difference between a mashup that sounds like one great track and one that sounds like two songs arguing is the pairing, not the software. This page gives you pairing ideas that reliably work, three quick checks to judge any pair before you load it, and the classic patterns DJs reach for again and again — then hands you straight to the free tool to try each one in your browser, with nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Try a pairing free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-make-a-mashup-of-two-songs/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "pairings-that-work",
+      "title": "Pairings that work",
+      "body": "A good mashup pair usually comes from one of three shapes. None of them requires the two songs to be from the same artist, era or genre — they require the right bones.",
+      "items": [
+        {
+          "title": "Vocal over instrumental",
+          "body": "Take a vocal-heavy song — a rap verse, a pop chorus, an R&B hook — and lay it over an instrumental-led track: a house beat, a synth groove, a lo-fi loop. The instrumental carries rhythm and mood while the vocal takes the melody, so neither fights the other for space. This is the most forgiving pairing shape and the best place to start."
+        },
+        {
+          "title": "Tempo twins",
+          "body": "Two songs sitting in the same tempo range — say both in the 90–110 BPM pocket, or both in the 120–128 dance range — need almost no stretching to lock together. When beat matching barely has to move either song, the drums land naturally and the mashup feels like a remix rather than an edit."
+        },
+        {
+          "title": "Key-family neighbours",
+          "body": "Songs in the same key, or in neighbouring keys like a key and its relative minor, blend without sour notes. A moody verse from one song over a bright, major-key chorus from another is a classic emotional contrast — it works precisely because the underlying keys are family, even when the feelings are opposites."
+        }
+      ]
+    },
+    {
+      "id": "judge-a-pair",
+      "title": "How to judge any pair before loading it",
+      "body": "You don't need a DJ's ear to predict whether two songs will mash. Run three checks before you touch the tool, and you'll skip most of the trial and error.",
+      "items": [
+        {
+          "title": "BPM within a few beats",
+          "body": "Compare the two tempos. A gap of a few BPM is invisible once beat matching nudges them together; a gap of 30 or more stretches one song into something that sounds rushed or dragged. If you don't know the tempos yet, don't guess — load both into the tool and the automatic BPM detection shows you the numbers in seconds."
+        },
+        {
+          "title": "Compatible keys",
+          "body": "Same key is perfect. Relative keys (sharing the same notes, like C major and A minor) and neighbouring keys on the circle of fifths are also safe. Two distant keys produce that wincing clash even when everything else lines up — if key detection reveals a clash, pitch shift one song into the other's key before blending."
+        },
+        {
+          "title": "Complementary vocals",
+          "body": "Give the vocals room. A dense vocal chorus over another dense vocal chorus means two singers fighting for the same words-worth of space; a spoken or sung verse over an instrumental hook lets each shine. Ask yourself: when both songs play at once, does one of them lead while the other supports? If yes, the pairing has a shape."
+        }
+      ]
+    },
+    {
+      "id": "classic-patterns",
+      "title": "Classic pairing patterns DJs reuse",
+      "body": "Most mashups you've heard follow one of a handful of patterns. Knowing them turns pairing from guessing into a menu of tried shapes — each works for a specific reason.",
+      "items": [
+        {
+          "title": "Acapella over instrumental",
+          "body": "Strip the vocal from one song (the tool separates the stems automatically) and place it over another song's instrumental. It works because the two layers occupy different frequencies and roles — the vocal owns melody and words, the instrumental owns rhythm and energy. Nearly any tempo-compatible pair survives this treatment."
+        },
+        {
+          "title": "Chorus on chorus",
+          "body": "Line up both songs so their choruses hit at the same moment — the offset slider decides where song two lands. It works because choruses are written to be a song's biggest moment, so two big moments arriving together feel like a deliberate climax rather than a collision. Use the mix slider to keep one chorus slightly quieter so it reads as support."
+        },
+        {
+          "title": "Verse-swap",
+          "body": "Play song one alone through its verse, crossfade into song two for its verse, then stack both for a shared chorus. It works because each song gets a moment of undivided attention before the payoff, giving the mashup a structure of its own instead of a constant wall of sound."
+        },
+        {
+          "title": "Half-time over full-time",
+          "body": "Pair a slower, heavier song with a faster one whose tempo is roughly double — 70 BPM over 140 BPM locks beat-for-beat, because every slow beat lands on every second fast beat. It works because the gap that would ruin a normal pairing becomes a natural rhythm relationship: the slow song supplies weight, the fast one supplies drive."
+        }
+      ]
+    },
+    {
+      "id": "try-your-pair",
+      "title": "Try your pair in the browser",
+      "body": "Every pairing on this page takes a couple of minutes to test. Open the [free mashup maker](/), load your two local files, and the tool detects both songs' BPM and key for you — the three checks above, done automatically. Blend with the mix, offset and crossfade sliders, preview on the page, and download the finished mashup as an MP3 with no sign-up and no upload: everything runs in your browser, so your files never leave your device. When you're ready to refine the blend, the [step-by-step mashup guide](/how-to-make-a-mashup-of-two-songs/) walks the whole build, and the [MP3 export page](/mashup-maker-online-free-mp3/) covers formats and quality for the finished file."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the two songs have to be from the same genre?",
+      "answer": "No — genre match matters far less than tempo, key and vocal space. Some of the strongest mashups pair a vocal from one genre with an instrumental from another; the three checks above predict the result better than genre ever will."
+    },
+    {
+      "question": "Where do I get the vocals and instrumentals from?",
+      "answer": "You don't need separate files. The tool splits each song you load into stems in your browser, so a normal two-song pair is enough — it isolates the vocal from one and the instrumental from the other during the mashup itself."
+    }
+  ]
+}

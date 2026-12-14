@@ -104,6 +104,9 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
         <p className="closing container">
           <a className="quiet-link" href="/pricing/">Compare the free tool with Pro on the pricing page</a>
         </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/songs-to-mashup-together/">Looking for what to mix? Browse the song pairings that mash well together</a>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

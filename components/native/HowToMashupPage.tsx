@@ -79,6 +79,9 @@ export default function HowToMashupPage({ route, content, config }: NativeRouteP
         <p className="closing container">
           <a className="quiet-link" href="/mashup-maker-online-free-mp3/">See the free MP3 export guide for formats and quality</a>
         </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/songs-to-mashup-together/">Need song ideas? Browse the song pairings that mash well together</a>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

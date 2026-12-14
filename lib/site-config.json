@@ -234,6 +234,17 @@
       "navLabel": "How to mashup two songs",
       "lastModified": "2026-12-13",
       "canonical": "/how-to-make-a-mashup-of-two-songs/"
+    },
+    {
+      "path": "/songs-to-mashup-together/",
+      "contentKey": "songs-to-mashup-together",
+      "role": "guide",
+      "title": "Songs to Mashup Together: Pairings That Work",
+      "description": "Real song pairings that mash well together, how to judge any pair by BPM, key and vocals, and a free browser tool to try each idea — no sign-up.",
+      "index": true,
+      "navLabel": "Song pairings",
+      "lastModified": "2026-12-14",
+      "canonical": "/songs-to-mashup-together/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "How to mashup two songs",
       "href": "/how-to-make-a-mashup-of-two-songs/"
+    },
+    {
+      "label": "Song pairings",
+      "href": "/songs-to-mashup-together/"
     }
   ],
   "navGroups": [],

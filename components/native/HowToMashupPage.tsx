@@ -74,9 +74,6 @@ export default function HowToMashupPage({ route, content, config }: NativeRouteP
         ) : null}
 
         <p className="closing container">
-          <a className="quiet-link" href="/">Load your two songs and make your mashup on the home page</a>
-        </p>
-        <p className="closing container">
           <a className="quiet-link" href="/mashup-maker-online-free-mp3/">See the free MP3 export guide for formats and quality</a>
         </p>
         <p className="closing container">

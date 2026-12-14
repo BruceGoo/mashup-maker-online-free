@@ -9,7 +9,7 @@ import type { NativeRouteProps } from "./registry";
 // they are below it. A searcher lands here asking how to get an MP3 out of
 // a mashup for free; the answer sits at the top (try it right here) and the
 // detail — formats, quality, limits — follows in the page's sections. The
-// last line hands the reader back to /pricing/, where Pro's extras live.
+// page ends by handing the reader back up to the tool on this page.
 export default function Mp3ExportPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   const primaryCta = content.ctas?.[0];
@@ -107,6 +107,14 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
         <p className="closing container">
           <a className="quiet-link" href="/songs-to-mashup-together/">Looking for what to mix? Browse the song pairings that mash well together</a>
         </p>
+        <div className="closing-section container">
+          <p className="closing-line">
+            The mixer on this page is the same free tool this guide describes — your two songs never leave your browser.
+          </p>
+          <p>
+            <a className="closing-link" href="#tool">Add both songs to start</a>
+          </p>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

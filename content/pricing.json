@@ -57,7 +57,7 @@
               "Price",
               "$0",
               "$9 / month",
-              "$7.50 / month, billed $90 a year"
+              "$7.50 / month, billed yearly"
             ],
             "recordKey": "price",
             "observedAt": "2026-12-02T08:25:10.231Z"

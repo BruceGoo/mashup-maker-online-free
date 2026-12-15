@@ -63,21 +63,21 @@
       "body": "Play the mix on the page while the live waveform shows you exactly where each song sits — an offset that is slightly off is much easier to spot when you can see the two shapes overlap. When the blend sounds right, save it straight from the page. That is the whole process: nothing else to configure, nothing to sign."
     },
     {
-      "id": "common-mistakes",
-      "title": "Three mistakes that make mashups sound wrong",
-      "body": "Most mashups that sound amateur fail for one of these three reasons — each one is easy to avoid.",
+      "id": "self-check",
+      "title": "Self-check: why your blend sounds off",
+      "body": "If the blend sounds off, walk this checklist — each item points back to the step that should have fixed it.",
       "items": [
         {
-          "title": "Mismatched keys",
-          "body": "If key detection shows two clashing keys, use pitch shift on one song before blending. Two songs in different keys produce that sour, wincing sound even when the beats are perfect."
+          "title": "Two keys fighting — what Step 3 should have fixed",
+          "body": "That sour clash means pitch shift (Step 3) wasn't applied, or wasn't applied far enough. Go back and shift one song into the other's key, then re-listen to the first eight bars."
         },
         {
-          "title": "Too-wide tempo gaps",
-          "body": "Beat matching can bridge a gap, but two songs far apart in BPM end up sounding rushed or dragged. Pick songs closer in tempo if the stretched one sounds unnatural."
+          "title": "Tempo drifting — what Step 4 should have fixed",
+          "body": "If the beats pull apart as the mix plays, beat matching (Step 4) didn't hold. Re-check the BPM of both songs, and pick songs closer in tempo if the stretched one sounds rushed or dragged."
         },
         {
-          "title": "Clipping on export",
-          "body": "If both songs play near full volume through the chorus, the combined signal can distort. Pull the mix slider back until the loud section plays clean, then export — the distortion gets baked in if you download first and check later."
+          "title": "Export distortion — hand off in one line",
+          "body": "Pull the mix slider back before exporting so the combined signal stays clean — the [MP3 export page](/mashup-maker-online-free-mp3/) covers what goes into the file."
         }
       ]
     },
@@ -94,12 +94,12 @@
   ],
   "faq": [
     {
-      "question": "Does this work on a phone?",
-      "answer": "Yes. The whole flow — loading files, blending, previewing and downloading the MP3 — runs in a mobile browser, no app needed."
+      "question": "My mix still sounds off — where do I start?",
+      "answer": "Start with the self-check above: a sour clash points back to the pitch shift in Step 3, and beats pulling apart points back to beat matching in Step 4. Fix the step the symptom names, then listen to the first eight bars again before changing anything else."
     },
     {
-      "question": "Can I mash up more than two songs?",
-      "answer": "The tool blends two songs at a time. For a longer chain, export a two-song mashup, then load it as song one and blend in a third."
+      "question": "Can I blend more than two songs?",
+      "answer": "Every pass handles one pair. To chain a third track, save your finished two-song mix, load it back in as song one on a fresh session, and blend the new track in the same way."
     }
   ]
 }

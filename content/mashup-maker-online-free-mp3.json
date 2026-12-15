@@ -1,19 +1,19 @@
 {
   "title": "Mashup Maker Online Free MP3 – Export Your Mix Free",
-  "description": "This mashup maker online free MP3 export guide shows what the finished file contains, how to save it, and how to pick two songs that fit.",
+  "description": "What your exported mashup MP3 contains, where the file lands on your device, and how to share it — mixed and saved free, right in your browser.",
   "h1": "How to export your mashup as an MP3 online for free",
   "lastCheckedAt": "2026-12-14",
   "heroText": "Yes. The free tool on this page exports your mashup as an MP3 in your browser — no sign-up, no upload. Your two songs mix on your own device, and the finished MP3 downloads straight from it. Below: what the finished MP3 contains and the steps to save it.",
   "ctas": [
     {
-      "label": "See what Pro adds",
-      "href": "/pricing/"
+      "href": "/pricing/",
+      "label": "See what Pro adds"
     }
   ],
   "sections": [
     {
-      "id": "inside-your-mp3",
-      "title": "Inside your MP3 file",
+      "id": "what-your-exported-mp3-contains",
+      "title": "What your exported MP3 contains",
       "body": "The download is the finished mix, rendered in your browser as a standard MP3 — here is what the file itself carries.",
       "items": [
         {
@@ -27,37 +27,32 @@
       ]
     },
     {
-      "body": "The mix only sounds right when the two songs agree on key and tempo — the [guide to making a mashup of two songs](/how-to-make-a-mashup-of-two-songs/) shows how to pick and check a pair before you export, and [the songs that mash well together](/songs-to-mashup-together/) lists pairings that work.",
-      "id": "two-songs-that-fit",
-      "title": "Two songs that fit"
+      "id": "steps-mix-here-export-save",
+      "title": "Steps: mix here, export, save",
+      "body": "Load your two songs on this page, then it is three moves: set the blend with the sliders until the mix sounds right, hit export to render the MP3 in your browser, and the finished file saves to your device. You are not producing a project to reopen later — the one thing this page sends you away with is the MP3 itself."
     },
     {
-      "body": "Load your two songs on the page, set the blend with the sliders until the mix sounds right, then export — the finished MP3 downloads straight to your device. Nothing is uploaded at any step, and no account is needed.",
-      "id": "steps-mix-export-save",
-      "title": "Steps: mix on the page, export, save"
-    },
-    {
-      "body": "The mixer adapts to the screen you bring it to. On a phone the touch sliders stand in for fine mouse control, and the waveform preview reflows to the smaller display instead of shrinking into a corner; on a desktop the same sliders take fine mouse adjustments. Headphones help you judge the mix balance more precisely than speakers do, whichever device you mix on. And while the mixer works, the two files stay on your own machine — it reads and blends them locally, so the mix you hear exists nowhere but your device until you download it.",
-      "id": "devices",
-      "title": "Phone, tablet or computer — one mixer, adapted to each"
+      "id": "where-the-file-lands-and-sharing",
+      "title": "Where the file lands, and how to share it",
+      "body": "The exported MP3 lands in the same place any download from your browser does — your device's downloads folder — named after your mix. From there it is an ordinary music file: send it in a chat, attach it to an email, drop it on a feed, or just play it on any device."
     }
   ],
   "faq": [
     {
       "question": "What bitrate is the free MP3?",
-      "answer": "The export is a standard MP3 encoded at a fixed quality chosen for clear listening at a shareable file size. You don't pick a bitrate — one click saves the finished file."
+      "answer": "You don't pick a bitrate — the exporter renders one standard MP3 quality chosen for clear listening at a shareable file size, and saving it is a single click after the mix."
     },
     {
-      "question": "What file formats can I load?",
-      "answer": "You pick audio files stored on your device. Standard audio files work, and MP3s are the most common starting point."
+      "question": "Where does the exported MP3 file land?",
+      "answer": "Into your device's normal download location, like any other download — no account, no cloud step. The name comes from your mix, and you can rename or move it right away."
     },
     {
-      "question": "Does the MP3 keep the tempo and key fix?",
-      "answer": "Yes. The tempo sync and key detection happen while your mashup is mixed in the browser, so the MP3 you download is the aligned, finished mix — nothing needs fixing afterwards."
+      "question": "How do I share the finished file?",
+      "answer": "It's a standard MP3, so anything that plays audio handles it: send it in a chat, attach it to an email, drop it in a post, or play it on any device. The file is finished — no follow-up edit needed."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Really. The browser mixing, the MP3 export, and the download cost nothing, need no account, and never ask for a card. Your audio stays on your device the whole time."
+      "question": "Does exporting upload my songs anywhere?",
+      "answer": "You pick audio files stored on your device, and the finished MP3 downloads straight back to it. Your songs are read and mixed locally, so nothing is uploaded at any step."
     }
   ]
 }

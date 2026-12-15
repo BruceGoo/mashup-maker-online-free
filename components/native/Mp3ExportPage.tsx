@@ -53,7 +53,7 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
         ) : null}
 
         {content.sections.map((section) => {
-          if (section.id === "inside-your-mp3") {
+          if (section.items?.length) {
             return (
               <section className="container section" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>

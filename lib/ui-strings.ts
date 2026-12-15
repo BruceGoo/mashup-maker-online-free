@@ -61,6 +61,8 @@ export type UiStrings = {
   closingLine: string;
   floorAlt: string;
   floorCaption: string;
+  mixFlowAlt: string;
+  mixFlowCaption: string;
   contactEmail: string;
   contactMessage: string;
   contactSend: string;
@@ -139,6 +141,8 @@ const en: UiStrings = {
   closingLine: "Two songs in, one mashup out — every mix still runs free in your browser.",
   floorAlt: "A dance floor at night under moving lights",
   floorCaption: "Where the blend ends up: two songs, one floor.",
+  mixFlowAlt: "The route two songs take through the tool: loaded, analysed for tempo and key, blended and previewed, then saved as MP3",
+  mixFlowCaption: "What the tool does with your two songs, in one pass.",
   contactEmail: "Your email",
   contactMessage: "Your message",
   contactSend: "Send message",

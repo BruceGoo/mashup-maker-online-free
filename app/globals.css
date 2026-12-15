@@ -96,6 +96,8 @@
   --space-section: 6rem;
   --pad: clamp(1rem, 4vw, 2rem);
   --container: 75rem;
+  /* One reading measure for every paragraph on the site (≈80 characters). */
+  --measure: 60ch;
 
   /* Shape */
   --radius: 1.125rem;
@@ -156,17 +158,23 @@ img { max-width: 100%; display: block; }
   margin-inline: auto;
   padding-inline: var(--pad);
 }
-.prose { max-width: 72ch; }
+.prose { max-width: var(--measure); }
 .prose-center { margin-inline: auto; }
 .section { padding-block: var(--space-section); }
 .section-half { padding-block: calc(var(--space-section) / 2); }
 .section-first { padding-top: calc(var(--space-section) / 1.6); }
+.section-body { max-width: var(--measure); }
+.legal-body { max-width: var(--measure); }
+.section-title { max-width: var(--measure); }
+/* Extra jump targets a page's own links and documents expect: height 0 so
+   the section's rhythm is untouched. */
+.anchor-alias { display: block; height: 0; scroll-margin-top: 5.5rem; }
 .lead {
   font-size: var(--type-lead);
   line-height: 1.6;
   color: var(--text-muted);
   max-width: 55rem;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* ---------- Header ---------- */
@@ -222,8 +230,8 @@ img { max-width: 100%; display: block; }
   gap: 0.6rem;
 }
 @media (max-width: 640px) {
-  .site-header-inner { flex-wrap: wrap; padding-block: 0.5rem; row-gap: 0; }
-  .site-nav { order: 3; width: 100%; margin-left: -0.5rem; }
+  .site-header-bar { padding-block: 0.5rem; }
+  .site-nav { order: 3; width: 100%; flex-wrap: wrap; margin-left: -0.5rem; }
   .site-nav a { padding: 0.5rem 0.7rem; }
 }
 
@@ -643,10 +651,11 @@ ul.cards-2 { list-style: none; margin: 0; padding: 0; }
 /* The hidden file inputs anchor to their own drop zone, never to the page. */
 .deck-drop{position:relative}
 
-/* Quiet line under the tool card (Pro glimpse). */
-.tool-after{margin:12px 0 0;font-size:14px}
+/* Quiet line under the tool card (Pro glimpse) — spaced on the section
+   rhythm, like every other block on the page. */
+.tool-after{margin:calc(2 * var(--space-section)) 0 0;font-size:14px}
 
-.faq { max-width: 72ch; }
+.faq { max-width: var(--measure); }
 .faq details { padding: 0.55rem 0; }
 .faq summary {
   cursor: pointer;
@@ -873,14 +882,14 @@ ul.cards-2 { list-style: none; margin: 0; padding: 0; }
 .quiet-link:focus-visible{outline:2px solid #58c2ae;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .closing-section{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start}
-.closing-line{color:#c3bdb0;max-width:72ch;margin:0}
+.closing-line{color:#c3bdb0;max-width:var(--measure);margin:0}
 .table{min-width:720px}
 .side-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-3);list-style:none;padding:0;margin:0}
 @media(max-width:860px){.side-list{grid-template-columns:1fr}}
-.hero-lede{max-width:72ch}
+.hero-lede{max-width:var(--measure);text-wrap:balance}
 .mixgraph{margin:var(--space-3) 0 0}
 .mixgraph svg{width:100%;height:auto;display:block}
-.mixgraph figcaption{color:#c3bdb0;font-size:14px;margin-top:8px;max-width:72ch}
+.mixgraph figcaption{color:#c3bdb0;font-size:14px;margin-top:8px;max-width:var(--measure)}
 
 /* ---------- Example mix ---------- */
 .example-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:var(--space-related)}

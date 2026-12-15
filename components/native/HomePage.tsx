@@ -115,6 +115,42 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <section className="container section" id={section.id} key={section.id}>
               <h2 className="section-title">{section.title}</h2>
               {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+              {section.id === "guide" ? (
+                /* The reading stretch needs something to land on: the tool's
+                   own route, drawn in code from the how-it-works facts. */
+                <figure className="mixgraph">
+                  <svg viewBox="0 0 960 120" role="img" aria-label={s.mixFlowAlt}>
+                    {[
+                      { x: 10, label: "Load two songs" },
+                      { x: 260, label: "Tempo & key detected" },
+                      { x: 510, label: "Blend, balance, preview" },
+                      { x: 760, label: "Save the MP3" },
+                    ].map(({ x, label }) => (
+                      <g key={x}>
+                        <rect
+                          x={x}
+                          y={30}
+                          width={190}
+                          height={60}
+                          rx={12}
+                          fill="rgba(241, 236, 226, 0.05)"
+                          stroke="rgba(125, 154, 144, 0.45)"
+                        />
+                        <text x={x + 95} y={65} textAnchor="middle" fontSize={15} fill="currentColor">
+                          {label}
+                        </text>
+                      </g>
+                    ))}
+                    {[200, 450, 700].map((x) => (
+                      <g key={x} stroke="#7d9a90" strokeWidth={1.5} fill="#7d9a90">
+                        <line x1={x} y1={60} x2={x + 40} y2={60} />
+                        <polygon points={`${x + 48},60 ${x + 38},55 ${x + 38},65`} stroke="none" />
+                      </g>
+                    ))}
+                  </svg>
+                  <figcaption>{s.mixFlowCaption}</figcaption>
+                </figure>
+              ) : null}
               {section.items ? (
                 <ul className="cards">
                   {section.items.map((item) => (

@@ -9,6 +9,14 @@ import type { NativeRouteProps } from "./registry";
 // the page walks the reader through the process and hands them to the tool
 // on the home page (primary CTA and the copy's own links), and to the MP3
 // export page for the export details.
+// Jump targets some inbound links and documents expect, mapped onto the
+// frozen sections that carry them: each alias is a height-0 marker on the
+// matching section, so the URL fragments resolve without renaming ids.
+const SECTION_ANCHOR_ALIASES: Record<string, string[]> = {
+  "step-5-listen-back": ["step-5-preview-and-export"],
+  "make-your-own-now": ["try-it"],
+};
+
 export default function HowToMashupPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   const lastCheckedAt = (content as { lastCheckedAt?: string }).lastCheckedAt ?? "";
@@ -44,6 +52,9 @@ export default function HowToMashupPage({ route, content, config }: NativeRouteP
 
         {content.sections.map((section) => (
           <section className="section container" id={section.id} key={section.id}>
+            {(SECTION_ANCHOR_ALIASES[section.id] ?? []).map((alias) => (
+              <span key={alias} id={alias} className="anchor-alias" aria-hidden="true" />
+            ))}
             <h2 className="section-title">{section.title}</h2>
             {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
             {section.items?.length ? (

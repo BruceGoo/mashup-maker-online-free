@@ -687,7 +687,7 @@ ul.cards-2 { list-style: none; margin: 0; padding: 0; }
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  padding: 1.25rem 1rem;
+  padding: 1.25rem 0.5rem;
   border-radius: var(--radius);
   background: var(--surface);
   min-width: 0;
@@ -881,11 +881,12 @@ ul.cards-2 { list-style: none; margin: 0; padding: 0; }
 .plan-price{margin:12px 0 0}
 .plan-figure{font-size:44px;font-weight:800;color:#f1ece2;letter-spacing:-.02em}
 .plan-unit{font-size:16px;color:#c3bdb0}
-.plan-fine{margin:8px 0 0;font-size:14px;color:#c3bdb0;overflow-wrap:anywhere}
+.plan-fine{margin:8px 0 0;font-size:12px;color:#c3bdb0;overflow-wrap:anywhere}
 .plan .btn{margin-top:16px}
 
 /* --- Quiet secondary link, closing section, side list, table scroll, measures --- */
-.quiet-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;color:#58c2ae;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.quiet-link{display:inline-flex;align-items:center;padding:0 6px;color:#58c2ae;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){.quiet-link{min-height:44px;padding:8px 6px}}
 .quiet-link:hover{color:#7fdcc9}
 .quiet-link:focus-visible{outline:2px solid #58c2ae;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

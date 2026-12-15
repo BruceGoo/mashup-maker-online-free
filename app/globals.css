@@ -926,6 +926,12 @@ ul.cards-2 { list-style: none; margin: 0; padding: 0; }
   .tool > .example-row{grid-column:1;grid-row:4}
   .tool > [data-tool-output]{grid-column:2;grid-row:1 / 5;margin-top:0}
   [data-tool-output] .result{margin-top:0}
+  /* Until a result exists there is nothing to put beside the working area,
+     so the decks, sliders and action use the card's full width on one axis;
+     the two-column console (working left, result right) starts with the
+     result, which then lands where the visitor is already looking. */
+  .tool:not([data-state="success"]){grid-template-columns:minmax(0,1fr)}
+  .tool:not([data-state="success"]) > [data-tool-output]{grid-column:auto;grid-row:auto}
 }
 .plan-flag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:12.5px;font-weight:700}
 

@@ -123,7 +123,7 @@
     },
     {
       "question": "How do I pay?",
-      "answer": "Checkout runs through Stripe and takes major cards. Monthly Pro bills $9 on the same date each month; the yearly plan is one charge of $90 at signup and again every twelve months until you cancel."
+      "answer": "Checkout runs through Stripe and takes major cards. Monthly Pro bills $9 on the same date each month; the yearly plan is one charge at signup and again every twelve months until you cancel."
     },
     {
       "question": "What happens when I use up my 60 separations?",

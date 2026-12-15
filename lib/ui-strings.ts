@@ -63,6 +63,7 @@ export type UiStrings = {
   floorCaption: string;
   mixFlowAlt: string;
   mixFlowCaption: string;
+  formatsTableCaption: string;
   contactEmail: string;
   contactMessage: string;
   contactSend: string;
@@ -143,6 +144,7 @@ const en: UiStrings = {
   floorCaption: "Where the blend ends up: two songs, one floor.",
   mixFlowAlt: "The route two songs take through the tool: loaded, analysed for tempo and key, blended and previewed, then saved as MP3",
   mixFlowCaption: "What the tool does with your two songs, in one pass.",
+  formatsTableCaption: "Formats and limits at a glance: the facts the page above states, in one table.",
   contactEmail: "Your email",
   contactMessage: "Your message",
   contactSend: "Send message",

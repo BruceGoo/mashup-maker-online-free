@@ -85,6 +85,27 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </div>
                   ))}
                 </div>
+                {/* The reading stretch from "Going deeper" needs a landing
+                    point: the section's own facts, in one table drawn in code. */}
+                <figure className="mixgraph">
+                  <table className="formats-table">
+                    <tbody>
+                      <tr>
+                        <th scope="row">What you load</th>
+                        <td>Your own audio files — songs up to 6 minutes each on the free path.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">What you get</th>
+                        <td>An MP3 download of the mix, free, straight from your browser.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Where the work runs</th>
+                        <td>The mix runs in your browser; Pro&rsquo;s cloud stem separation is the paid extra.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <figcaption>{s.formatsTableCaption}</figcaption>
+                </figure>
               </section>
             );
           }

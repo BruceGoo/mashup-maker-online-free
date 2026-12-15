@@ -96,8 +96,13 @@
   --space-section: 6rem;
   --pad: clamp(1rem, 4vw, 2rem);
   --container: 75rem;
-  /* One reading measure for every paragraph on the site (≈80 characters). */
-  --measure: 60ch;
+  /* One reading measure for every paragraph on the site (≈80 characters at
+     body size). rem, not ch: a ch measure resolves against each element's own
+     font, so the display-font headings blew it up to an unconstrained width
+     and the lead to ~98 characters a line. Headings share one wider measure
+     of their own. */
+  --measure: 42rem;
+  --measure-title: 48rem;
 
   /* Shape */
   --radius: 1.125rem;
@@ -160,12 +165,14 @@ img { max-width: 100%; display: block; }
 }
 .prose { max-width: var(--measure); }
 .prose-center { margin-inline: auto; }
-.section { padding-block: var(--space-section); }
-.section-half { padding-block: calc(var(--space-section) / 2); }
-.section-first { padding-top: calc(var(--space-section) / 1.6); }
+/* One vertical rhythm: every same-level section is spaced by the single
+   --space-section token (adjacent margins collapse), so no section carries
+   its own padding and no gap between blocks runs 2x off the median. */
+.section { margin-block: var(--space-section); }
 .section-body { max-width: var(--measure); }
 .legal-body { max-width: var(--measure); }
-.section-title { max-width: var(--measure); }
+.section-title { max-width: var(--measure-title); }
+.section h3 { max-width: var(--measure-title); }
 /* Extra jump targets a page's own links and documents expect: height 0 so
    the section's rhythm is untouched. */
 .anchor-alias { display: block; height: 0; scroll-margin-top: 5.5rem; }
@@ -653,7 +660,8 @@ ul.cards-2 { list-style: none; margin: 0; padding: 0; }
 
 /* Quiet line under the tool card (Pro glimpse) — spaced on the section
    rhythm, like every other block on the page. */
-.tool-after{margin:calc(2 * var(--space-section)) 0 0;font-size:14px}
+.tool-after{margin:var(--space-section) 0 0;font-size:14px}
+.tool-after p{margin:0}
 
 .faq { max-width: var(--measure); }
 .faq details { padding: 0.55rem 0; }
@@ -998,6 +1006,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--accent-2);outline-offs
 .formats-table{max-width:720px}
 .formats-table caption{text-align:left;color:var(--text-muted);font-size:.9rem;padding:0 0 10px}
 .formats-table th{text-align:left;color:var(--text-muted);font-weight:600;vertical-align:top;padding:10px 14px 10px 0}
+.formats-table td{vertical-align:top;padding:10px 0}
 .plan-soon{color:var(--text-muted);font-size:.95rem;padding:10px 0;margin:0}
 .updated{margin:0;font-size:.9rem;color:var(--text-muted)}
 @media (min-width:761px){

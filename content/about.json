@@ -47,7 +47,7 @@
     {
       "id": "stem-separation",
       "title": "Stem separation is the paid extra",
-      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser. It needs more computing power than a browser holds, so the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes.\n\nThat step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
+      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser.\n\nIt needs more computing power than a browser holds, so the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes.\n\nThat step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
     },
     {
       "id": "what-it-does-not-do",

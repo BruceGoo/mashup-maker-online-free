@@ -63,6 +63,50 @@ async function readJson(request) {
   }
 }
 
+// --------------------------------------------------------------- events ---
+// One helper writes every event, at the moment it happens (owner-accounts.md,
+// "Events"): it makes sure the table is there (and, for databases created
+// before the column existed, adds shipsite_project_id), then inserts with the
+// deployment's fixed project id. That id comes from the Worker var
+// SHIPSITE_PROJECT_ID — never from a request, a payload or page props.
+async function ensureEventsSchema(env) {
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '', shipsite_project_id TEXT)",
+  ).run();
+  try {
+    await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN shipsite_project_id TEXT").run();
+  } catch {
+    // duplicate column name: the column is already there
+  }
+}
+
+async function recordEvent(env, { name, path = "", props = {}, sid = "", id }) {
+  await ensureEventsSchema(env);
+  await env.DB
+    .prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, shipsite_project_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+    .bind(id, name, path, JSON.stringify(props ?? {}), new Date().toISOString(), sid, env.SHIPSITE_PROJECT_ID ?? null)
+    .run();
+}
+
+function newEventId(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return prefix + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// The Worker's own funnel events: written here where they happen, never
+// accepted from a page. A recording failure must never turn the route that
+// produced the event into an error (a webhook 500 makes the provider retry).
+async function recordWorkerEvent(env, name, props = {}) {
+  if (!env.DB) return;
+  try {
+    await recordEvent(env, { name, props, id: newEventId("evs_") });
+  } catch (error) {
+    console.error(`worker event ${name} failed:`, error);
+  }
+}
+
 // ---------------------------------------------------------------- auth ---
 
 async function authConfig(env) {
@@ -202,7 +246,16 @@ async function payCheckoutPost(request, env, url) {
   const plan = body.plan === "pro" || body.plan === "pro-annual" ? body.plan : null;
   if (!plan) return jsonResponse({ error: "unknown_plan" }, 400);
   const session = await createCheckout(request, env, url, plan);
-  if (!session?.url) return jsonResponse({ error: "checkout_failed" }, 502);
+  if (!session?.url) {
+    await recordWorkerEvent(env, "checkout_error", { reason: "other", test: !isProduction(env) });
+    return jsonResponse({ error: "checkout_failed" }, 502);
+  }
+  await recordWorkerEvent(env, "checkout_started", {
+    plan_id: plan,
+    order_id: session.id ?? null,
+    provider: "stripe",
+    test: !isProduction(env),
+  });
   return jsonResponse({ url: session.url, id: session.id });
 }
 
@@ -226,6 +279,7 @@ async function payCheckoutGet(request, env, url) {
   const plan = url.searchParams.get("plan") === "pro-annual" ? "pro-annual" : "pro";
   const session = await createCheckout(request, env, url, plan);
   if (!session?.url) {
+    await recordWorkerEvent(env, "checkout_error", { reason: "other", test: preview });
     return humanPage({
       title: "Checkout could not start",
       heading: "Checkout could not start",
@@ -234,6 +288,12 @@ async function payCheckoutGet(request, env, url) {
       preview,
     });
   }
+  await recordWorkerEvent(env, "checkout_started", {
+    plan_id: plan,
+    order_id: session.id ?? null,
+    provider: "stripe",
+    test: preview,
+  });
   return Response.redirect(session.url, 303);
 }
 
@@ -266,6 +326,34 @@ async function payWebhook(request, env) {
     return jsonResponse({ error: "invalid_payload" }, 400);
   }
   const obj = event.data?.object ?? {};
+  // Funnel events are recorded here, at the moment they happen, with the
+  // deployment's fixed project id (owner-accounts.md, "Events") — never from
+  // the provider payload beyond the amounts the contract names.
+  if (event.type === "checkout.session.completed") {
+    const amountUsd = typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
+    const plan = obj.metadata?.shipsite_plan ?? obj.metadata?.plan ?? "pro";
+    await recordWorkerEvent(env, "checkout_completed", {
+      plan,
+      amount_usd: amountUsd,
+      order_id: obj.id ?? null,
+      test: !isProduction(env),
+    });
+    if (obj.payment_status === "paid" || obj.status === "complete") {
+      await recordWorkerEvent(env, "purchase", {
+        plan,
+        amount_usd: amountUsd,
+        order_id: obj.id ?? null,
+        test: !isProduction(env),
+      });
+    }
+  } else if (event.type === "charge.refunded") {
+    const amountUsd = typeof obj.amount_refunded === "number" ? obj.amount_refunded / 100 : null;
+    await recordWorkerEvent(env, "refund", {
+      amount_usd: amountUsd,
+      order_id: obj.id ?? null,
+      test: !isProduction(env),
+    });
+  }
   const email = obj.metadata?.account_email ?? obj.customer_email ?? obj.customer_details?.email;
   if (email && env.DB) {
     if (
@@ -452,20 +540,10 @@ async function eventsPost(request, env) {
   if (WORKER_ONLY_EVENTS.has(name)) return jsonResponse({ error: "worker_only_event" }, 400);
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "";
   const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
-  // Self-create, so a database migrated before this table existed still works.
-  // This is the schema the remote D1 databases already carry (occurred_at, sid).
-  await env.DB
-    .prepare(
-      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
-    )
-    .run();
-  await env.DB
-    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid)
-    .run();
+  // One helper writes the event, stamping shipsite_project_id from the
+  // Worker's fixed var — never from the request body.
+  await recordEvent(env, { name, path, props, sid, id: newEventId("evt_") });
   return jsonResponse({ ok: true });
 }
 
@@ -473,11 +551,7 @@ async function eventsPost(request, env) {
 // finished in the last 7 days. No names, no sessions — one number from the
 // same event log the funnel reads.
 async function statsGet(env) {
-  await env.DB
-    .prepare(
-      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
-    )
-    .run();
+  await ensureEventsSchema(env);
   const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
   const row = await env.DB
     .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?")

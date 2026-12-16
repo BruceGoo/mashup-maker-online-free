@@ -72,44 +72,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </section>
             );
           }
-          if (section.id === "formats") {
-            return (
-              <section className="container section" id={section.id} key={section.id}>
-                <h2 className="section-title">{section.title}</h2>
-                {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                <div className="two-col-even">
-                  {section.items?.map((item) => (
-                    <div className="plan" key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{renderCopy(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
-                {/* The reading stretch from "Going deeper" needs a landing
-                    point: the section's own facts, in one table drawn in code. */}
-                <figure className="mixgraph">
-                  <table className="formats-table">
-                    <tbody>
-                      <tr>
-                        <th scope="row">What you load</th>
-                        <td>Your own audio files — songs up to 6 minutes each on the free path.</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">What you get</th>
-                        <td>An MP3 download of the mix, free, straight from your browser.</td>
-                      </tr>
-                      <tr>
-                        <th scope="row">Where the work runs</th>
-                        <td>The mix runs in your browser; Pro&rsquo;s cloud stem separation is the paid extra.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <figcaption>{s.formatsTableCaption}</figcaption>
-                </figure>
-              </section>
-            );
-          }
-          if (section.id === "no-install" || section.id === "free-path" || section.id === "files-local") {
+          if (section.id === "free-path" || section.id === "files-local") {
             return (
               <section className="container section" id={section.id} key={section.id}>
                 <div className="two-col">
@@ -127,29 +90,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       </ul>
                     ) : null}
                   </div>
-                  {section.id === "no-install" ? (
-                    /* Desktop software vs this tool, side by side, so the
-                       scanning visitor has something to land on. */
-                    <figure className="mixgraph">
-                      <table className="formats-table">
-                        <tbody>
-                          <tr>
-                            <th scope="row">Getting started</th>
-                            <td>Desktop app: download an installer, wait for it, find it again later. Here: open the page and load two songs.</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">Before the first mix</th>
-                            <td>Desktop app: an account or a licence key. Here: nothing — no sign-up, no registration.</td>
-                          </tr>
-                          <tr>
-                            <th scope="row">On your machine</th>
-                            <td>Desktop app: gigabytes of software that updates itself. Here: nothing installed, nothing to update.</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                      <figcaption>{s.compareCaption}</figcaption>
-                    </figure>
-                  ) : section.id === "free-path" ? (
+                  {section.id === "free-path" ? (
                     /* The free path in numbers, in one table drawn in code. */
                     <figure className="mixgraph">
                       <table className="formats-table">
@@ -168,7 +109,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                           </tr>
                           <tr>
                             <th scope="row">Where it runs</th>
-                            <td>In your browser, on your device.</td>
+                            <td>In your browser, on your device. Pro&rsquo;s <a href="/pricing/">cloud stem separation</a> is the paid extra.</td>
                           </tr>
                         </tbody>
                       </table>

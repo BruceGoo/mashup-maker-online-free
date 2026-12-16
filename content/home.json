@@ -45,79 +45,13 @@
       "title": "Going deeper"
     },
     {
-      "body": "What goes in, what comes out, and where the heavy work runs.",
-      "id": "formats",
-      "items": [
-        {
-          "body": "Export your mix as an MP3, free, with songs up to 6 minutes each.",
-          "title": "Free: MP3 download"
-        },
-        {
-          "body": "Cloud separation splits a song into vocals and accompaniment, so you can drop the vocal entirely or build the mix from the instrumental — vocal-remover work comes free with every separation.",
-          "title": "Pro: stems for deeper edits"
-        }
-      ],
-      "title": "Formats and limits"
-    },
-    {
-      "body": "Mixing software wants a download, an installer and an account before it plays a note. This tool works the other way: you open the page and mix. Pick two songs from your device, and the browser lines the beats up automatically, detects each song's key, draws the waveform preview and exports the finished MP3 free — all in the page, with nothing to install and nothing to register.",
-      "id": "no-install",
-      "items": [
-        {
-          "body": "No installer, no plugin, no app store. The mixer runs in the browser tab you already have open.",
-          "title": "Nothing to install"
-        },
-        {
-          "body": "No sign-up, no email, no login screen. Choosing your two songs is the only step before the mix starts.",
-          "title": "No account needed"
-        },
-        {
-          "body": "No upload queue. Your files are read locally, so the mix starts the moment they load, not after a transfer.",
-          "title": "No waiting room"
-        }
-      ],
-      "title": "How a browser mashup maker differs from mixing software: nothing to install, no sign-up"
-    },
-    {
       "body": "The free path is the whole first mix, not a demo: beat matching, key detection, the waveform preview and the MP3 export are all included, with no account and no watermark.",
       "id": "free-path",
-      "items": [
-        {
-          "body": "Tempo sync stretches the second song to the first one's tempo, so the beats land together without manual nudging.",
-          "title": "Beat matching"
-        },
-        {
-          "body": "Each song's detected key and tempo are shown before you commit, so you can tell a fit from a clash.",
-          "title": "Key detection"
-        },
-        {
-          "body": "Watch both waveforms and the blend as you set the offset and mix balance, before you render anything.",
-          "title": "Waveform preview"
-        },
-        {
-          "body": "Download the finished mashup as an MP3, free, straight from the page.",
-          "title": "Free MP3 export"
-        }
-      ],
       "title": "What the free path includes: beat matching, key detection, waveform preview, export"
     },
     {
       "body": "The free mix runs entirely in your browser: the two songs are read from your device, mixed in the browser's memory, and the finished MP3 downloads from it. Neither file is ever uploaded to a server, so there is no copy of your music anywhere but your own computer. The one thing that leaves a device is Pro's optional cloud stem separation — a separate, paid extra, and the only step that ever sends audio anywhere.",
       "id": "files-local",
-      "items": [
-        {
-          "body": "The mixing work happens on your own machine, in the page — there is no server doing it for you.",
-          "title": "Processed in your browser"
-        },
-        {
-          "body": "Your songs never travel over the network, so there is nothing stored, scanned or kept anywhere else.",
-          "title": "No uploads at all"
-        },
-        {
-          "body": "When you close the tab, everything is already gone: only the MP3 you chose to download remains.",
-          "title": "Nothing kept afterwards"
-        }
-      ],
       "title": "Your files never leave your device: why you can relax"
     },
     {

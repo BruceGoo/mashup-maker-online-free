@@ -64,6 +64,10 @@ export type UiStrings = {
   mixFlowAlt: string;
   mixFlowCaption: string;
   formatsTableCaption: string;
+  compareCaption: string;
+  freePathCaption: string;
+  filesLocalAlt: string;
+  filesLocalCaption: string;
   contactEmail: string;
   contactMessage: string;
   contactSend: string;
@@ -145,6 +149,10 @@ const en: UiStrings = {
   mixFlowAlt: "The route two songs take through the tool: loaded, analysed for tempo and key, blended and previewed, then saved as MP3",
   mixFlowCaption: "What the tool does with your two songs, in one pass.",
   formatsTableCaption: "Formats and limits at a glance: the facts the page above states, in one table.",
+  compareCaption: "Desktop mixing software and this tool, side by side.",
+  freePathCaption: "The free path in numbers — what you give, what you get, what you never create.",
+  filesLocalAlt: "The route your songs take: from your device into your browser, out to your downloads folder — with no server anywhere on the path",
+  filesLocalCaption: "Your songs never leave this loop: the browser does the work and hands you the file.",
   contactEmail: "Your email",
   contactMessage: "Your message",
   contactSend: "Send message",

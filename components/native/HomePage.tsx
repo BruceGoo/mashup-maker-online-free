@@ -77,7 +77,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <section className="container section" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>
                 {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                <div className="two-col">
+                <div className="two-col-even">
                   {section.items?.map((item) => (
                     <div className="plan" key={item.title}>
                       <h3>{item.title}</h3>
@@ -106,6 +106,114 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   </table>
                   <figcaption>{s.formatsTableCaption}</figcaption>
                 </figure>
+              </section>
+            );
+          }
+          if (section.id === "no-install" || section.id === "free-path" || section.id === "files-local") {
+            return (
+              <section className="container section" id={section.id} key={section.id}>
+                <div className="two-col">
+                  <div>
+                    <h2 className="section-title">{section.title}</h2>
+                    {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+                    {section.items ? (
+                      <ul className="cards">
+                        {section.items.map((item) => (
+                          <li key={item.title}>
+                            <strong>{item.title}</strong>
+                            <p>{renderCopy(item.body)}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                  {section.id === "no-install" ? (
+                    /* Desktop software vs this tool, side by side, so the
+                       scanning visitor has something to land on. */
+                    <figure className="mixgraph">
+                      <table className="formats-table">
+                        <tbody>
+                          <tr>
+                            <th scope="row">Getting started</th>
+                            <td>Desktop app: download an installer, wait for it, find it again later. Here: open the page and load two songs.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Before the first mix</th>
+                            <td>Desktop app: an account or a licence key. Here: nothing — no sign-up, no registration.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">On your machine</th>
+                            <td>Desktop app: gigabytes of software that updates itself. Here: nothing installed, nothing to update.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <figcaption>{s.compareCaption}</figcaption>
+                    </figure>
+                  ) : section.id === "free-path" ? (
+                    /* The free path in numbers, in one table drawn in code. */
+                    <figure className="mixgraph">
+                      <table className="formats-table">
+                        <tbody>
+                          <tr>
+                            <th scope="row">Included free</th>
+                            <td>Beat-matching, key detection, waveform preview, MP3 export.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Sign-up needed</th>
+                            <td>None — no account, no email address.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Song length</th>
+                            <td>Up to 6 minutes per song.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Where it runs</th>
+                            <td>In your browser, on your device.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <figcaption>{s.freePathCaption}</figcaption>
+                    </figure>
+                  ) : (
+                    /* The local-only route, drawn in code: device to browser to
+                       downloads, with the server shown as never reached. */
+                    <figure className="mixgraph">
+                      <svg viewBox="0 0 960 170" role="img" aria-label={s.filesLocalAlt}>
+                        {[
+                          { x: 10, label: "Your files" },
+                          { x: 385, label: "Your browser" },
+                          { x: 760, label: "Your downloads" },
+                        ].map(({ x, label }) => (
+                          <g key={x}>
+                            <rect
+                              x={x}
+                              y={30}
+                              width={190}
+                              height={60}
+                              rx={12}
+                              fill="rgba(241, 236, 226, 0.05)"
+                              stroke="rgba(125, 154, 144, 0.45)"
+                            />
+                            <text x={x + 95} y={65} textAnchor="middle" fontSize={15} fill="currentColor">
+                              {label}
+                            </text>
+                          </g>
+                        ))}
+                        {[200, 575].map((x) => (
+                          <g key={x} stroke="#7d9a90" strokeWidth={1.5} fill="#7d9a90">
+                            <line x1={x} y1={60} x2={x + 40} y2={60} />
+                            <polygon points={`${x + 48},60 ${x + 38},55 ${x + 38},65`} stroke="none" />
+                          </g>
+                        ))}
+                        <rect x={385} y={120} width={190} height={40} rx={12} fill="none" stroke="#7d9a90" strokeDasharray="6 5" />
+                        <text x={480} y={145} textAnchor="middle" fontSize={14} fill="currentColor">
+                          Any server — never reached
+                        </text>
+                      </svg>
+                      <figcaption>{s.filesLocalCaption}</figcaption>
+                    </figure>
+                  )}
+                </div>
               </section>
             );
           }

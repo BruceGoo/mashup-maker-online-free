@@ -24,6 +24,8 @@ import {
   getCookie,
   cookieHeader,
   paymentsConfigured,
+  stripeKeyFor,
+  stripeMode,
   replicateConfigured,
 } from "./util.mjs";
 
@@ -209,33 +211,141 @@ async function payPlan(request, env) {
   });
 }
 
-// Stripe-shaped checkout creation; only reachable once the owner connects the
-// payment platform (PAYMENT_PROVIDER + PAYMENT_SECRET_KEY).
-async function createCheckout(request, env, url, plan) {
-  const form = new URLSearchParams();
-  const monthly = plan !== "pro-annual";
-  form.set("mode", "subscription");
-  form.set("success_url", `${url.origin}/api/pay/return?status=success`);
-  form.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
-  form.set("line_items[0][quantity]", "1");
-  form.set("line_items[0][price_data][currency]", "usd");
-  form.set("line_items[0][price_data][recurring][interval]", monthly ? "month" : "year");
-  form.set("line_items[0][price_data][unit_amount]", monthly ? "900" : "9000");
-  form.set("line_items[0][price_data][product_data][name]", monthly ? "Mashup Maker Pro (monthly)" : "Mashup Maker Pro (yearly)");
-  form.set("subscription_data[metadata][plan]", monthly ? "pro" : "pro-annual");
-  const email = await sessionEmail(env, request);
-  form.set("customer_email", email ?? "");
-  form.set("subscription_data[metadata][account_email]", email ?? "");
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+// The pricing contract's paid tiers: one Stripe product per tier with one
+// active price for the tier's amount and period, both tagged with this
+// deployment's project id so QA and later runs can find them. Only this
+// project's own tags match — another deployment's products are never touched.
+const PAY_TIERS = [
+  { tier: "pro", name: "Mashup Maker Pro (monthly)", amount: 900, interval: "month" },
+  { tier: "pro-annual", name: "Mashup Maker Pro (yearly)", amount: 9000, interval: "year" },
+];
+
+async function stripeGet(path, key) {
+  const res = await fetch(`https://api.stripe.com${path}`, {
+    headers: { Authorization: `Bearer ${key}` },
+  });
+  return res.json().catch(() => ({}));
+}
+
+async function stripePost(path, form, key) {
+  const res = await fetch(`https://api.stripe.com${path}`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`,
+      Authorization: `Bearer ${key}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: form,
   });
-  if (!res.ok) return null;
-  return res.json();
+  return res.json().catch(() => ({}));
+}
+
+// Payment setup path: find this project's own product and active price for
+// each approved tier, creating the missing ones, so /api/pay/checkout always
+// charges a real synced price id instead of ad-hoc price_data. A wrangler var
+// (PAYMENT_PRICE_PRO / PAYMENT_PRICE_PRO_ANNUAL) wins when the deployment
+// records one; otherwise the tier is looked up by its shipsite tags.
+const priceCache = new Map();
+async function ensureStripePrices(env) {
+  const key = stripeKeyFor(env);
+  const projectId = env.SHIPSITE_PROJECT_ID ?? "";
+  if (!key || !projectId) return {};
+  const cacheKey = `${stripeMode(key)}:${projectId}`;
+  const cached = priceCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.ids;
+  const ids = {};
+  let products = [];
+  let after = null;
+  do {
+    const page = await stripeGet(`/v1/products?limit=100${after ? `&starting_after=${after}` : ""}`, key);
+    const list = Array.isArray(page?.data) ? page.data : [];
+    products = products.concat(list);
+    after = page?.has_more ? list[list.length - 1]?.id ?? null : null;
+  } while (after);
+  for (const spec of PAY_TIERS) {
+    const recorded = spec.tier === "pro" ? env.PAYMENT_PRICE_PRO : env.PAYMENT_PRICE_PRO_ANNUAL;
+    if (recorded) {
+      ids[spec.tier] = recorded;
+      continue;
+    }
+    const product = products.find(
+      (p) =>
+        p.active !== false &&
+        p.metadata?.shipsite_project_id === projectId &&
+        p.metadata?.shipsite_tier_id === spec.tier
+    );
+    let priceId = null;
+    if (product) {
+      const prices = await stripeGet(`/v1/prices?active=true&limit=100&product=${encodeURIComponent(product.id)}`, key);
+      priceId =
+        (Array.isArray(prices?.data) ? prices.data : []).find(
+          (pr) => pr.currency === "usd" && pr.unit_amount === spec.amount && pr.recurring?.interval === spec.interval
+        )?.id ?? null;
+    }
+    if (!priceId) {
+      let productId = product?.id ?? null;
+      if (!productId) {
+        const created = await stripePost(
+          "/v1/products",
+          new URLSearchParams({
+            name: spec.name,
+            "metadata[shipsite_project_id]": projectId,
+            "metadata[shipsite_tier_id]": spec.tier,
+          }),
+          key
+        );
+        productId = created?.id ?? null;
+      }
+      if (productId) {
+        const price = await stripePost(
+          "/v1/prices",
+          new URLSearchParams({
+            currency: "usd",
+            unit_amount: String(spec.amount),
+            product: productId,
+            "recurring[interval]": spec.interval,
+          }),
+          key
+        );
+        priceId = price?.id ?? null;
+      }
+    }
+    if (priceId) ids[spec.tier] = priceId;
+  }
+  priceCache.set(cacheKey, { ids, at: Date.now() });
+  return ids;
+}
+
+async function payStatus(env) {
+  const key = stripeKeyFor(env);
+  const keysBound = Boolean(env.PAYMENT_PROVIDER && key);
+  const mode = keysBound ? stripeMode(key) : "test";
+  const products = keysBound ? await ensureStripePrices(env) : {};
+  return jsonResponse({
+    keysBound,
+    mode,
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products,
+  });
+}
+
+// Stripe checkout creation; only reachable once the owner connects the payment
+// platform. The session charges the tier's own synced price id.
+async function createCheckout(request, env, url, plan) {
+  const prices = await ensureStripePrices(env);
+  const priceId = prices[plan] ?? null;
+  if (!priceId) return null;
+  const form = new URLSearchParams();
+  form.set("mode", "subscription");
+  form.set("success_url", `${url.origin}/api/pay/return?status=success`);
+  form.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
+  form.set("line_items[0][quantity]", "1");
+  form.set("line_items[0][price]", priceId);
+  form.set("metadata[shipsite_plan]", plan);
+  form.set("subscription_data[metadata][plan]", plan);
+  const email = await sessionEmail(env, request);
+  form.set("customer_email", email ?? "");
+  form.set("subscription_data[metadata][account_email]", email ?? "");
+  return await stripePost("/v1/checkout/sessions", form, stripeKeyFor(env));
 }
 
 async function payCheckoutPost(request, env, url) {
@@ -310,13 +420,17 @@ async function hmacHex(secret, text) {
 }
 
 async function payWebhook(request, env) {
-  if (!env.PAYMENT_WEBHOOK_SECRET) return jsonResponse({ error: "payments_not_set_up" }, 503);
+  // Stripe's canonical secret name first; the legacy name stays as a fallback
+  // so an existing deployment keeps verifying. Registered at the live site's
+  // own /api/pay/webhook when the site starts selling (site setup rules).
+  const webhookSecret = env.STRIPE_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET;
+  if (!webhookSecret) return jsonResponse({ error: "payments_not_set_up" }, 503);
   const body = await request.text();
   const signature = request.headers.get("stripe-signature") ?? "";
   const parts = Object.fromEntries(
     signature.split(",").map((piece) => piece.split("="))
   );
-  if (!parts.t || !parts.v1 || (await hmacHex(env.PAYMENT_WEBHOOK_SECRET, `${parts.t}.${body}`)) !== parts.v1) {
+  if (!parts.t || !parts.v1 || (await hmacHex(webhookSecret, `${parts.t}.${body}`)) !== parts.v1) {
     return jsonResponse({ error: "invalid_signature" }, 400);
   }
   let event;
@@ -416,7 +530,7 @@ async function payPortal(request, env, url) {
     return jsonResponse({ error: "unauthenticated" }, 401);
   }
   const lookup = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(email)}&limit=1`, {
-    headers: { Authorization: `Bearer ${env.PAYMENT_SECRET_KEY}` },
+    headers: { Authorization: `Bearer ${stripeKeyFor(env)}` },
   });
   const customers = await lookup.json().catch(() => ({}));
   const customerId = customers.data?.[0]?.id;
@@ -432,7 +546,7 @@ async function payPortal(request, env, url) {
   const portalRes = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`,
+      Authorization: `Bearer ${stripeKeyFor(env)}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams({ customer: customerId, return_url: `${url.origin}/pricing/` }),
@@ -603,6 +717,7 @@ export async function handleApi(request, env, url) {
     if (path === "/api/auth/logout") return await authLogout(request, env);
 
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
+    if (path === "/api/pay/status" && method === "GET") return await payStatus(env);
     if (path === "/api/pay/checkout" && method === "POST") return await payCheckoutPost(request, env, url);
     if (path === "/api/pay/checkout" && method === "GET") return await payCheckoutGet(request, env, url);
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);

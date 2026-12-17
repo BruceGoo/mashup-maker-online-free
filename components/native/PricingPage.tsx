@@ -3,6 +3,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy";
 import type { NativeRouteProps } from "./registry";
 import PlanTrust from "./PlanTrust";
+import PlanCta from "./PlanCta";
 
 // The pricing page's role: the buyer scans three plans side by side, checks
 // what each includes against the comparison table, and reaches the tool's
@@ -89,10 +90,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         <p className="plan-fine">{figure ? rest : item.body}</p>
                         {cta ? (
                           soon ? (
-                            // The site launches free first: there is nothing
-                            // to buy today, so a paid plan stays as a quiet
-                            // "Coming soon" note with nothing to click.
-                            <p className="plan-soon">Coming soon</p>
+                            // Free first by default: the built page ships the
+                            // approved quiet "Coming soon" note only. While
+                            // site-config carries freeFirstLaunch the page
+                            // carries no checkout control; the Worker's
+                            // checkout and webhook routes stay wired behind
+                            // it for the platform's later switch-on.
+                            <PlanCta />
                           ) : (
                             <a
                               className={cta.primary ? "btn btn-primary" : "btn btn-secondary"}

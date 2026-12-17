@@ -72,7 +72,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </section>
             );
           }
-          if (section.id === "free-path" || section.id === "files-local") {
+          if (section.id === "formats" || section.id === "files-local") {
             return (
               <section className="container section" id={section.id} key={section.id}>
                 <div className="two-col">
@@ -90,7 +90,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       </ul>
                     ) : null}
                   </div>
-                  {section.id === "free-path" ? (
+                  {section.id === "formats" ? (
                     /* The free path in numbers, in one table drawn in code. */
                     <figure className="mixgraph">
                       <table className="formats-table">

@@ -283,7 +283,7 @@ img { max-width: 100%; display: block; }
   background: var(--accent);
   color: var(--on-accent);
 }
-.btn-primary:hover { background: var(--accent-line); }
+.btn-primary:hover { background: var(--accent-line); color: var(--on-accent); }
 .btn-primary:active { background: var(--accent-ink); color: var(--accent); }
 .btn-secondary {
   background: transparent;
@@ -302,7 +302,7 @@ img { max-width: 100%; display: block; }
   opacity: 0.45;
   cursor: not-allowed;
 }
-.btn[aria-disabled="true"]:hover { background: var(--accent); }
+.btn[aria-disabled="true"]:hover { background: var(--accent); color: var(--on-accent); }
 .btn[aria-disabled="true"]:active { background: var(--accent); color: var(--on-accent); }
 .btn:focus-visible,
 a:focus-visible,

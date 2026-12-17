@@ -167,8 +167,20 @@ export async function visitorId(request) {
   return (await sha256Hex(`qv|${ip}|${ua}`)).slice(0, 32);
 }
 
+// The key the checkout charges with is picked by the deployment's environment,
+// never by which key happens to be set: production charges real buyers with
+// the live key, the preview takes test payments with the test key.
+export function stripeKeyFor(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "production") return env.PAYMENT_SECRET_KEY ?? null;
+  return env.PAYMENT_TEST_SECRET_KEY ?? env.PAYMENT_SECRET_KEY ?? null;
+}
+
+export function stripeMode(key) {
+  return typeof key === "string" && /^(sk|rk)_live_/.test(key) ? "live" : "test";
+}
+
 export function paymentsConfigured(env) {
-  return Boolean(env.PAYMENT_PROVIDER && env.PAYMENT_SECRET_KEY);
+  return Boolean(env.PAYMENT_PROVIDER && stripeKeyFor(env));
 }
 
 export function replicateConfigured(env) {

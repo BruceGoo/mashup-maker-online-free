@@ -2,7 +2,7 @@
   "title": "How to Make a Mashup of Two Songs (Free, In-Browser)",
   "description": "How to make a mashup of two songs online for free: load your files, automatic BPM and key detection, blend with a crossfade, and download your MP3.",
   "h1": "How to Make a Mashup of Two Songs",
-  "lastCheckedAt": "2026-12-14",
+  "lastCheckedAt": "2026-12-17",
   "heroText": "You have two songs on your device and want them blended into one track — free, in the browser, without signing up for anything. This guide walks the whole path: load both files, let the tool line up the tempo and key, blend with the sliders, and download the finished MP3. Nothing you load ever leaves your device.",
   "ctas": [
     {
@@ -19,7 +19,7 @@
     {
       "id": "who-this-is-for",
       "title": "Who this guide is for",
-      "body": "Anyone with two song files saved locally — a party track, a video backing mix, or just curiosity. No account, no upload, no software to install: the mashup is built entirely in your browser, so your files never leave your device. If you want the result as a downloadable MP3 at no cost, you are in the right place."
+      "body": "Anyone with two song files saved locally — a party track, a video backing mix, or just curiosity — who wants to know how to make a mashup of two songs without paying for studio software. No account, no upload, no software to install: the mashup is built entirely in your browser, so your files never leave your device. If you want the result as a downloadable MP3 at no cost, you are in the right place."
     },
     {
       "id": "step-1-load-two-songs",
@@ -64,8 +64,8 @@
     },
     {
       "id": "self-check",
-      "title": "Self-check: why your blend sounds off",
-      "body": "If the blend sounds off, walk this checklist — each item points back to the step that should have fixed it.",
+      "title": "How to fix a mashup of two songs that sounds off",
+      "body": "If your two-song mashup sounds off, fix it with this checklist — each item points back to the step that should have solved it.",
       "items": [
         {
           "title": "Two keys fighting — what Step 3 should have fixed",
@@ -84,7 +84,7 @@
     {
       "id": "make-your-own-now",
       "title": "Make your own now",
-      "body": "You know the whole path — pick two songs, let the tool line them up, blend by ear, save the file. [Open the mashup maker on the home page](/) and run these steps on your own two songs while they are still fresh. Stuck on which songs to pair? The [song pairings that mash well together](/songs-to-mashup-together/) list combos whose tempo and key already agree."
+      "body": "You now know how to make a mashup of two songs: pick two, let the tool line them up, blend by ear, save the file. [Open the mashup maker on the home page](/) and run these steps on your own two songs while they are still fresh. Stuck on which songs to pair? The [song pairings that mash well together](/songs-to-mashup-together/) list combos whose tempo and key already agree."
     },
     {
       "id": "export-specs",

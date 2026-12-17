@@ -684,8 +684,19 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .table tbody tr:nth-child(even) { background: var(--surface); }
 .table td:first-child { font-weight: 600; white-space: nowrap; }
 
-/* The hidden file inputs anchor to their own drop zone, never to the page. */
-.deck-drop{position:relative}
+/* The hidden file inputs anchor to their own drop zone, never to the page.
+   The drop zone is the deck's one visible slot: the deck itself carries no
+   card chrome, so the tool card never nests a card inside itself. */
+.deck-drop{
+  position: relative;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1.5px dashed #33493f;
+  border-radius: var(--radius-ctl);
+}
+.deck-drop:hover{border-color:#58c2ae}
+.deck-drop.over{border-color:var(--accent);background:var(--surface-2)}
 
 /* Quiet line under the tool card (Pro glimpse) — spaced on the section
    rhythm, like every other block on the page. */

@@ -57,9 +57,12 @@ export default function HowToMashupPage({ route, content, config }: NativeRouteP
               <span key={alias} id={alias} className="anchor-alias" aria-hidden="true" />
             ))}
             <h2 className="section-title">{section.title}</h2>
-            {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-            {section.items?.length ? (
+            {section.items?.length === 1 && section.body ? (
+              /* One worked example sits beside the prose, so the section
+                 keeps both halves filled; a set of cards keeps the full
+                 width below the text. */
               <div className="two-col">
+                <p className="section-body">{renderCopy(section.body)}</p>
                 {section.items.map((item) => (
                   <div className="plan" key={item.title}>
                     <h3>{item.title}</h3>
@@ -67,7 +70,21 @@ export default function HowToMashupPage({ route, content, config }: NativeRouteP
                   </div>
                 ))}
               </div>
-            ) : null}
+            ) : (
+              <>
+                {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+                {section.items?.length ? (
+                  <div className="two-col">
+                    {section.items.map((item) => (
+                      <div className="plan" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{renderCopy(item.body)}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </>
+            )}
           </section>
         ))}
 

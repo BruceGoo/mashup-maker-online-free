@@ -189,7 +189,9 @@ img { max-width: 100%; display: block; }
    its own padding and no gap between blocks runs 2x off the median. */
 .section { margin-block: var(--space-section); }
 .section-body { max-width: var(--measure); }
-.legal-body { max-width: var(--measure); }
+/* Legal fine print reads best a touch narrower than the site measure:
+   ≈70 characters a line, inside the 45–75 band. */
+.legal-body { max-width: min(var(--measure), 38rem); }
 .section-title { max-width: var(--measure-title); }
 .section h3 { max-width: var(--measure-title); }
 /* Extra jump targets a page's own links and documents expect: height 0 so
@@ -1046,7 +1048,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--accent-2);outline-offs
 /* ---------- Formats table, status notes, chrome tap targets ---------- */
 .formats-table{max-width:720px}
 .formats-table caption{text-align:left;color:var(--text-muted);font-size:.9rem;padding:0 0 10px}
-.formats-table th{text-align:left;color:var(--text-muted);font-weight:600;vertical-align:top;padding:10px 14px 10px 0}
+.formats-table th{text-align:left;color:var(--text-muted);font-weight:600;vertical-align:top;padding:10px 14px 10px 0;white-space:nowrap;min-width:9rem}
 .formats-table td{vertical-align:top;padding:10px 0}
 .plan-soon{color:var(--text-muted);font-size:.95rem;padding:10px 0;margin:0}
 .updated{margin:0;font-size:.9rem;color:var(--text-muted)}

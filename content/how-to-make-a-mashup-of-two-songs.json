@@ -44,7 +44,7 @@
     {
       "id": "step-3-beat-matching",
       "title": "Step 3 — Match the beats and keys",
-      "body": "With the detections in hand, beat matching and pitch shift bring the two songs into agreement. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
+      "body": "With the detections in hand, [beat matching](https://en.wikipedia.org/wiki/Beatmatching) and pitch shift bring the two songs into agreement. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
     },
     {
       "id": "step-4-blend",
@@ -69,7 +69,7 @@
       "items": [
         {
           "title": "Two keys fighting — what Step 3 should have fixed",
-          "body": "That sour clash means pitch shift (Step 3) wasn't applied, or wasn't applied far enough. Go back and shift one song into the other's key, then re-listen to the first eight bars."
+          "body": "That sour clash means pitch shift (Step 3) wasn't applied, or wasn't applied far enough. Go back and shift one song into the other's key, then run Step 3's listen-back test again."
         },
         {
           "title": "Tempo drifting — what Step 4 should have fixed",
@@ -95,7 +95,7 @@
   "faq": [
     {
       "question": "My mix still sounds off — where do I start?",
-      "answer": "Start with the self-check above: a sour clash points back to the pitch shift in Step 3, and beats pulling apart points back to beat matching in Step 4. Fix the step the symptom names, then listen to the first eight bars again before changing anything else."
+      "answer": "Start with the self-check above: a sour clash points back to the pitch shift in Step 3, and beats pulling apart points back to beat matching in Step 4. Fix the step the symptom names, then listen back as in Step 3 before changing anything else."
     },
     {
       "question": "Can I blend more than two songs?",

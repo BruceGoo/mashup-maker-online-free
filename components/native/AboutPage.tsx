@@ -45,7 +45,7 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             return (
               <section className="section container" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>
-                <div className="prose">{paragraphs(section)}</div>
+                <div className="prose prose-center">{paragraphs(section)}</div>
                 <figure className="mixgraph">
                   <svg viewBox="0 0 980 300" role="img" aria-label={s.mixGraphCaption}>
                     <title>{s.mixGraphCaption}</title>
@@ -83,7 +83,9 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
           return (
             <section className="section container" id={section.id} key={section.id}>
               <h2 className="section-title">{section.title}</h2>
-              <div className="prose">{paragraphs(section)}</div>
+              <div className={section.id === "stem-separation" ? "prose prose-center" : "prose"}>
+                {paragraphs(section)}
+              </div>
               {section.items?.length ? (
                 <ul className="cards-2">
                   {section.items.map((item) => (

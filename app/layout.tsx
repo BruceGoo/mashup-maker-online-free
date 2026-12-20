@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import Telemetry from "../components/site/Telemetry";
+import Analytics from "../components/site/Analytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Telemetry />
+      <Analytics />
       {children}
     </>
   );

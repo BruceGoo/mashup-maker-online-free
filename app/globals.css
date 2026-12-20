@@ -101,7 +101,8 @@
      font, so the display-font headings blew it up to an unconstrained width
      and the lead to ~98 characters a line. Headings share one wider measure
      of their own. */
-  --measure: 42rem;
+  /* 38rem ≈ 70 characters of body text a line, inside the 45–75 band. */
+  --measure: 38rem;
   --measure-title: 42rem;
 
   /* Shape */
@@ -810,6 +811,9 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ---------- Contact form ---------- */
+/* The form leads the page as one centered column; the guidance reads as
+   two peer columns under it, so no grid track sits half empty. */
+.contact-card { max-width: 34rem; margin-inline: auto; }
 .contact-form { max-width: 34rem; display: grid; gap: var(--space-related); }
 
 /* ---------- Footer ---------- */
@@ -935,12 +939,19 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .closing-section{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start}
 .closing-line{color:#c3bdb0;max-width:var(--measure);margin:0}
 .table{min-width:720px}
-.side-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-3);list-style:none;padding:0;margin:0}
-@media(max-width:860px){.side-list{grid-template-columns:1fr}}
+/* One item a line: two columns inside a side column ran under 45
+   characters a line on a wide screen. */
+.side-list{display:grid;gap:var(--space-2) 0;list-style:none;padding:0;margin:0}
 .hero-lede{max-width:var(--measure);text-wrap:balance}
 .mixgraph{margin:var(--space-3) 0 0}
-.mixgraph svg{width:100%;height:auto;display:block}
+.mixgraph svg{width:100%;max-width:23rem;height:auto;display:block;margin-inline:auto}
 .mixgraph figcaption{color:#c3bdb0;font-size:14px;margin-top:8px;max-width:var(--measure)}
+/* Key numbers beside a section's prose: one big figure per fact, stacked
+   in the section's aside column so the prose never sits alone. */
+.key-facts{display:grid;gap:var(--space-2);align-content:start}
+.key-fact{background:var(--surface-alt);border-radius:var(--radius);padding:0.9rem 1.1rem;display:grid;gap:0.15rem}
+.key-fact strong{font-size:1.75rem;line-height:1.1}
+.key-fact span{color:var(--text-muted)}
 
 /* ---------- Example mix ---------- */
 .example-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:var(--space-related)}

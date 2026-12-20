@@ -4,10 +4,10 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy";
 import type { NativeRouteProps } from "./registry";
 
-// The contact page: the form sits where the eye lands, the guidance for
-// what to send sits beside it, and the page ends with a way back to the
-// tool. The form posts to this site's own Worker and reports the result
-// in its own status line.
+// The contact page: the form leads as one centered column where the eye
+// lands, and the guidance for what to send reads as two peer columns
+// under it — no grid track sits half empty. The form posts to this
+// site's own Worker and reports the result in its own status line.
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
   const primaryCta = content.ctas?.[0];
@@ -25,36 +25,37 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         </section>
 
         <section className="section container" id="contact-form">
-          <div className="split">
-            <div className="contact-card">
-              <h2 className="section-title">{content.sections.find((sec) => sec.id === "contact-form")?.title}</h2>
-              <ContactForm />
-            </div>
-            <div>
-              {content.sections
-                .filter((sec) => sec.id !== "contact-form")
-                .map((section) => (
-                  <div className="contact-side" id={section.id} key={section.id}>
-                    <h2 className="section-title">{section.title}</h2>
-                    {section.body ? (
-                      <div className="prose">
-                        {section.body.split(/\n\n+/).map((paragraph, pIndex) => (
-                          <p key={pIndex}>{renderCopy(paragraph)}</p>
-                        ))}
-                      </div>
-                    ) : null}
-                    {section.items?.length ? (
-                      <ul className="side-list">
-                        {section.items.map((item) => (
-                          <li key={item.title}>
-                            <strong>{item.title}</strong> — {renderCopy(item.body)}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                ))}
-            </div>
+          <div className="contact-card">
+            <h2 className="section-title">{content.sections.find((sec) => sec.id === "contact-form")?.title}</h2>
+            <ContactForm />
+          </div>
+        </section>
+
+        <section className="section container" id="contact-guidance">
+          <div className="two-col-even">
+            {content.sections
+              .filter((sec) => sec.id !== "contact-form")
+              .map((section) => (
+                <div className="contact-side" id={section.id} key={section.id}>
+                  <h2 className="section-title">{section.title}</h2>
+                  {section.body ? (
+                    <div className="prose">
+                      {section.body.split(/\n\n+/).map((paragraph, pIndex) => (
+                        <p key={pIndex}>{renderCopy(paragraph)}</p>
+                      ))}
+                    </div>
+                  ) : null}
+                  {section.items?.length ? (
+                    <ul className="side-list">
+                      {section.items.map((item) => (
+                        <li key={item.title}>
+                          <strong>{item.title}</strong> — {renderCopy(item.body)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ))}
           </div>
         </section>
 

@@ -1,8 +1,8 @@
 {
   "title": "How to Make a Mashup of Two Songs (Free, In-Browser)",
-  "description": "How to make a mashup of two songs online for free: load your files, automatic BPM and key detection, blend with a crossfade, and download your MP3.",
+  "description": "How to make a mashup of two songs online for free: load your two files, read each song's tempo and key off the page, blend with a crossfade, and download your MP3.",
   "h1": "How to Make a Mashup of Two Songs",
-  "lastCheckedAt": "2026-12-17",
+  "lastCheckedAt": "2026-12-20",
   "heroText": "You have two songs on your device and want them blended into one track — free, in the browser, without signing up for anything. This guide walks the whole path: load both files, let the tool line up the tempo and key, blend with the sliders, and download the finished MP3. Nothing you load ever leaves your device.",
   "ctas": [
     {
@@ -28,16 +28,16 @@
     },
     {
       "id": "step-2-automatic-detection",
-      "title": "Step 2 — Let the tool detect tempo and key",
-      "body": "This is the part that used to take a DJ's ear. The moment both songs load, the tool reads each one and reports what it is written in — its tempo and its key. Here is how to read those two numbers and decide which song, if either, needs to move.",
+      "title": "Step 2 — Use the two numbers each song shows",
+      "body": "This is the part that used to take a DJ's ear. The moment both songs load, a BPM and a key appear beside each one. Those two numbers tell you which song, if either, needs to move — here is how to put them to work.",
       "items": [
         {
-          "title": "Reading the tempo of each track",
-          "body": "The beats-per-minute each track is written at, so you can see how far apart the two tempos sit before you adjust anything."
+          "title": "What the BPM number tells you about your two tracks",
+          "body": "Each track's beats-per-minute, measured the moment it loads. Compare the two numbers first: the smaller the gap, the less stretching Step 3 has to do."
         },
         {
-          "title": "Reading the key each song sits in",
-          "body": "The key each song is written in. When the two reports sit far apart, let them pick which song moves: shift the simpler track into the busier one's key with Step 3's pitch shift."
+          "title": "Which of the two songs should move, and how far",
+          "body": "Each song's key, listed next to its BPM. When the pair clashes, move the simpler track into the busier one's key with Step 3's pitch shift — not both."
         }
       ]
     },

@@ -15,6 +15,7 @@ import type { NativeRouteProps } from "./registry";
 const SECTION_ANCHOR_ALIASES: Record<string, string[]> = {
   "step-5-listen-back": ["step-5-preview-and-export"],
   "make-your-own-now": ["try-it"],
+  "self-check": ["common-mistakes"],
 };
 
 export default function HowToMashupPage({ route, content, config }: NativeRouteProps) {

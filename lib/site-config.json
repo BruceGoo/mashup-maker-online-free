@@ -1087,5 +1087,8 @@
       "google_sign_in"
     ]
   },
+  "analyticsTags": {
+    "ga4": "G-ZQTDBEN6FZ"
+  },
   "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
 }

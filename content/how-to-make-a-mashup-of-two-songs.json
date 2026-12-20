@@ -29,15 +29,15 @@
     {
       "id": "step-2-automatic-detection",
       "title": "Step 2 — Let the tool detect tempo and key",
-      "body": "This is the part that used to take a DJ's ear. As soon as both songs are loaded, the tool runs automatic BPM detection and key detection on each one, so you can see how the two songs line up before you touch a single slider.",
+      "body": "This is the part that used to take a DJ's ear. The moment both songs load, the tool reads each one and reports what it is written in — its tempo and its key. Here is how to read those two numbers and decide which song, if either, needs to move.",
       "items": [
         {
-          "title": "What BPM detection gives you",
-          "body": "Each song's beats-per-minute, so you know whether they can sit on the same tempo or need adjusting first."
+          "title": "Reading the tempo of each track",
+          "body": "The beats-per-minute each track is written at, so you can see how far apart the two tempos sit before you adjust anything."
         },
         {
-          "title": "What key detection gives you",
-          "body": "Each song's musical key, so you can spot a clash — like two vocals fighting in different keys — before it reaches your ears."
+          "title": "Reading the key each song sits in",
+          "body": "The key each song is written in. When the two reports sit far apart, let them pick which song moves: shift the simpler track into the busier one's key with Step 3's pitch shift."
         }
       ]
     },

@@ -45,47 +45,67 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             return (
               <section className="section container" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>
-                <div className="prose prose-center">{paragraphs(section)}</div>
-                <figure className="mixgraph">
-                  <svg viewBox="0 0 980 300" role="img" aria-label={s.mixGraphCaption}>
-                    <title>{s.mixGraphCaption}</title>
-                    {/* Song A: full band, straight into the level control */}
-                    <path d="M 186 62 H 232" stroke="#f2b23c" strokeWidth="2.5" fill="none" />
-                    <path d="M 386 62 C 480 62, 520 150, 642 150" stroke="#f2b23c" strokeWidth="2.5" fill="none" />
-                    {/* Song B: resampled to A's tempo, bass cut, then level */}
-                    <path d="M 186 244 H 232" stroke="#58c2ae" strokeWidth="2.5" fill="none" />
-                    <path d="M 386 244 H 432" stroke="#58c2ae" strokeWidth="2.5" fill="none" />
-                    <path d="M 586 244 C 620 244, 616 170, 642 170" stroke="#58c2ae" strokeWidth="2.5" fill="none" />
-                    {/* Mix bus to the MP3 encoder */}
-                    <path d="M 796 150 H 842" stroke="#7a948d" strokeWidth="2.5" fill="none" />
-                    {[
-                      { x: 16, y: 36, w: 170, label: "Song A · full band" },
-                      { x: 232, y: 36, w: 154, label: "Level √balance" },
-                      { x: 16, y: 218, w: 170, label: "Song B · vocal bias" },
-                      { x: 232, y: 218, w: 154, label: "Tempo fit ×ratio" },
-                      { x: 432, y: 218, w: 154, label: "Bass cut 150 Hz" },
-                      { x: 642, y: 124, w: 154, label: "Equal-power mix" },
-                      { x: 842, y: 124, w: 122, label: "MP3 export" },
-                    ].map((box) => (
-                      <g key={`${box.x}-${box.y}`}>
-                        <rect x={box.x} y={box.y} width={box.w} height={52} rx="8" fill="#1a2e29" stroke="#7a948d" strokeWidth="1.5" />
-                        <text x={box.x + box.w / 2} y={box.y + 31} textAnchor="middle" fontSize="13.5" fill="#f1ece2">
-                          {box.label}
-                        </text>
-                      </g>
-                    ))}
-                  </svg>
-                  <figcaption>{s.mixGraphCaption}</figcaption>
-                </figure>
+                <div className="two-col">
+                  <div className="prose">{paragraphs(section)}</div>
+                  <figure className="mixgraph">
+                    <svg viewBox="0 0 324 430" role="img" aria-label={s.mixGraphCaption}>
+                      <title>{s.mixGraphCaption}</title>
+                      {/* Song A: full band, straight into the level control */}
+                      <path d="M160 52 V64" stroke="#f2b23c" strokeWidth="2.5" fill="none" />
+                      <path d="M160 108 V124 H310 V342 H300" stroke="#f2b23c" strokeWidth="2.5" fill="none" />
+                      {/* Song B: resampled to A's tempo, bass cut, then level */}
+                      <path d="M160 176 V188" stroke="#58c2ae" strokeWidth="2.5" fill="none" />
+                      <path d="M160 232 V244" stroke="#58c2ae" strokeWidth="2.5" fill="none" />
+                      <path d="M160 288 V320" stroke="#58c2ae" strokeWidth="2.5" fill="none" />
+                      {/* Mix bus to the MP3 encoder */}
+                      <path d="M160 364 V376" stroke="#7a948d" strokeWidth="2.5" fill="none" />
+                      {[
+                        { y: 8, label: "Song A · full band" },
+                        { y: 64, label: "Level √balance" },
+                        { y: 132, label: "Song B · vocal bias" },
+                        { y: 188, label: "Tempo fit ×ratio" },
+                        { y: 244, label: "Bass cut 150 Hz" },
+                        { y: 320, label: "Equal-power mix" },
+                        { y: 376, label: "MP3 export" },
+                      ].map((box) => (
+                        <g key={box.y}>
+                          <rect x="20" y={box.y} width="280" height="44" rx="8" fill="#1a2e29" stroke="#7a948d" strokeWidth="1.5" />
+                          <text x="160" y={box.y + 27} textAnchor="middle" fontSize="12.5" fill="#f1ece2">
+                            {box.label}
+                          </text>
+                        </g>
+                      ))}
+                    </svg>
+                    <figcaption>{s.mixGraphCaption}</figcaption>
+                  </figure>
+                </div>
               </section>
             );
           }
           return (
             <section className="section container" id={section.id} key={section.id}>
               <h2 className="section-title">{section.title}</h2>
-              <div className={section.id === "stem-separation" ? "prose prose-center" : "prose"}>
-                {paragraphs(section)}
-              </div>
+              {section.id === "stem-separation" ? (
+                <div className="two-col">
+                  <div className="prose">{paragraphs(section)}</div>
+                  <aside className="key-facts">
+                    <div className="key-fact">
+                      <strong>$9</strong>
+                      <span>Pro, per month</span>
+                    </div>
+                    <div className="key-fact">
+                      <strong>60</strong>
+                      <span>separations a month</span>
+                    </div>
+                    <div className="key-fact">
+                      <strong>0</strong>
+                      <span>files uploaded in the free mix</span>
+                    </div>
+                  </aside>
+                </div>
+              ) : (
+                <div className="prose">{paragraphs(section)}</div>
+              )}
               {section.items?.length ? (
                 <ul className="cards-2">
                   {section.items.map((item) => (

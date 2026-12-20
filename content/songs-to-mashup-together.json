@@ -42,11 +42,11 @@
       "items": [
         {
           "title": "BPM within a few beats",
-          "body": "Compare the two tempos. A gap of a few BPM is invisible once beat matching nudges them together; a gap of 30 or more stretches one song into something that sounds rushed or dragged. If you don't know the tempos yet, don't guess — load both into the tool and the automatic BPM detection shows you the numbers in seconds."
+          "body": "Compare the two tempos. A gap of a few BPM is invisible once [beat matching](https://en.wikipedia.org/wiki/Beatmatching) nudges them together; a gap of 30 or more stretches one song into something that sounds rushed or dragged. If you don't know the tempos yet, don't guess — load both into the tool and the automatic BPM detection shows you the numbers in seconds."
         },
         {
           "title": "Compatible keys",
-          "body": "Same key is perfect. Relative keys (sharing the same notes, like C major and A minor) and neighbouring keys on the circle of fifths are also safe. Two distant keys produce that wincing clash even when everything else lines up — if key detection reveals a clash, pitch shift one song into the other's key before blending."
+          "body": "Same key is perfect. Relative keys (sharing the same notes, like C major and A minor) and [neighbouring keys on the circle of fifths](https://en.wikipedia.org/wiki/Circle_of_fifths) are also safe. Two distant keys produce that wincing clash even when everything else lines up — if key detection reveals a clash, pitch shift one song into the other's key before blending."
         },
         {
           "title": "Complementary vocals",

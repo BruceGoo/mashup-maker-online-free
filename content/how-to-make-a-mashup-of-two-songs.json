@@ -43,8 +43,8 @@
     },
     {
       "id": "step-3-beat-matching",
-      "title": "Step 3 — Match the beats and keys",
-      "body": "With the detections in hand, [beat matching](https://en.wikipedia.org/wiki/Beatmatching) and pitch shift bring the two songs into agreement. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
+      "title": "Step 3 — Bring the tempos into step and the keys into agreement",
+      "body": "[Beat matching](https://en.wikipedia.org/wiki/Beatmatching) and pitch shift carry this step. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
     },
     {
       "id": "step-4-blend",
@@ -94,8 +94,8 @@
   ],
   "faq": [
     {
-      "question": "My mix still sounds off — where do I start?",
-      "answer": "Start with the self-check above: a sour clash points back to the pitch shift in Step 3, and beats pulling apart points back to beat matching in Step 4. Fix the step the symptom names, then listen back as in Step 3 before changing anything else."
+      "question": "The blend still sounds rough after Step 3 and Step 4 — which one went wrong?",
+      "answer": "Read the symptom: a sour clash names the pitch shift, beats pulling apart names the tempo match. Fix the step the symptom names, then listen back as in Step 3 before changing anything else."
     },
     {
       "question": "Can I blend more than two songs?",

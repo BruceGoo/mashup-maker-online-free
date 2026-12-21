@@ -27,15 +27,15 @@
       "body": "Every plan mixes two songs in your browser and downloads an MP3. The difference is separation quality, song length and export format.",
       "items": [
         {
-          "title": "Free — for your first mashup",
+          "title": "Free",
           "body": "$0. Browser mixing with tempo sync and key detection, waveform preview, MP3 export, songs up to 6 minutes. No account, no card, no cloud processing."
         },
         {
-          "title": "Pro — for weekly mashup makers",
+          "title": "Pro",
           "body": "$9 a month. 60 cloud stem separations a month (about 30 mashups), lossless WAV export, priority processing, songs up to 12 minutes."
         },
         {
-          "title": "Pro yearly — the same Pro, two months free",
+          "title": "Pro yearly",
           "body": "$7.50 a month, billed $90 yearly — save 17% against paying monthly. Identical features to monthly Pro."
         }
       ]

@@ -76,18 +76,21 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   {(section.items ?? []).map((item, i) => {
                     const cta = content.ctas[i];
                     const ctaExtra = cta as unknown as CtaExtra | undefined;
-                    const { name, tag } = splitTitle(item.title);
+                    const { name } = splitTitle(item.title);
                     const { figure, unit, rest } = splitPrice(item.body);
                     const soon = ctaExtra?.soon === true;
+                    // The plan name is not an eyebrow above the price; it
+                    // opens the card's supporting sentence instead, so the
+                    // figure stays the headline the buyer scans first.
+                    const restText = rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : rest;
+                    const fine = figure ? `${name}. ${restText}` : item.body;
                     return (
                       <article className={i === 2 ? "plan plan-featured" : "plan"} key={item.title}>
-                        <h3 className="plan-name">{name}</h3>
-                        {tag ? <p className="plan-tag">{tag}</p> : null}
                         <p className="plan-price">
                           {figure ? <span className="plan-figure">{figure}</span> : null}
                           {unit ? <span className="plan-unit"> {unit}</span> : null}
                         </p>
-                        <p className="plan-fine">{figure ? rest : item.body}</p>
+                        <p className="plan-fine">{fine}</p>
                         {cta ? (
                           soon ? (
                             // Free first by default: the built page ships the

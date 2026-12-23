@@ -13,19 +13,19 @@
   "sections": [
     {
       "id": "what-free-includes",
-      "title": "What the free MP3 export includes",
-      "body": "The whole export lives on this page and runs in your browser. Nothing is uploaded, nothing waits in a queue, and you never create an account.",
+      "title": "What you get when you export free",
+      "body": "Exporting here costs nothing and sends nothing anywhere: the MP3 is rendered in your browser and saved from it.",
       "items": [
         {
-          "title": "Browser mixing, on your device",
+          "title": "Rendered in your browser",
           "body": "Load two songs from your device and the engine aligns their tempo, detects their key, and shows you waveform previews while you listen. All of it happens locally, so your audio never leaves your phone or computer."
         },
         {
-          "title": "A finished MP3 download",
+          "title": "Saved straight to your device",
           "body": "When your mashup sounds right, one click saves the mix as an MP3 file straight to your device — ready to send, post, or play."
         },
         {
-          "title": "Songs up to 6 minutes",
+          "title": "Songs up to 6 minutes each",
           "body": "Each of your two source songs can run up to 6 minutes, which covers the large majority of pop, rock, and electronic tracks."
         }
       ]

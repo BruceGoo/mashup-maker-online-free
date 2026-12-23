@@ -198,6 +198,9 @@ img { max-width: 100%; display: block; }
 /* Extra jump targets a page's own links and documents expect: height 0 so
    the section's rhythm is untouched. */
 .anchor-alias { display: block; height: 0; scroll-margin-top: 5.5rem; }
+/* Real sections also carry jump ids (page sections, FAQ): keep a landed
+   anchor clear of the sticky header, the same offset the alias uses. */
+section[id] { scroll-margin-top: 5.5rem; }
 .lead {
   font-size: var(--type-lead);
   line-height: 1.6;

@@ -79,35 +79,79 @@ function cookieHeader(name, value, maxAge) {
   return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
-// Reads the signed-in visitor's email from the session cookie, or null.
-export async function sessionEmail(env, request) {
-  const id = getCookie(request, SESSION_COOKIE);
-  if (!id || !env.DB) return null;
-  const row = await env.DB
-    .prepare("SELECT account_email, expires_at FROM shipsite_sessions WHERE id = ?")
-    .bind(id)
-    .first();
+// Sessions live in shipsite_sessions, the table the platform's sign-in module
+// (lib/shipsite-auth.mjs) writes: token_hash is the SHA-256 hex of the
+// shipsite_session cookie token, user_email/name/picture are the account, and
+// expires_at is an ISO timestamp. Rows the site's retired own sign-in wrote
+// (cookie mm_session = row id) were migrated by migrations/0004 with
+// token_hash = 'legacy:'||id and a millisecond expires_at; both shapes are
+// read here and an expired row is deleted on sight, so existing sessions
+// survive the move.
+const SHIPSITE_SESSION_COOKIE = "shipsite_session";
+const SHIPSITE_SESSION_HINT_COOKIE = "shipsite_session_hint";
+
+function sessionExpired(row) {
+  const raw = row?.expires_at;
+  let ms = 0;
+  if (typeof raw === "number") ms = raw;
+  else if (typeof raw === "string") ms = /^\d+$/.test(raw) ? Number(raw) : Date.parse(raw);
+  return !(ms > Date.now());
+}
+
+// The signed-in visitor's session row (standard token first, legacy cookie as
+// fallback), or null when no unexpired session matches.
+export async function readSessionRow(env, request) {
+  if (!env.DB) return null;
+  let row = null;
+  const token = getCookie(request, SHIPSITE_SESSION_COOKIE);
+  if (token) {
+    const tokenHash = await sha256Hex(token);
+    row = await env.DB
+      .prepare(
+        "SELECT * FROM shipsite_sessions WHERE token_hash = ? AND token_hash NOT LIKE 'legacy:%'"
+      )
+      .bind(tokenHash)
+      .first();
+  }
+  if (!row) {
+    const legacyId = getCookie(request, SESSION_COOKIE);
+    if (legacyId) {
+      row = await env.DB
+        .prepare("SELECT * FROM shipsite_sessions WHERE id = ? AND token_hash LIKE 'legacy:%'")
+        .bind(legacyId)
+        .first();
+    }
+  }
   if (!row) return null;
-  if (row.expires_at < Date.now()) {
-    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(id).run();
+  if (sessionExpired(row)) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(row.id).run();
     return null;
   }
-  return row.account_email;
+  return row;
 }
 
-export async function createSession(env, email) {
-  const id =
-    crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
-  const days30 = 30 * 24 * 3600;
-  await env.DB
-    .prepare("INSERT INTO shipsite_sessions (id, account_email, expires_at) VALUES (?, ?, ?)")
-    .bind(id, email, Date.now() + days30 * 1000)
-    .run();
-  return cookieHeader(SESSION_COOKIE, id, days30);
+// Deletes the visitor's session row (standard token or legacy id), if any.
+export async function revokeSessionRow(env, request) {
+  if (!env.DB) return;
+  const row = await readSessionRow(env, request);
+  if (row) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(row.id).run();
+  }
 }
 
-export function clearSessionCookie() {
-  return cookieHeader(SESSION_COOKIE, "", 0);
+// Reads the signed-in visitor's email from the session cookie, or null.
+export async function sessionEmail(env, request) {
+  const row = await readSessionRow(env, request);
+  return row?.user_email ?? row?.account_email ?? null;
+}
+
+// Clears the platform session cookie, its hint and the legacy session cookie.
+export function clearSessionCookies() {
+  return [
+    cookieHeader(SHIPSITE_SESSION_COOKIE, "", 0),
+    cookieHeader(SHIPSITE_SESSION_HINT_COOKIE, "", 0),
+    cookieHeader(SESSION_COOKIE, "", 0),
+  ].join(", ");
 }
 
 export { STATE_COOKIE, RETURN_COOKIE, cookieHeader };

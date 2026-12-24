@@ -1,4 +1,10 @@
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+// Platform read-only kit (owner-accounts.md): rewritten by the build, never
+// edited here. handleShipsiteAuth owns the unified Google sign-in routes the
+// broker binds; handleShipsiteRelay owns POST /api/pay/relay and verifies
+// the owner's relay secret before fulfillment runs.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -144,6 +150,17 @@ export async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Security headers every /api answer carries — shared by the site's own
+// handleApi branch and the mounted platform modules above, so a relay or
+// sign-in answer keeps the same treatment as the site's own endpoints.
+function withApiHeaders(apiResponse, env) {
+  const apiHeaders = new Headers(apiResponse.headers);
+  apiHeaders.set("X-Content-Type-Options", "nosniff");
+  apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -166,15 +183,25 @@ export default {
         }
       } catch {}
     }
+    // Platform read-only kit (owner-accounts.md), mounted before the static
+    // fallback and before handleApi. handleShipsiteAuth owns GET
+    // /api/_shipsite/unified-status always and /api/auth/config,
+    // /api/auth/google/start and /api/auth/google/callback when the sign-in
+    // broker is bound; everything else — the site's /api/auth/me,
+    // /api/auth/logout and /api/pay/webhook — falls through to the handlers
+    // below. handleShipsiteRelay owns POST /api/pay/relay: it verifies the
+    // owner's relay secret itself, then fulfillment goes through the same
+    // fulfillStripeEvent the site's own webhook uses.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return withApiHeaders(authResponse, env);
+
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return withApiHeaders(relayResponse, env);
+
     // The site's own API (accounts, payments, contact). Responses keep the
     // security headers; on the preview they stay out of search as well.
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env, requestUrl);
-      const apiHeaders = new Headers(apiResponse.headers);
-      apiHeaders.set("X-Content-Type-Options", "nosniff");
-      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-      if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
-      return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+      return withApiHeaders(await handleApi(request, env, requestUrl), env);
     }
     let response = await env.ASSETS.fetch(request);
     // Public hashed-CSS retention (maintenance v1): on a production miss the

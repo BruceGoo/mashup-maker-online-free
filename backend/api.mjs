@@ -12,8 +12,6 @@ import {
   wantsHtml,
   humanPage,
   sessionEmail,
-  createSession,
-  clearSessionCookie,
   planFor,
   planIsActive,
   periodMonth,
@@ -23,13 +21,14 @@ import {
   visitorId,
   getCookie,
   cookieHeader,
+  readSessionRow,
+  revokeSessionRow,
+  clearSessionCookies,
   paymentsConfigured,
   stripeKeyFor,
   stripeMode,
   replicateConfigured,
 } from "./util.mjs";
-
-import { STATE_COOKIE, RETURN_COOKIE } from "./util.mjs";
 
 const FREE_SONG_CAP_SECONDS = 360; // 6 minutes
 const PRO_SONG_CAP_SECONDS = 720; // 12 minutes
@@ -48,15 +47,6 @@ function isProduction(env) {
 }
 
 // A return path is only followed when it is a path on this site.
-function safeReturn(value) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return "/";
-  return value;
-}
-
-function googleReady(env) {
-  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-}
-
 async function readJson(request) {
   try {
     return await request.json();
@@ -109,88 +99,29 @@ async function recordWorkerEvent(env, name, props = {}) {
   }
 }
 
-// ---------------------------------------------------------------- auth ---
-
-async function authConfig(env) {
-  // The readiness probe reads exactly this shape; the header's Sign in button
-  // renders only when it is true.
-  return jsonResponse({ sign_in_ready: googleReady(env) });
-}
-
-async function authStart(request, env, url) {
-  if (!googleReady(env)) {
-    if (wantsHtml(request)) {
-      return Response.redirect(`${url.origin}/?sign-in=unavailable`, 302);
-    }
-    return jsonResponse({ error: "google_auth_not_configured" }, 409);
-  }
-  const state = crypto.randomUUID().replace(/-/g, "");
-  const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-  auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-  auth.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
-  auth.searchParams.set("response_type", "code");
-  auth.searchParams.set("scope", "openid email profile");
-  auth.searchParams.set("state", state);
-  auth.searchParams.set("prompt", "select_account");
-  const returnTo = safeReturn(url.searchParams.get("return") ?? "/");
-  const cookies = [
-    cookieHeader(STATE_COOKIE, state, 600),
-    cookieHeader(RETURN_COOKIE, encodeURIComponent(returnTo), 600),
-  ].join(", ");
-  return new Response(null, { status: 302, headers: { Location: auth.toString(), "Set-Cookie": cookies } });
-}
-
-function idTokenEmail(idToken) {
-  try {
-    const payload = idToken.split(".")[1];
-    const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
-    return JSON.parse(json).email ?? null;
-  } catch {
-    return null;
-  }
-}
-
-async function authCallback(request, env, url) {
-  const backTo = (redirect) => Response.redirect(`${url.origin}${redirect}`, 302);
-  const code = url.searchParams.get("code");
-  const state = url.searchParams.get("state");
-  if (!googleReady(env) || !code || !state || state !== getCookie(request, STATE_COOKIE)) {
-    return backTo("/?sign-in=failed");
-  }
-  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      code,
-      client_id: env.GOOGLE_CLIENT_ID,
-      client_secret: env.GOOGLE_CLIENT_SECRET,
-      redirect_uri: `${url.origin}/api/auth/google/callback`,
-      grant_type: "authorization_code",
-    }),
-  });
-  if (!tokenRes.ok) return backTo("/?sign-in=failed");
-  const token = await tokenRes.json();
-  const email = idTokenEmail(token.id_token ?? "");
-  if (!email) return backTo("/?sign-in=failed");
-  const sessionCookie = await createSession(env, email);
-  const returnTo = safeReturn(getCookie(request, RETURN_COOKIE) || "/");
-  const cookies = [sessionCookie, cookieHeader(STATE_COOKIE, "", 0), cookieHeader(RETURN_COOKIE, "", 0)].join(", ");
-  return new Response(null, { status: 302, headers: { Location: returnTo, "Set-Cookie": cookies } });
-}
-
 async function authMe(request, env) {
-  const email = await sessionEmail(env, request);
-  if (!email) return jsonResponse({ error: "unauthenticated" }, 401);
+  // Reads the row the platform auth module (lib/shipsite-auth.mjs) wrote into
+  // shipsite_sessions; legacy rows migrated by migrations/0004 still resolve.
+  const row = await readSessionRow(env, request);
+  if (!row) return jsonResponse({ signedIn: false }, 401);
+  const email = row.user_email ?? row.account_email;
   const plan = await planFor(env, email);
-  return jsonResponse({ email, tier: planIsActive(plan) ? "pro" : "free", status: plan.status });
+  const active = planIsActive(plan);
+  return jsonResponse({
+    signedIn: true,
+    user: { email, name: row.user_name ?? null, picture: row.user_picture ?? null },
+    plan: plan.tier === "pro" ? "pro" : "free",
+    subscription: active,
+  });
 }
 
 async function authLogout(request, env) {
-  const id = getCookie(request, "mm_session");
-  if (id && env.DB) {
-    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(id).run();
+  await revokeSessionRow(env, request);
+  const clearCookies = clearSessionCookies();
+  if (wantsHtml(request)) {
+    return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": clearCookies } });
   }
-  return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": clearSessionCookie() } });
+  return jsonResponse({ signedIn: false }, 200, { "Set-Cookie": clearCookies });
 }
 
 // --------------------------------------------------------------- payment ---
@@ -341,11 +272,20 @@ async function createCheckout(request, env, url, plan) {
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price]", priceId);
   form.set("metadata[shipsite_plan]", plan);
-  form.set("subscription_data[metadata][plan]", plan);
+  form.set("metadata[shipsite_tier_id]", plan);
+  form.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "");
+  const orderId = crypto.randomUUID();
+  form.set("metadata[order_id]", orderId);
   const email = await sessionEmail(env, request);
   form.set("customer_email", email ?? "");
+  form.set("subscription_data[metadata][plan]", plan);
+  form.set("subscription_data[metadata][shipsite_plan]", plan);
+  form.set("subscription_data[metadata][shipsite_tier_id]", plan);
+  form.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID ?? "");
+  form.set("subscription_data[metadata][order_id]", orderId);
   form.set("subscription_data[metadata][account_email]", email ?? "");
-  return await stripePost("/v1/checkout/sessions", form, stripeKeyFor(env));
+  const session = await stripePost("/v1/checkout/sessions", form, stripeKeyFor(env));
+  return session && typeof session === "object" ? { ...session, shipsite_order_id: orderId } : session;
 }
 
 async function payCheckoutPost(request, env, url) {
@@ -362,7 +302,7 @@ async function payCheckoutPost(request, env, url) {
   }
   await recordWorkerEvent(env, "checkout_started", {
     plan_id: plan,
-    order_id: session.id ?? null,
+    order_id: session.shipsite_order_id ?? session.id ?? null,
     provider: "stripe",
     test: !isProduction(env),
   });
@@ -384,7 +324,10 @@ async function payCheckoutGet(request, env, url) {
   }
   const email = await sessionEmail(env, request);
   if (!email) {
-    return Response.redirect(`${url.origin}/api/auth/google/start?return=${encodeURIComponent("/pricing/")}`, 302);
+    // Sign-in routes belong to the platform auth module (lib/shipsite-auth.mjs);
+    // a checkout started signed-out simply returns to pricing, where the
+    // visitor can sign in first.
+    return Response.redirect(`${url.origin}/pricing/?checkout=signin`, 302);
   }
   const plan = url.searchParams.get("plan") === "pro-annual" ? "pro-annual" : "pro";
   const session = await createCheckout(request, env, url, plan);
@@ -439,7 +382,53 @@ async function payWebhook(request, env) {
   } catch {
     return jsonResponse({ error: "invalid_payload" }, 400);
   }
+  // Fulfillment is shared: the platform relay (lib/shipsite-relay.mjs) has
+  // already verified the owner's HMAC when it calls the same function.
+  try {
+    return await fulfillStripeEvent(event, env);
+  } catch (error) {
+    console.error("webhook fulfillment failed:", error);
+    return jsonResponse({ error: "fulfillment_failed" }, 500);
+  }
+}
+
+let relayReceiptsReady = false;
+async function ensureRelayReceipts(db) {
+  if (relayReceiptsReady) return;
+  await db.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_relay_events (event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, processed_at_ms INTEGER NOT NULL)"
+  ).run();
+  relayReceiptsReady = true;
+}
+
+// Fulfillment for an ALREADY VERIFIED Stripe event — no Stripe-Signature or
+// OWNER_RELAY_SECRET check here — shared by the site's /api/pay/webhook and
+// the platform relay's /api/pay/relay (lib/shipsite-relay.mjs options.fulfill).
+// Dedupes by Stripe event id across both paths and keeps its business effects
+// idempotent; returns {received:true} only after the DB writes commit, throws
+// or returns false on failure.
+export async function fulfillStripeEvent(event, env) {
+  if (!event || typeof event.id !== "string" || typeof event.type !== "string") return false;
+  if (env.DB) await ensureRelayReceipts(env.DB);
+  if (env.DB) {
+    const seen = await env.DB
+      .prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?")
+      .bind(event.id)
+      .first();
+    if (seen) return { received: true, duplicate: true };
+  }
   const obj = event.data?.object ?? {};
+  // Events tagged for another project are acknowledged without side effects.
+  const taggedProject = obj.metadata?.shipsite_project_id;
+  if (
+    taggedProject != null &&
+    taggedProject !== "" &&
+    env.SHIPSITE_PROJECT_ID &&
+    String(taggedProject) !== String(env.SHIPSITE_PROJECT_ID)
+  ) {
+    return { received: true };
+  }
+  const orderId = obj.metadata?.order_id ?? obj.id ?? null;
   // Funnel events are recorded here, at the moment they happen, with the
   // deployment's fixed project id (owner-accounts.md, "Events") — never from
   // the provider payload beyond the amounts the contract names.
@@ -449,14 +438,14 @@ async function payWebhook(request, env) {
     await recordWorkerEvent(env, "checkout_completed", {
       plan,
       amount_usd: amountUsd,
-      order_id: obj.id ?? null,
+      order_id: orderId,
       test: !isProduction(env),
     });
     if (obj.payment_status === "paid" || obj.status === "complete") {
       await recordWorkerEvent(env, "purchase", {
         plan,
         amount_usd: amountUsd,
-        order_id: obj.id ?? null,
+        order_id: orderId,
         test: !isProduction(env),
       });
     }
@@ -464,7 +453,7 @@ async function payWebhook(request, env) {
     const amountUsd = typeof obj.amount_refunded === "number" ? obj.amount_refunded / 100 : null;
     await recordWorkerEvent(env, "refund", {
       amount_usd: amountUsd,
-      order_id: obj.id ?? null,
+      order_id: orderId,
       test: !isProduction(env),
     });
   }
@@ -492,10 +481,16 @@ async function payWebhook(request, env) {
         .run();
     }
   }
-  return jsonResponse({ received: true });
+  if (env.DB) {
+    await env.DB
+      .prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)")
+      .bind(event.id, String(event.type).slice(0, 120), Date.now())
+      .run();
+  }
+  return { received: true };
 }
 
-async function payReturn(request, env) {
+async function payReturn(request, env, url) {
   const preview = !isProduction(env);
   if (!paymentsConfigured(env)) {
     return humanPage({
@@ -525,7 +520,9 @@ async function payPortal(request, env, url) {
   const email = await sessionEmail(env, request);
   if (!email) {
     if (wantsHtml(request)) {
-      return Response.redirect(`${url.origin}/api/auth/google/start?return=${encodeURIComponent("/api/pay/portal")}`, 302);
+      // Sign-in routes belong to the platform auth module; a portal visit
+      // signed-out goes back to pricing instead of a deleted auth route.
+      return Response.redirect(`${url.origin}/pricing/?portal=signin`, 302);
     }
     return jsonResponse({ error: "unauthenticated" }, 401);
   }
@@ -710,9 +707,9 @@ export async function handleApi(request, env, url) {
   const jobMatch = path.match(/^\/api\/stems\/jobs\/([^/]+)$/);
 
   try {
-    if (path === "/api/auth/config" && method === "GET") return await authConfig(env);
-    if (path === "/api/auth/google/start" && method === "GET") return await authStart(request, env, url);
-    if (path === "/api/auth/google/callback" && method === "GET") return await authCallback(request, env, url);
+    // /api/auth/config, /api/auth/google/start and /api/auth/google/callback
+    // belong to the mounted platform auth module (handleShipsiteAuth in
+    // worker.mjs) and never reach the site's own handlers below.
     if (path === "/api/auth/me" && method === "GET") return await authMe(request, env);
     if (path === "/api/auth/logout") return await authLogout(request, env);
 

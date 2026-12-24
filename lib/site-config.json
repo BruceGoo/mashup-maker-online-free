@@ -245,6 +245,17 @@
       "navLabel": "Song pairings",
       "lastModified": "2026-12-14",
       "canonical": "/songs-to-mashup-together/"
+    },
+    {
+      "path": "/mashup-copyright/",
+      "contentKey": "mashup-copyright",
+      "role": "guide",
+      "title": "Are Mashups Legal? Copyright Basics & How to Share Safely",
+      "description": "A plain-English guide to mashup copyright: why mashups count as derivative works, how platforms treat them, and practical steps to share yours without a strike.",
+      "index": true,
+      "navLabel": "Mashup copyright",
+      "lastModified": "2026-12-24",
+      "canonical": "/mashup-copyright/"
     }
   ],
   "nav": [
@@ -267,6 +278,10 @@
     {
       "label": "Song pairings",
       "href": "/songs-to-mashup-together/"
+    },
+    {
+      "label": "Mashup copyright",
+      "href": "/mashup-copyright/"
     }
   ],
   "navGroups": [],

@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import Mp3ExportPage from "./Mp3ExportPage";
 import HowToMashupPage from "./HowToMashupPage";
 import SongsToMashupPage from "./SongsToMashupPage";
+import MashupCopyrightPage from "./MashupCopyrightPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/mashup-maker-online-free-mp3/": Mp3ExportPage,
   "/how-to-make-a-mashup-of-two-songs/": HowToMashupPage,
   "/songs-to-mashup-together/": SongsToMashupPage,
+  "/mashup-copyright/": MashupCopyrightPage,
 };
 

@@ -49,6 +49,12 @@ PAYMENT_PRICE_PRO_ANNUAL = "price_1UnjBpRve481GNjjEtf4IXWy"
 [env.production]
 name = "shipsite-site-prj-1392213b-068-mashup-maker-on"
 workers_dev = true
+# The owner chose this gongapps.cn subdomain (asked in chat, 2026-12-24):
+# "绑在 gongapps.cn的二级域名上，在cf上加配置皆可". The production deploy
+# attaches it as a Workers custom domain; the apex and www stay untouched.
+routes = [
+  { pattern = "mashup.gongapps.cn", custom_domain = true }
+]
 
 [env.production.assets]
 directory = "dist"
@@ -63,7 +69,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-1392213b-068-mashup-maker-on.489593014.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://mashup.gongapps.cn"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_1392213b-068"
 PAYMENT_PROVIDER = "stripe"

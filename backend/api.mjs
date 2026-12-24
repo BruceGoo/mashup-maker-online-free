@@ -23,6 +23,8 @@ import {
   visitorId,
   getCookie,
   cookieHeader,
+  sha256Hex,
+  expiryMs,
   paymentsConfigured,
   stripeKeyFor,
   stripeMode,
@@ -178,19 +180,86 @@ async function authCallback(request, env, url) {
   return new Response(null, { status: 302, headers: { Location: returnTo, "Set-Cookie": cookies } });
 }
 
+// GET /api/auth/me: one contract for both sign-in paths. Rows written by the
+// platform's sign-in bridge (lib/shipsite-auth.mjs) are found by the SHA-256
+// hash of the shipsite_session cookie token; this site's legacy sessions keep
+// signing in by their old mm_session token (= row id), so nobody loses their
+// account when the bridge becomes bound later.
 async function authMe(request, env) {
-  const email = await sessionEmail(env, request);
-  if (!email) return jsonResponse({ error: "unauthenticated" }, 401);
+  if (!env.DB) return jsonResponse({ signedIn: false }, 401);
+  const bridgeToken = getCookie(request, "shipsite_session");
+  const legacyToken = getCookie(request, "mm_session");
+  let row = null;
+  if (bridgeToken) {
+    row = await env.DB
+      .prepare("SELECT token_hash, user_sub, user_email, account_email, expires_at FROM shipsite_sessions WHERE token_hash = ?")
+      .bind(await sha256Hex(bridgeToken))
+      .first()
+      .catch(() => null);
+  }
+  if (!row && legacyToken) {
+    row = await env.DB
+      .prepare("SELECT user_sub, user_email, account_email, expires_at FROM shipsite_sessions WHERE id = ?")
+      .bind(legacyToken)
+      .first()
+      .catch(() => null);
+  }
+  const expiresAt = expiryMs(row?.expires_at);
+  if (!row || !Number.isFinite(expiresAt) || Date.now() >= expiresAt) return jsonResponse({ signedIn: false }, 401);
+  const email = row.user_email ?? row.account_email ?? "";
+  if (!email) return jsonResponse({ signedIn: false }, 401);
   const plan = await planFor(env, email);
-  return jsonResponse({ email, tier: planIsActive(plan) ? "pro" : "free", status: plan.status });
+  const active = planIsActive(plan);
+  let identity = {};
+  try {
+    identity =
+      (await env.DB
+        .prepare("SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ?")
+        .bind(row.user_sub)
+        .first()) ?? {};
+  } catch {
+    identity = {}; // the bridge's identity table only exists once the bridge has signed someone in
+  }
+  return jsonResponse({
+    signedIn: true,
+    user: { email, name: identity.name ?? null, picture: identity.picture ?? null },
+    plan: active ? plan.tier : "free",
+    subscription: active,
+  });
 }
 
+// POST/GET /api/auth/logout: delete the session row (bridge row by token hash,
+// legacy row by id), clear the session cookie, the bridge's hint cookie and
+// the legacy cookie, then answer 303 to / for a browser navigation and JSON
+// for fetch.
 async function authLogout(request, env) {
-  const id = getCookie(request, "mm_session");
-  if (id && env.DB) {
-    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(id).run();
+  const bridgeToken = getCookie(request, "shipsite_session");
+  const legacyToken = getCookie(request, "mm_session");
+  if (env.DB) {
+    try {
+      if (bridgeToken) {
+        await env.DB
+          .prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?")
+          .bind(await sha256Hex(bridgeToken))
+          .run();
+      }
+      if (legacyToken) {
+        await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(legacyToken).run();
+      }
+    } catch (error) {
+      console.error("logout row delete failed:", error);
+    }
   }
-  return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": clearSessionCookie() } });
+  const cookies = [
+    cookieHeader("shipsite_session", "", 0),
+    cookieHeader("shipsite_session_hint", "", 0),
+    clearSessionCookie(),
+  ].join(", ");
+  const isFetch = (request.headers.get("x-requested-with") ?? "").toLowerCase() === "fetch";
+  if (isFetch || !wantsHtml(request)) {
+    return jsonResponse({ ok: true }, 200, { "Set-Cookie": cookies });
+  }
+  return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": cookies } });
 }
 
 // --------------------------------------------------------------- payment ---
@@ -264,8 +333,20 @@ async function ensureStripePrices(env) {
   for (const spec of PAY_TIERS) {
     const recorded = spec.tier === "pro" ? env.PAYMENT_PRICE_PRO : env.PAYMENT_PRICE_PRO_ANNUAL;
     if (recorded) {
-      ids[spec.tier] = recorded;
-      continue;
+      // A recorded price id is charged only after it still matches the
+      // approved contract: active, amount, currency and billing interval.
+      // A price recorded with the wrong period is never charged — the tier
+      // falls through to the tagged lookup (or fails checkout).
+      const price = await stripeGet(`/v1/prices/${encodeURIComponent(recorded)}`, key);
+      if (
+        price?.active !== false &&
+        price?.unit_amount === spec.amount &&
+        price?.currency === "usd" &&
+        price?.recurring?.interval === spec.interval
+      ) {
+        ids[spec.tier] = recorded;
+        continue;
+      }
     }
     const product = products.find(
       (p) =>
@@ -330,22 +411,85 @@ async function payStatus(env) {
 
 // Stripe checkout creation; only reachable once the owner connects the payment
 // platform. The session charges the tier's own synced price id.
+//
+// An opaque order is persisted BEFORE the redirect, bound to the signed-in
+// buyer, this project, the tier, its period and the approved amount. The same
+// order_id rides on the checkout session's metadata, on the subscription's and
+// (on any one-off payment session) the payment intent's, so fulfillment and
+// the return path match the provider object back to the persisted order
+// instead of inferring the buyer from the last pending row.
+async function persistOrder(env, orderId, email, spec) {
+  if (!env.DB) return;
+  await env.DB
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS shipsite_orders (
+         order_id TEXT PRIMARY KEY,
+         shipsite_project_id TEXT,
+         account_email TEXT,
+         tier TEXT,
+         interval TEXT,
+         amount_usd INTEGER,
+         currency TEXT,
+         provider TEXT,
+         mode TEXT,
+         status TEXT,
+         created_at INTEGER
+       )`,
+    )
+    .run();
+  await env.DB
+    .prepare(
+      "INSERT INTO shipsite_orders (order_id, shipsite_project_id, account_email, tier, interval, amount_usd, currency, provider, mode, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'usd', 'stripe', ?, 'pending', ?)",
+    )
+    .bind(
+      orderId,
+      env.SHIPSITE_PROJECT_ID ?? "",
+      email ?? "",
+      spec.tier,
+      spec.interval,
+      spec.amount,
+      isProduction(env) ? "live" : "test",
+      Date.now(),
+    )
+    .run();
+}
+
 async function createCheckout(request, env, url, plan) {
   const prices = await ensureStripePrices(env);
   const priceId = prices[plan] ?? null;
   if (!priceId) return null;
+  const spec = PAY_TIERS.find((t) => t.tier === plan) ?? null;
+  if (!spec) return null;
+  const email = await sessionEmail(env, request);
+  const projectId = env.SHIPSITE_PROJECT_ID ?? "";
+  const orderId = `ord_${crypto.randomUUID().replace(/-/g, "")}`;
+  await persistOrder(env, orderId, email, spec);
   const form = new URLSearchParams();
   form.set("mode", "subscription");
   form.set("success_url", `${url.origin}/api/pay/return?status=success`);
   form.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price]", priceId);
-  form.set("metadata[shipsite_plan]", plan);
-  form.set("subscription_data[metadata][plan]", plan);
-  const email = await sessionEmail(env, request);
-  form.set("customer_email", email ?? "");
-  form.set("subscription_data[metadata][account_email]", email ?? "");
-  return await stripePost("/v1/checkout/sessions", form, stripeKeyFor(env));
+  for (const key of ["metadata", "subscription_data[metadata]"]) {
+    form.set(`${key}[shipsite_plan]`, plan);
+    form.set(`${key}[shipsite_project_id]`, projectId);
+    form.set(`${key}[shipsite_tier_id]`, plan);
+    form.set(`${key}[order_id]`, orderId);
+  }
+  // Stripe rejects payment_intent_data on subscription-mode sessions, so the
+  // intent's metadata is only set on one-off payment sessions (this site
+  // sells subscriptions today, but the order binding travels either way).
+  if (form.get("mode") === "payment") {
+    form.set("payment_intent_data[metadata][order_id]", orderId);
+    form.set("payment_intent_data[metadata][shipsite_project_id]", projectId);
+    form.set("payment_intent_data[metadata][shipsite_tier_id]", plan);
+  }
+  if (email) {
+    form.set("customer_email", email);
+    form.set("subscription_data[metadata][account_email]", email);
+  }
+  const session = await stripePost("/v1/checkout/sessions", form, stripeKeyFor(env));
+  return session ? { session, orderId } : null;
 }
 
 async function payCheckoutPost(request, env, url) {
@@ -355,18 +499,19 @@ async function payCheckoutPost(request, env, url) {
   const body = await readJson(request);
   const plan = body.plan === "pro" || body.plan === "pro-annual" ? body.plan : null;
   if (!plan) return jsonResponse({ error: "unknown_plan" }, 400);
-  const session = await createCheckout(request, env, url, plan);
+  const checkout = await createCheckout(request, env, url, plan);
+  const session = checkout?.session ?? null;
   if (!session?.url) {
     await recordWorkerEvent(env, "checkout_error", { reason: "other", test: !isProduction(env) });
     return jsonResponse({ error: "checkout_failed" }, 502);
   }
   await recordWorkerEvent(env, "checkout_started", {
     plan_id: plan,
-    order_id: session.id ?? null,
+    order_id: checkout.orderId ?? session.id ?? null,
     provider: "stripe",
     test: !isProduction(env),
   });
-  return jsonResponse({ url: session.url, id: session.id });
+  return jsonResponse({ url: session.url, id: session.id, orderId: checkout.orderId });
 }
 
 // The pricing page's buy links land here as a visitor's navigation click.
@@ -387,7 +532,8 @@ async function payCheckoutGet(request, env, url) {
     return Response.redirect(`${url.origin}/api/auth/google/start?return=${encodeURIComponent("/pricing/")}`, 302);
   }
   const plan = url.searchParams.get("plan") === "pro-annual" ? "pro-annual" : "pro";
-  const session = await createCheckout(request, env, url, plan);
+  const checkout = await createCheckout(request, env, url, plan);
+  const session = checkout?.session ?? null;
   if (!session?.url) {
     await recordWorkerEvent(env, "checkout_error", { reason: "other", test: preview });
     return humanPage({
@@ -400,7 +546,7 @@ async function payCheckoutGet(request, env, url) {
   }
   await recordWorkerEvent(env, "checkout_started", {
     plan_id: plan,
-    order_id: session.id ?? null,
+    order_id: checkout.orderId ?? session.id ?? null,
     provider: "stripe",
     test: preview,
   });
@@ -439,7 +585,48 @@ async function payWebhook(request, env) {
   } catch {
     return jsonResponse({ error: "invalid_payload" }, 400);
   }
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    if (!result) return jsonResponse({ error: "fulfillment_failed" }, 500);
+    return jsonResponse(result);
+  } catch (error) {
+    console.error("webhook fulfillment failed:", error);
+    return jsonResponse({ error: "fulfillment_failed" }, 500);
+  }
+}
+
+// Shared fulfillment for both signed entry points: /api/pay/webhook above
+// (verified there against STRIPE_WEBHOOK_SECRET, with PAYMENT_WEBHOOK_SECRET
+// as the legacy fallback) and /api/pay/relay (verified by the platform's
+// relay module against OWNER_RELAY_SECRET). The event arrives ALREADY
+// VERIFIED — no Stripe-Signature or OWNER_RELAY_SECRET check happens here.
+// Deduped by Stripe event id across both entry points (shipsite_processed_events
+// here, shipsite_relay_events for the relay module's own replay guard) and by
+// order: a persisted shipsite_orders row moves pending -> paid exactly once,
+// keyed by the checkout's order_id metadata — never inferred from a pending
+// row. Returns { received: true } only after every DB write has committed;
+// throws (or returns false) so the caller can ask the provider to retry.
+export async function fulfillStripeEvent(event, env) {
+  if (!event || typeof event.id !== "string" || !event.type) return false;
+  const db = env.DB;
+  if (db) {
+    await db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS shipsite_processed_events (
+           event_id TEXT PRIMARY KEY,
+           event_type TEXT NOT NULL,
+           processed_at_ms INTEGER NOT NULL
+         )`
+      )
+      .run();
+    const seen =
+      (await db.prepare("SELECT event_id FROM shipsite_processed_events WHERE event_id = ?").bind(event.id).first().catch(() => null)) ??
+      (await db.prepare("SELECT event_id FROM shipsite_relay_events WHERE event_id = ?").bind(event.id).first().catch(() => null));
+    if (seen) return { received: true, duplicate: true };
+  }
   const obj = event.data?.object ?? {};
+  const orderId = obj.metadata?.order_id ?? null;
+
   // Funnel events are recorded here, at the moment they happen, with the
   // deployment's fixed project id (owner-accounts.md, "Events") — never from
   // the provider payload beyond the amounts the contract names.
@@ -449,14 +636,14 @@ async function payWebhook(request, env) {
     await recordWorkerEvent(env, "checkout_completed", {
       plan,
       amount_usd: amountUsd,
-      order_id: obj.id ?? null,
+      order_id: orderId ?? obj.id ?? null,
       test: !isProduction(env),
     });
     if (obj.payment_status === "paid" || obj.status === "complete") {
       await recordWorkerEvent(env, "purchase", {
         plan,
         amount_usd: amountUsd,
-        order_id: obj.id ?? null,
+        order_id: orderId ?? obj.id ?? null,
         test: !isProduction(env),
       });
     }
@@ -464,19 +651,19 @@ async function payWebhook(request, env) {
     const amountUsd = typeof obj.amount_refunded === "number" ? obj.amount_refunded / 100 : null;
     await recordWorkerEvent(env, "refund", {
       amount_usd: amountUsd,
-      order_id: obj.id ?? null,
+      order_id: orderId ?? obj.id ?? null,
       test: !isProduction(env),
     });
   }
   const email = obj.metadata?.account_email ?? obj.customer_email ?? obj.customer_details?.email;
-  if (email && env.DB) {
+  if (email && db) {
     if (
       event.type === "checkout.session.completed" ||
       event.type === "customer.subscription.created" ||
       event.type === "customer.subscription.updated"
     ) {
       const active = ["active", "trialing", "past_due"].includes(obj.status);
-      await env.DB
+      await db
         .prepare(
           `INSERT INTO shipsite_subscriptions (account_email, tier, status, renews_at)
            VALUES (?, 'pro', ?, ?)
@@ -486,13 +673,36 @@ async function payWebhook(request, env) {
         .bind(email, active ? obj.status : "canceled", obj.current_period_end ? obj.current_period_end * 1000 : null)
         .run();
     } else if (event.type === "customer.subscription.deleted") {
-      await env.DB
+      await db
         .prepare("UPDATE shipsite_subscriptions SET tier = 'free', status = 'canceled' WHERE account_email = ?")
         .bind(email)
         .run();
     }
   }
-  return jsonResponse({ received: true });
+  // The order's own business effect, bound to the order persisted before the
+  // redirect: grant once, refuse mismatches by construction (a refunded or
+  // already-settled order is never granted again).
+  if (db && orderId) {
+    if (event.type === "checkout.session.completed" && (obj.payment_status === "paid" || obj.status === "complete")) {
+      await db.prepare("UPDATE shipsite_orders SET status = 'paid' WHERE order_id = ? AND status = 'pending'").bind(orderId).run();
+    } else if (event.type === "charge.refunded") {
+      await db.prepare("UPDATE shipsite_orders SET status = 'refunded' WHERE order_id = ? AND status = 'paid'").bind(orderId).run();
+    }
+  }
+  // Receipts are written only after the business writes above have committed,
+  // so a failed run leaves no receipt and the provider's retry re-runs it.
+  if (db) {
+    const now = Date.now();
+    await db
+      .prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)")
+      .bind(event.id, event.type, now)
+      .run();
+    await db
+      .prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)")
+      .bind(event.id, event.type, now)
+      .run();
+  }
+  return { received: true };
 }
 
 async function payReturn(request, env) {

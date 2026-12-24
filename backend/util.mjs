@@ -79,20 +79,51 @@ function cookieHeader(name, value, maxAge) {
   return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
+// Reads a session's expiry as epoch milliseconds from either stored format:
+// the bridge writes ISO strings, legacy rows hold epoch seconds or ms.
+export function expiryMs(value) {
+  if (typeof value === "number") return value < 1e12 ? value * 1000 : value;
+  const parsed = Date.parse(String(value ?? ""));
+  return Number.isFinite(parsed) ? parsed : NaN;
+}
+
 // Reads the signed-in visitor's email from the session cookie, or null.
+// Legacy rows are keyed by the mm_session id and carry account_email; the
+// bridge's rows carry user_email — read both so an existing session stays
+// valid across the migration.
 export async function sessionEmail(env, request) {
   const id = getCookie(request, SESSION_COOKIE);
-  if (!id || !env.DB) return null;
-  const row = await env.DB
-    .prepare("SELECT account_email, expires_at FROM shipsite_sessions WHERE id = ?")
-    .bind(id)
-    .first();
+  const bridgeToken = getCookie(request, "shipsite_session");
+  if ((!id && !bridgeToken) || !env.DB) return null;
+  let row = null;
+  let lookupId = null;
+  let lookupHash = null;
+  if (id) {
+    row = await env.DB
+      .prepare("SELECT id, account_email, user_email, expires_at FROM shipsite_sessions WHERE id = ?")
+      .bind(id)
+      .first()
+      .catch(() => null);
+    lookupId = id;
+  }
+  if (!row && bridgeToken) {
+    // Broker sessions are looked up by the SHA-256 hash of the cookie token,
+    // exactly as /api/auth/me reads them — never by row id.
+    lookupHash = await sha256Hex(bridgeToken);
+    row = await env.DB
+      .prepare("SELECT id, account_email, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?")
+      .bind(lookupHash)
+      .first()
+      .catch(() => null);
+  }
   if (!row) return null;
-  if (row.expires_at < Date.now()) {
-    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(id).run();
+  const exp = expiryMs(row.expires_at);
+  if (!Number.isFinite(exp) || exp < Date.now()) {
+    if (lookupId) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(lookupId).run().catch(() => {});
+    else if (lookupHash) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(lookupHash).run().catch(() => {});
     return null;
   }
-  return row.account_email;
+  return row.user_email ?? row.account_email ?? null;
 }
 
 export async function createSession(env, email) {

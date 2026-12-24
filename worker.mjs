@@ -1,4 +1,10 @@
-import { handleApi } from "./backend/api.mjs";
+// Shipsite's platform kit: the unified sign-in bridge (auth) and the payment
+// webhook relay. Mounted at the top of fetch so their routes answer before the
+// site's own dispatch; both return null for everything they do not own, and
+// the site's handlers below then serve those routes as before.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -149,6 +155,13 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
+    // Platform mounts first: the unified sign-in bridge and the payment relay
+    // answer their own routes; a null response means "not mine", and the
+    // site's own handlers below take over.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     // In production a request to the worker's own workers.dev host moves to
     // the site's public address (NEXT_PUBLIC_SITE_URL): the owner's domain
     // once it serves, until then the production address itself. GET and HEAD

@@ -2,133 +2,94 @@
   "title": "Mashup Maker Online Free MP3 – Export Your Mix Free",
   "description": "Export your mashup as an MP3 online for free, right in your browser. See what the free MP3 download includes, its limits, and when Pro's WAV export matters.",
   "h1": "How to export your mashup as an MP3 online for free",
-  "lastCheckedAt": "2026-12-14",
-  "heroText": "Yes. The free tool on this page exports your mashup as an MP3 in your browser: no sign-up, no upload. Your two songs mix on your own device, and the finished MP3 downloads straight from it. Below: what the finished MP3 contains and the steps to save it.",
+  "lastCheckedAt": "2026-12-25",
+  "heroText": "Yes — the mixer above writes your finished mix to an MP3 without charging anything. Every step from reading your two tracks to saving the file happens inside this browser tab, so no upload sits between you and the download. The sections below cover what the saved file carries, where it lands once written, and the quickest ways to pass it on.",
   "ctas": [
     {
+      "label": "See what Pro adds",
       "href": "/pricing/",
-      "label": "See what Pro adds"
+      "primary": false
     }
   ],
   "sections": [
     {
+      "body": "Nothing about the export is held back for paying users later: the full arrangement you auditioned, the standard format, and the saving step are all part of the free path.",
       "id": "what-free-includes",
-      "title": "What you get when you export free",
-      "body": "Exporting here costs nothing and sends nothing anywhere: the MP3 is rendered in your browser and saved from it.",
+      "title": "What a free export gives you",
       "items": [
         {
-          "title": "Rendered in your browser",
-          "body": "Load two songs from your device and the engine aligns their tempo, detects their key, and shows you waveform previews while you listen. All of it happens locally, so your audio never leaves your phone or computer."
+          "body": "Press export and the file is written at once. There is no rendering queue to stand in, no email address to hand over, and nothing to create before the save goes through.",
+          "title": "Straight to the save"
         },
         {
-          "title": "Saved straight to your device",
-          "body": "When your mashup sounds right, one click saves the mix as an MP3 file straight to your device, ready to send, post, or play."
+          "body": "The MP3 is the complete blend you settled on in the player — the balance, the offset, the whole run time — with nothing trimmed off or shortened for free users.",
+          "title": "The whole mix, as heard"
         },
         {
-          "title": "Songs up to 6 minutes each",
-          "body": "Each of your two source songs can run up to 6 minutes, which covers the large majority of pop, rock, and electronic tracks."
+          "body": "Each source track may run to six minutes, which fits nearly every pop, rock and dance release in your library with room to spare.",
+          "title": "Two tracks of up to 6 minutes"
         }
       ]
     },
     {
+      "body": "MP3 suits a finished mashup almost every time. There is one workflow where a lossless file earns its extra megabytes, and it is worth knowing which one you are in.",
       "id": "why-mp3",
-      "title": "Why MP3 is the right export, and when it isn't",
-      "body": "For almost everything a mashup is made for, MP3 is the format you want. There is one kind of work where a lossless file earns its keep.",
+      "title": "Why MP3, and when WAV earns its place",
       "items": [
         {
-          "title": "MP3 plays everywhere",
-          "body": "Phones, laptops, messaging apps, social platforms, car stereos, DJ software: every one of them takes MP3 without a second thought. It's the format your listeners already receive everything else in."
+          "body": "Messaging apps, social feeds, phone speakers, car head units, DJ decks: MP3 is the one format all of them accept without a conversion step in between.",
+          "title": "Plays wherever your listeners are"
         },
         {
-          "title": "It keeps the file light",
-          "body": "An MP3 mashup is small enough to send in a chat, attach to an email, or drop into a video editor without filling your storage."
+          "body": "A three-minute mix in MP3 weighs a few megabytes, so it travels through chat apps and mail attachments without tripping size limits.",
+          "title": "Small enough to move around"
         },
         {
-          "title": "When WAV matters instead",
-          "body": "If you plan to keep editing (mastering the mix, layering it under a video's audio, or reworking it in a DAW) a lossless WAV avoids the small quality cost that MP3 compression carries. For a finished track you share and play, you won't hear the difference."
+          "body": "If the mix heads back into an editor — mastering, scoring under video, chopping in a DAW — the lossless WAV on [Pro](/pricing/) avoids compression artefacts creeping in. For listening and sharing, MP3 holds up.",
+          "title": "WAV for work that continues"
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "The limits, plainly",
-      "body": "One export format sits on the free path, and it's the one most people need.",
-      "items": [
-        {
-          "title": "Free exports MP3 only",
-          "body": "The free download is an MP3, full stop. WAV export is part of Pro, alongside longer 12-minute songs and faster cloud processing, the full split is on the [pricing page](/pricing/)."
-        },
-        {
-          "title": "No watermark on the free MP3",
-          "body": "Your free download is the complete mashup, clean from start to finish. No voice tag, no overlay, nothing stamped into the audio."
-        }
-      ]
+      "body": "Every fact below describes the file the free path writes. The [pricing page](/pricing/) lists exactly what Pro changes.",
+      "id": "export-specs",
+      "title": "The download, fact by fact"
     },
     {
-      "id": "export-yours",
-      "title": "Export yours now",
-      "body": "The tool at the top of this page is the same free engine described above: pick your two songs, let them sync, listen, and download the MP3.",
-      "items": [
-        {
-          "title": "Mix and export free",
-          "body": "Scroll up to the mixer, drop in your songs, and make your mashup: your MP3 downloads straight from your browser."
-        }
-      ]
-    },
-    {
-      "id": "what-your-exported-mp3-contains",
-      "title": "What your exported MP3 contains",
-      "body": "The download is the finished mix, rendered in your browser as a standard MP3: here is what the file itself carries.",
-      "items": [
-        {
-          "title": "The tempo and key fixes, baked in",
-          "body": "The alignment the engine applied while mixing (the matched BPM and the key adjustment) is part of the audio, so the file plays correctly anywhere without further editing."
-        },
-        {
-          "title": "A fixed-quality, shareable MP3",
-          "body": "One quality is chosen for clear listening at a shareable file size, and the finished file saves straight to your device, ready to send, post, or play."
-        }
-      ]
-    },
-    {
+      "body": "Bring your two tracks to the mixer at the top of this page, settle the balance and offset sliders until the blend sits right, then press export. Rendering takes seconds, and the finished MP3 arrives in your downloads with nothing left to close out — this page hands you a file, not a project to reopen.",
       "id": "steps-mix-here-export-save",
-      "title": "Steps: mix here, export, save",
-      "body": "Load your two songs on this page, then it is three moves: set the blend with the sliders until the mix sounds right, hit export to render the MP3 in your browser, and the finished file saves to your device. You are not producing a project to reopen later, the one thing this page sends you away with is the MP3 itself."
+      "title": "Three moves from loaded songs to a saved file"
     },
     {
+      "body": "Look in the download folder your browser already uses: the mix sits there under a name drawn from your tracks, an ordinary audio file you can rename or move straight away. Passing it on is the same as passing on any song — drop it into a conversation, attach it to mail, post it to a feed, or copy it across to a phone. Before it goes public, [what copyright means for mashups](/mashup-copyright/) is worth five minutes of your time.",
       "id": "where-the-file-lands-and-sharing",
-      "title": "Where the file lands, and how to share it",
-      "body": "The exported MP3 lands in the same place any download from your browser does (your device's downloads folder) named after your mix. From there it is an ordinary music file: send it in a chat, attach it to an email, drop it on a feed, or just play it on any device. Before you share it, read [what copyright means for mashups](/mashup-copyright/)."
+      "title": "After the save: where the file sits, where it goes"
     }
   ],
   "faq": [
     {
-      "question": "What bitrate is the free MP3?",
-      "answer": "The export is a standard MP3 encoded at a fixed quality chosen for clear listening at a shareable file size. You don't pick a bitrate, one click saves the finished file."
+      "answer": "One fixed quality, chosen so the mix sounds clean at a size chat apps and mail servers accept happily. You never see a bitrate setting — the export writes the file in one go.",
+      "question": "What quality is the exported MP3?"
     },
     {
-      "question": "What file formats can I load?",
-      "answer": "You pick audio files stored on your device. Standard audio files work, and MP3s are the most common starting point."
+      "answer": "Whatever your browser can decode: MP3, WAV, M4A and OGG are the everyday cases, and each one loads the same way through the file pickers.",
+      "question": "Which source files can I bring?"
     },
     {
-      "question": "Does the MP3 keep the tempo and key fix?",
-      "answer": "Yes. The tempo sync and key detection happen while your mashup is mixed in the browser, so the MP3 you download is the aligned, finished mix, nothing needs fixing afterwards."
+      "answer": "Yes. The speed and pitch adjustments are worked into the audio while the mix renders, so the MP3 plays aligned everywhere with no follow-up repair on your side.",
+      "question": "Does the saved file keep the tempo and key corrections?"
     },
     {
-      "question": "Is it really free?",
-      "answer": "Really. The browser mixing, the MP3 export, and the download cost nothing, need no account, and never ask for a card. Your audio stays on your device the whole time."
+      "answer": "Nothing. The render, the save and the download all sit on the free path, and no card or sign-in is asked for at any point along it.",
+      "question": "What does an export cost?"
     },
     {
-      "question": "Where does the exported MP3 file land?",
-      "answer": "Into your device's normal download location, like any other download: no account, no cloud step. The name comes from your mix, and you can rename or move it right away."
+      "answer": "In the download folder your browser already uses, under a name built from your two tracks. From there it behaves like any music file you own: rename it, move it, copy it wherever it is needed.",
+      "question": "Where is the finished file saved?"
     },
     {
-      "question": "How do I share the finished file?",
-      "answer": "It's a standard MP3, so anything that plays audio handles it: send it in a chat, attach it to an email, drop it in a post, or play it on any device. The file is finished, no follow-up edit needed."
-    },
-    {
-      "question": "Does exporting upload my songs anywhere?",
-      "answer": "You pick audio files stored on your device, and the finished MP3 downloads straight back to it. Your songs are read and mixed locally, so nothing is uploaded at any step."
+      "answer": "Treat it as an ordinary song file: attach it to an email, drop it in a chat, post it to a feed, or transfer it to a phone. The export is final — nothing needs doing before it plays.",
+      "question": "How do I send the mashup to someone?"
     }
   ]
 }

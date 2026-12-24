@@ -63,12 +63,14 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
   const [mix, setMix] = useState(60);
   const [offset, setOffset] = useState(1);
   const [example, setExample] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [exampleNote, setExampleNote] = useState("");
 
   // The example reuses the visitor's exact path: real files into the same
   // hidden inputs, so analysis, mixing and export run as they would for a
   // visitor's own songs.
   async function loadExample() {
     setExample("loading");
+    setExampleNote("");
     try {
       const [resA, resB] = await Promise.all([
         fetch("/examples/example-a.mp3"),
@@ -90,6 +92,12 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         inputBRef.current.dispatchEvent(new Event("change", { bubbles: true }));
       }
       await run();
+      const meta = metaRef.current;
+      setExampleNote(
+        meta
+          ? `Sample rendered: deck A read ${Math.round(meta.bpmA)} BPM in ${meta.keyLabel} — the mix above is playable and the sample MP3 download is ready.`
+          : "Sample rendered — the mix above is playable and the sample MP3 download is ready."
+      );
       setExample("done");
     } catch {
       setExample("error");
@@ -828,16 +836,22 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         ) : null}
       </div>
 
-      <div className="example-row">
+      <div className="example-row" data-product-demo="public-sample">
         <button
           type="button"
           className="example-btn"
           data-shipsite-example
+          data-demo-sample
           onClick={loadExample}
           disabled={example === "loading"}
         >
           {example === "loading" ? s.exampleLoading : s.exampleLabel}
         </button>
+        {exampleNote ? (
+          <span className="example-note" data-demo-result role="status">
+            Result: {exampleNote}
+          </span>
+        ) : null}
       </div>
     </form>
       <p className="example-credit" data-shipsite-example-credit>

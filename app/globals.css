@@ -900,7 +900,10 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .skip-link{position:absolute;left:16px;top:-56px;z-index:60;background:#f2b23c;color:#241503;padding:10px 16px;border-radius:8px;font-weight:700;transition:top .15s ease}
 .skip-link:focus{top:12px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.closing{margin:24px 0 8px;font-size:17px}
+.closing{margin:24px 0 8px;font-size:17px;max-width:calc(var(--measure) + 2 * var(--pad))}
+/* A closing paragraph that carries the container itself stays on the
+   content column's left edge instead of centring at its narrowed width. */
+.closing.container{max-width:calc(var(--measure) + 2 * var(--pad));margin-left:max(0px,calc((100% - var(--container))/2));margin-right:0}
 .closing-link{color:#58c2ae;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:3px}
 
 /* --- Tool: capability actions, progress, slider outputs --- */
@@ -969,10 +972,13 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .example-btn:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}
 .example-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .example-btn:disabled{opacity:.6;cursor:default}
-.example-credit{margin:0;font-size:12.5px;color:var(--text-muted);max-width:64ch}
+.example-credit{margin:0;font-size:12.5px;color:var(--text-muted);max-width:var(--measure)}
 .example-credit a{color:var(--accent-2)}
 .example-credit a:hover{color:var(--accent)}
 .example-fail{color:var(--bad)}
+/* The sample run's own visible result, so the example can be verified
+   without pressing play: it reads as output (text colour), not as a hint. */
+.example-note{font-size:13px;color:var(--text);max-width:var(--measure);overflow-wrap:anywhere}
 
 /* ---------- Home first screen: headline, lede, tool in one flow ---------- */
 .top-flow{display:grid;row-gap:var(--space-group)}
@@ -995,7 +1001,7 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .play-row{margin-top:0.85rem}
 .download-row{margin-top:0.75rem}
 .example-row{margin-top:0.9rem}
-.example-credit{margin:0.6rem 0 0;font-size:12.5px;color:var(--text-muted);max-width:64ch;overflow-wrap:anywhere}
+.example-credit{margin:0.6rem 0 0;font-size:12.5px;color:var(--text-muted);max-width:var(--measure);overflow-wrap:anywhere}
 
 /* Desktop: the card is the console — decks and controls left, master result
    right, so the whole loop (inputs, start, result, download) holds one screen. */

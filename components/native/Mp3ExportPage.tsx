@@ -86,6 +86,9 @@ export default function Mp3ExportPage({ route, content, config }: NativeRoutePro
         <p className="closing container">
           <a className="quiet-link" href="/songs-to-mashup-together/">Looking for what to mix? Browse the song pairings that mash well together</a>
         </p>
+        <p className="closing container">
+          <a className="quiet-link" href="/mashup-copyright/">Before you upload your mix, read what copyright means for mashups</a>
+        </p>
 
         {content.faq?.length ? (
           <section className="container section" id="faq">

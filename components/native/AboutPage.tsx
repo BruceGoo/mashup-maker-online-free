@@ -45,9 +45,11 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
             return (
               <section className="section container" id={section.id} key={section.id}>
                 <h2 className="section-title">{section.title}</h2>
-                <div className="two-col">
-                  <div className="prose">{paragraphs(section)}</div>
-                  <figure className="mixgraph">
+                {/* The prose is short and the flow graph tall: let the text
+                    span the full measure and the graph follow it, so no grid
+                    track sits half empty. */}
+                <div className="prose">{paragraphs(section)}</div>
+                <figure className="mixgraph">
                     <svg viewBox="0 0 324 430" role="img" aria-label={s.mixGraphCaption}>
                       <title>{s.mixGraphCaption}</title>
                       {/* Song A: full band, straight into the level control */}
@@ -78,7 +80,6 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
                     </svg>
                     <figcaption>{s.mixGraphCaption}</figcaption>
                   </figure>
-                </div>
               </section>
             );
           }

@@ -11,6 +11,12 @@ import type { NativeRouteProps } from "./registry";
 // page (the hero CTA and the copy's own links).
 export default function MashupCopyrightPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language);
+  const lastCheckedAt = (content as { lastCheckedAt?: string }).lastCheckedAt ?? "";
+  const lastCheckedLabel = lastCheckedAt
+    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(
+        new Date(lastCheckedAt),
+      )
+    : "";
 
   return (
     <>
@@ -19,6 +25,11 @@ export default function MashupCopyrightPage({ route, content, config }: NativeRo
       <main id="main">
         <section className="hero container">
           <h1 className="hero-title">{content.h1}</h1>
+          {lastCheckedLabel ? (
+            <p className="updated">
+              Last updated <time dateTime={lastCheckedAt}>{lastCheckedLabel}</time>
+            </p>
+          ) : null}
           <p className="hero-lede">{renderCopy(content.heroText)}</p>
           {content.ctas?.length ? (
             <div className="hero-ctas">

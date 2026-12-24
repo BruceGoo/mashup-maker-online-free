@@ -3,7 +3,7 @@
   "description": "How to make a mashup of two songs online for free: load your two files, read each song's tempo and key off the page, blend with a crossfade, and download your MP3.",
   "h1": "How to Make a Mashup of Two Songs",
   "lastCheckedAt": "2026-12-20",
-  "heroText": "You have two songs on your device and want them blended into one track — free, in the browser, without signing up for anything. This guide walks the whole path: load both files, let the tool line up the tempo and key, blend with the sliders, and download the finished MP3. Nothing you load ever leaves your device.",
+  "heroText": "You have two songs on your device and want them blended into one track: free, in the browser, without signing up for anything. This guide walks the whole path: load both files, let the tool line up the tempo and key, blend with the sliders, and download the finished MP3. Nothing you load ever leaves your device.",
   "ctas": [
     {
       "label": "Make your mashup free",
@@ -19,17 +19,17 @@
     {
       "id": "who-this-is-for",
       "title": "Who this guide is for",
-      "body": "Anyone with two song files saved locally — a party track, a video backing mix, or just curiosity — who wants to know how to make a mashup of two songs without paying for studio software. No account, no upload, no software to install: the mashup is built entirely in your browser, so your files never leave your device. If you want the result as a downloadable MP3 at no cost, you are in the right place."
+      "body": "Anyone with two song files saved locally (a party track, a video backing mix, or just curiosity) who wants to know how to make a mashup of two songs without paying for studio software. No account, no upload, no software to install: the mashup is built entirely in your browser, so your files never leave your device. If you want the result as a downloadable MP3 at no cost, you are in the right place."
     },
     {
       "id": "step-1-load-two-songs",
-      "title": "Step 1 — Load your two songs",
-      "body": "Open the [mashup maker on the home page](/) and pick two audio files from your device. There is no account to create and nothing is uploaded — the files load straight into the page. Assign one as song one and the other as song two; song one is where your mashup starts and song two is what it blends into."
+      "title": "Step 1: Load your two songs",
+      "body": "Open the [mashup maker on the home page](/) and pick two audio files from your device. There is no account to create and nothing is uploaded: the files load straight into the page. Assign one as song one and the other as song two; song one is where your mashup starts and song two is what it blends into."
     },
     {
       "id": "step-2-automatic-detection",
-      "title": "Step 2 — Use the two numbers each song shows",
-      "body": "This is the part that used to take a DJ's ear. The moment both songs load, a BPM and a key appear beside each one. Those two numbers tell you which song, if either, needs to move — here is how to put them to work.",
+      "title": "Step 2: Use the two numbers each song shows",
+      "body": "This is the part that used to take a DJ's ear. The moment both songs load, a BPM and a key appear beside each one. Those two numbers tell you which song, if either, needs to move: here is how to put them to work.",
       "items": [
         {
           "title": "What the BPM number tells you about your two tracks",
@@ -37,19 +37,19 @@
         },
         {
           "title": "Which of the two songs should move, and how far",
-          "body": "Each song's key, listed next to its BPM. When the pair clashes, move the simpler track into the busier one's key with Step 3's pitch shift — not both."
+          "body": "Each song's key, listed next to its BPM. When the pair clashes, move the simpler track into the busier one's key with Step 3's pitch shift, not both."
         }
       ]
     },
     {
       "id": "step-3-beat-matching",
-      "title": "Step 3 — Bring the tempos into step and the keys into agreement",
-      "body": "[Beat matching](https://en.wikipedia.org/wiki/Beatmatching) and pitch shift carry this step. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
+      "title": "Step 3: Bring the tempos into step and the keys into agreement",
+      "body": "[Beat matching](https://en.wikipedia.org/wiki/Beatmatching) and pitch shift carry this step. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain, the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
     },
     {
       "id": "step-4-blend",
-      "title": "Step 4 — Blend song one into song two",
-      "body": "Now the creative part. The mix slider sets how much of each song you hear, and the offset slider decides where song two comes in relative to song one — drop it so the chorus of song two lands on the chorus of song one, or stagger them for a call-and-response feel. Finish with the crossfade to carry the listener smoothly from song one into song two instead of switching hard between them.",
+      "title": "Step 4: Blend song one into song two",
+      "body": "Now the creative part. The mix slider sets how much of each song you hear, and the offset slider decides where song two comes in relative to song one, drop it so the chorus of song two lands on the chorus of song one, or stagger them for a call-and-response feel. Finish with the crossfade to carry the listener smoothly from song one into song two instead of switching hard between them.",
       "items": [
         {
           "title": "A worked blend",
@@ -59,25 +59,25 @@
     },
     {
       "id": "step-5-listen-back",
-      "title": "Step 5 — Listen back, then save",
-      "body": "Play the mix on the page while the live waveform shows you exactly where each song sits — an offset that is slightly off is much easier to spot when you can see the two shapes overlap. When the blend sounds right, save it straight from the page. That is the whole process: nothing else to configure, nothing to sign."
+      "title": "Step 5: Listen back, then save",
+      "body": "Play the mix on the page while the live waveform shows you exactly where each song sits: an offset that is slightly off is much easier to spot when you can see the two shapes overlap. When the blend sounds right, save it straight from the page. That is the whole process: nothing else to configure, nothing to sign."
     },
     {
       "id": "self-check",
       "title": "How to fix a mashup of two songs that sounds off",
-      "body": "If your two-song mashup sounds off, fix it with this checklist — each item points back to the step that should have solved it.",
+      "body": "If your two-song mashup sounds off, fix it with this checklist: each item points back to the step that should have solved it.",
       "items": [
         {
-          "title": "Two keys fighting — what Step 3 should have fixed",
+          "title": "Two keys fighting: what Step 3 should have fixed",
           "body": "That sour clash means pitch shift (Step 3) wasn't applied, or wasn't applied far enough. Go back and shift one song into the other's key, then run Step 3's listen-back test again."
         },
         {
-          "title": "Tempo drifting — what Step 4 should have fixed",
+          "title": "Tempo drifting: what Step 4 should have fixed",
           "body": "If the beats pull apart as the mix plays, beat matching (Step 4) didn't hold. Re-check the BPM of both songs, and pick songs closer in tempo if the stretched one sounds rushed or dragged."
         },
         {
-          "title": "Export distortion — hand off in one line",
-          "body": "Pull the mix slider back before exporting so the combined signal stays clean — the [MP3 export page](/mashup-maker-online-free-mp3/) covers what goes into the file."
+          "title": "Export distortion: hand off in one line",
+          "body": "Pull the mix slider back before exporting so the combined signal stays clean: the [MP3 export page](/mashup-maker-online-free-mp3/) covers what goes into the file."
         }
       ]
     },
@@ -89,12 +89,12 @@
     {
       "id": "export-specs",
       "title": "Export specs",
-      "body": "The file you save is a standard MP3 rendered in your browser — the [free MP3 export page](/mashup-maker-online-free-mp3/) lists exactly what goes into it. Before you share the finished mix, read [what copyright means for mashups](/mashup-copyright/)."
+      "body": "The file you save is a standard MP3 rendered in your browser: the [free MP3 export page](/mashup-maker-online-free-mp3/) lists exactly what goes into it. Before you share the finished mix, read [what copyright means for mashups](/mashup-copyright/)."
     }
   ],
   "faq": [
     {
-      "question": "The blend still sounds rough after Step 3 and Step 4 — which one went wrong?",
+      "question": "The blend still sounds rough after Step 3 and Step 4: which one went wrong?",
       "answer": "Read the symptom: a sour clash names the pitch shift, beats pulling apart names the tempo match. Fix the step the symptom names, then listen back as in Step 3 before changing anything else."
     },
     {

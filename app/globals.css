@@ -103,7 +103,7 @@
      of their own. */
   /* 38rem ≈ 70 characters of body text a line, inside the 45–75 band. */
   --measure: 38rem;
-  --measure-title: 42rem;
+  --measure-title: 52rem;
 
   /* Shape */
   --radius: 1.125rem;
@@ -190,6 +190,13 @@ img { max-width: 100%; display: block; }
    its own padding and no gap between blocks runs 2x off the median. */
 .section { margin-block: var(--space-section); }
 .section-body { max-width: var(--measure); }
+/* The About page's free-path and paid-separation sections are both dense
+   prose blocks: at the shared rhythm alone they read as one block, so the
+   paid-extra section carries a soft rule of its own between the two. */
+#stem-separation {
+  border-top: 1px solid var(--line-soft);
+  padding-top: calc(var(--space-section) / 2);
+}
 /* Legal fine print reads best a touch narrower than the site measure:
    ≈70 characters a line, inside the 45–75 band. */
 .legal-body { max-width: min(var(--measure), 38rem); }

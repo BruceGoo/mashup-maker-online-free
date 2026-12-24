@@ -2,7 +2,7 @@
   "title": "Mashup Maker Online Free – Mix Two Songs in Your Browser",
   "description": "Mix two songs into a beat-matched mashup in your browser. Free MP3 download, key detection and tempo sync, no sign-up. Pro adds cloud stem separation.",
   "h1": "Mashup Maker Online Free: Mix Two Songs in Your Browser",
-  "heroText": "Pick two songs from your computer and get a finished song mashup: this mashup maker lines up the beats automatically, shows you a live waveform preview, and lets you download the MP3 free. The free path runs in your browser with no sign-up and no queue — you mix, you listen, you keep the file.",
+  "heroText": "Pick two songs from your computer and get a finished song mashup: this mashup maker lines up the beats automatically, shows you a live waveform preview, and lets you download the MP3 free. The free path runs in your browser with no sign-up and no queue: you mix, you listen, you keep the file.",
   "ctas": [
     {
       "label": "Mix my two songs now",
@@ -21,7 +21,7 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Choose two audio files from your device. Mixing starts right away in your browser — no sign up, nothing to install.",
+          "body": "Choose two audio files from your device. Mixing starts right away in your browser: no sign up, nothing to install.",
           "title": "Add your two songs"
         },
         {
@@ -50,7 +50,7 @@
       "title": "What the free path includes: beat matching, key detection, waveform preview, export"
     },
     {
-      "body": "The free mix runs entirely in your browser: the two songs are read from your device, mixed in the browser's memory, and the finished MP3 downloads from it. Neither file is ever uploaded to a server, so there is no copy of your music anywhere but your own computer. The one thing that leaves a device is Pro's optional cloud stem separation — a separate, paid extra, and the only step that ever sends audio anywhere.",
+      "body": "The free mix runs entirely in your browser: the two songs are read from your device, mixed in the browser's memory, and the finished MP3 downloads from it. Neither file is ever uploaded to a server, so there is no copy of your music anywhere but your own computer. The one thing that leaves a device is Pro's optional cloud stem separation (a separate, paid extra, and the only step that ever sends audio anywhere).",
       "id": "files-local",
       "title": "Your files never leave your device: why you can relax"
     },
@@ -62,7 +62,7 @@
   ],
   "faq": [
     {
-      "answer": "No. The mixer runs in your browser on this [mashup maker online free mp3](/mashup-maker-online-free-mp3/) page — there is nothing to download or install, and it works the same on phone, tablet and computer.",
+      "answer": "No. The mixer runs in your browser on this [mashup maker online free mp3](/mashup-maker-online-free-mp3/) page: there is nothing to download or install, and it works the same on phone, tablet and computer.",
       "question": "Do I need to install anything to use it?"
     },
     {

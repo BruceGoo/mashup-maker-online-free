@@ -1,8 +1,9 @@
 {
   "title": "Are Mashups Legal? Copyright Basics & How to Share Safely",
+  "lastCheckedAt": "2026-12-24",
   "description": "A plain-English guide to mashup copyright: why mashups count as derivative works, how platforms treat them, and practical steps to share yours without a strike.",
   "h1": "Are Mashups Legal? What Copyright Means for Your Mix",
-  "heroText": "Sooner or later, every mashup maker asks the question: are mashups legal? The honest answer is that a mashup built from copyrighted songs is technically a derivative work, so whether yours can be shared freely depends on permission you usually don't have. This page explains what that means in plain terms, how the big platforms actually treat mashups, and the practical steps — including mixing Creative Commons songs right here in the browser — that let you create and share without waiting for a takedown.",
+  "heroText": "Sooner or later, every mashup maker asks the question: are mashups legal? The honest answer is that a mashup built from copyrighted songs is technically a derivative work, so whether yours can be shared freely depends on permission you usually don't have. This page explains what that means in plain terms, how the big platforms actually treat mashups, and the practical steps (including mixing Creative Commons songs right here in the browser) that let you create and share without waiting for a takedown.",
   "ctas": [
     {
       "label": "Mix royalty-free songs now",
@@ -18,7 +19,7 @@
     {
       "id": "short-answer",
       "title": "The short answer",
-      "body": "Mashups sit in a grey zone, but the grey has edges. When you combine two commercial recordings, you are creating what copyright law calls a derivative work — a new piece built on top of existing ones. Making a derivative work generally requires permission from the copyright holders of both the recordings and the songs underneath them. Without that permission, the mix is technically infringing, even when you give it away for free and credit every artist involved. In practice, plenty of mashups circulate for years untouched because rights holders choose not to enforce, but that is tolerance, not legality. Nothing on this page is legal advice — it is the general picture, so you can make informed choices rather than anxious ones."
+      "body": "Mashups sit in a grey zone, but the grey has edges. When you combine two commercial recordings, you are creating what copyright law calls a derivative work, a new piece built on top of existing ones. Making a derivative work generally requires permission from the copyright holders of both the recordings and the songs underneath them. Without that permission, the mix is technically infringing, even when you give it away for free and credit every artist involved. In practice, plenty of mashups circulate for years untouched because rights holders choose not to enforce, but that is tolerance, not legality. Nothing on this page is legal advice: it is the general picture, so you can make informed choices rather than anxious ones."
     },
     {
       "id": "why-derivative-work",
@@ -27,7 +28,7 @@
       "items": [
         {
           "title": "The sound recording",
-          "body": "The actual recorded performance — that specific voice, that exact take of the drums. This is owned by the label or artist, and lifting any of it into your mix borrows the recording itself."
+          "body": "The actual recorded performance: that specific voice, that exact take of the drums. This is owned by the label or artist, and lifting any of it into your mix borrows the recording itself."
         },
         {
           "title": "The underlying composition",
@@ -37,12 +38,12 @@
     },
     {
       "id": "where-tolerated",
-      "title": "Where mashups are usually tolerated — and what to watch for",
+      "title": "Where mashups are usually tolerated, and what to watch for",
       "body": "Platforms like SoundCloud and YouTube host enormous numbers of unofficial remixes and mashups, and most of them stay up. The platforms have automated systems that do the enforcement for rights holders, so whether your mix survives depends less on a human listening than on whether the fingerprinting systems recognize the source material.",
       "items": [
         {
           "title": "Content ID matches",
-          "body": "On YouTube, Content ID scans uploads against a database of reference recordings. A match doesn't automatically remove your video — it often routes the revenue to the rights holder or adds ads — but the rights holder can choose a block or a takedown instead."
+          "body": "On YouTube, Content ID scans uploads against a database of reference recordings. A match doesn't automatically remove your video: it often routes the revenue to the rights holder or adds ads, but the rights holder can choose a block or a takedown instead."
         },
         {
           "title": "Muted or blocked uploads",
@@ -73,7 +74,7 @@
         },
         {
           "title": "Know what a monetization flag actually means",
-          "body": "If a platform flags your upload for monetization, the rights holder has chosen to claim revenue rather than remove it. That is usually the mildest outcome — the upload stays up — and it tells you the fingerprint matched, so re-uploads will match too."
+          "body": "If a platform flags your upload for monetization, the rights holder has chosen to claim revenue rather than remove it. That is usually the mildest outcome (the upload stays up) and it tells you the fingerprint matched, so re-uploads will match too."
         },
         {
           "title": "Keep a clean version ready",
@@ -84,11 +85,11 @@
     {
       "id": "practice-safely",
       "title": "The safe way to practice today: mix licensed songs in the browser",
-      "body": "Everything above describes risk management. Here is the version with no risk at all: build your mashups from songs whose licenses already allow it. The [mashup maker on the home page](/) runs entirely in your browser — you load two local files, and nothing is uploaded to any server — so it works exactly the same for a Creative Commons track as for anything else. Pick two licensed songs, load them, and the same BPM and key detection, beat matching, and crossfade blending apply.",
+      "body": "Everything above describes risk management. Here is the version with no risk at all: build your mashups from songs whose licenses already allow it. The [mashup maker on the home page](/) runs entirely in your browser (you load two local files, and nothing is uploaded to any server) so it works exactly the same for a Creative Commons track as for anything else. Pick two licensed songs, load them, and the same BPM and key detection, beat matching, and crossfade blending apply.",
       "items": [
         {
           "title": "A worked example, input to output",
-          "body": "Input: two Creative Commons tracks downloaded from a free music library, both credited in the description you'll post. Load them into the tool, read each song's BPM and key off the page, bring the tempos together with beat matching, shift one song into the other's key, and blend with the mix and crossfade sliders. Output: a finished MP3 you download straight from the page — and because both sources are licensed, this is a mix you can upload anywhere without bracing for a Content ID match."
+          "body": "Input: two Creative Commons tracks downloaded from a free music library, both credited in the description you'll post. Load them into the tool, read each song's BPM and key off the page, bring the tempos together with beat matching, shift one song into the other's key, and blend with the mix and crossfade sliders. Output: a finished MP3 you download straight from the page, and because both sources are licensed, this is a mix you can upload anywhere without bracing for a Content ID match."
         },
         {
           "title": "Where to learn the workflow",
@@ -98,21 +99,21 @@
     },
     {
       "id": "not-legal-advice",
-      "title": "What this page is — and isn't",
-      "body": "This page is general information about how mashup copyright works, written to help you make sensible choices. It is not legal counsel, and no guide can substitute for advice on your specific situation from a qualified lawyer. If you believe material on this site itself infringes your rights, the site's own takedown process lives on the [Copyright & DMCA page](/copyright/) — that is where requests are handled."
+      "title": "What this page is and isn't",
+      "body": "This page is general information about how mashup copyright works, written to help you make sensible choices. It is not legal counsel, and no guide can substitute for advice on your specific situation from a qualified lawyer. If you believe material on this site itself infringes your rights, the site's own takedown process lives on the [Copyright & DMCA page](/copyright/): that is where requests are handled."
     }
   ],
   "faq": [
     {
       "question": "Does it change anything if I only use a few seconds of each song?",
-      "answer": "Shorter is not automatically safer. There is no fixed length — a few seconds or a whole album — that makes use legal by itself. The relevant doctrine, fair use, weighs several factors case by case and is decided in court, not by a rule of thumb. Brief use may lower the chance a fingerprint system flags your mix, but it does not grant permission."
+      "answer": "Shorter is not automatically safer. There is no fixed length (a few seconds or a whole album) that makes use legal by itself. The relevant doctrine, fair use, weighs several factors case by case and is decided in court, not by a rule of thumb. Brief use may lower the chance a fingerprint system flags your mix, but it does not grant permission."
     },
     {
       "question": "Can a rights holder grant me permission to use their song in a mashup?",
-      "answer": "Yes, and some artists explicitly welcome remixes through open licenses or remix contests. Because the recording and the composition are usually owned by different parties, full clearance can involve more than one owner — but where a license or contest grants it, the terms in front of you are the permission you would otherwise lack."
+      "answer": "Yes, and some artists explicitly welcome remixes through open licenses or remix contests. Because the recording and the composition are usually owned by different parties, full clearance can involve more than one owner, but where a license or contest grants it, the terms in front of you are the permission you would otherwise lack."
     },
     {
-      "question": "My mashup was flagged but not removed — should I dispute the claim?",
+      "question": "My mashup was flagged but not removed: should I dispute the claim?",
       "answer": "That depends on facts this page can't assess, such as whether your use actually qualifies as fair use in your jurisdiction. What the flag itself tells you is that the source recording was recognized and the rights holder claimed it. If you keep the upload up under the claim, that is often the least disruptive outcome; disputing asserts a legal position, which is a question for a lawyer, not a guide."
     }
   ]

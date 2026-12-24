@@ -1,5 +1,5 @@
 {
-  "title": "Privacy Policy — Mashup Maker Online Free",
+  "title": "Privacy Policy: Mashup Maker Online Free",
   "description": "What Mashup Maker Online Free keeps, what it never keeps, and how to ask for a deletion.",
   "h1": "Privacy Policy",
   "heroText": "This policy explains what happens to your audio files and your messages when you use Mashup Maker Online Free. It was written for this site, not copied from a template.",
@@ -14,7 +14,7 @@
     {
       "id": "audio-files",
       "title": "Your audio files",
-      "body": "Mixing runs in your browser: the two files you pick are processed on your own device and are not sent anywhere. Only a paid stem separation is different — the file travels over an encrypted connection and is passed through to the cloud separation provider for the processing run only, deleted as soon as the job finishes. Separation jobs are not used to train anything and are not shared."
+      "body": "Mixing runs in your browser: the two files you pick are processed on your own device and are not sent anywhere. Only a paid stem separation is different: the file travels over an encrypted connection and is passed through to the cloud separation provider for the processing run only, deleted as soon as the job finishes. Separation jobs are not used to train anything and are not shared."
     },
     {
       "id": "messages",
@@ -29,7 +29,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "On the free tier your audio never leaves the browser. The paid stem-separation step is the only one that sends a file anywhere: the file is passed to the site's server and from there to the cloud separation service for the processing run only, and it is deleted as soon as the job finishes — the server keeps no audio library. Mixing that runs on your device sends nothing at all. The site records only an anonymous summary of each job (its length, format and whether it succeeded), never a file's contents or name."
+      "body": "On the free tier your audio never leaves the browser. The paid stem-separation step is the only one that sends a file anywhere: the file is passed to the site's server and from there to the cloud separation service for the processing run only, and it is deleted as soon as the job finishes, the server keeps no audio library. Mixing that runs on your device sends nothing at all. The site records only an anonymous summary of each job (its length, format and whether it succeeded), never a file's contents or name."
     }
   ],
   "schema": {

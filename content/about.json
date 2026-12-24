@@ -14,12 +14,12 @@
     {
       "id": "who-it-is-for",
       "title": "Who it is for",
-      "body": "It is built for people who want to hear two songs together — DJs planning a live set, producers sketching an idea, or anyone curious whether a track pairs well with another. If you can pick two MP3s, you can use it. The whole mix runs free on your own device: there is no daily count and no account to create."
+      "body": "It is built for people who want to hear two songs together: DJs planning a live set, producers sketching an idea, or anyone curious whether a track pairs well with another. If you can pick two MP3s, you can use it. The whole mix runs free on your own device: there is no daily count and no account to create."
     },
     {
       "id": "how-a-mix-is-made",
       "title": "How a mix is made",
-      "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key — the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow — before they are layered.\n\nWhere the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
+      "body": "Pick two local audio files. The tool reads each one with bpm detection, measures the key of each track, and runs beat matching so both songs share a tempo and a compatible key (the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow) before they are layered.\n\nWhere the keys differ it can apply an audio pitch shift to bring the second track in line. The result plays on the page with mix and offset controls, and a crossfade carries you from song one into song two."
     },
     {
       "id": "what-free-includes",
@@ -28,7 +28,7 @@
       "items": [
         {
           "title": "Browser mixing, start to finish",
-          "body": "Tempo sync, key detection, a live waveform preview, mix and offset sliders and a crossfade — all in the page, played through the browser's own [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), with nothing to install."
+          "body": "Tempo sync, key detection, a live waveform preview, mix and offset sliders and a crossfade, all in the page, played through the browser's own [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), with nothing to install."
         },
         {
           "title": "Free MP3 download",
@@ -40,30 +40,30 @@
         },
         {
           "title": "No account, no ads, no queue",
-          "body": "There is no sign-up wall, no advertising and no waiting room before your first mix — you open the page and start."
+          "body": "There is no sign-up wall, no advertising and no waiting room before your first mix: you open the page and start."
         }
       ]
     },
     {
       "id": "stem-separation",
       "title": "Stem separation is the paid extra",
-      "body": "Separating a song into its parts — pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation — is the one step that leaves your browser.\n\nIt needs more computing power than a browser holds, so the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes.\n\nThat step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation — it runs entirely in your browser and uploads nothing."
+      "body": "Separating a song into its parts (pulling out the vocals with the acapella extractor, or isolating the instrumental with stem separation) is the one step that leaves your browser.\n\nIt needs more computing power than a browser holds, so the file is passed through to the cloud separation provider for the processing run only and is deleted as soon as the job finishes.\n\nThat step is sold, never given away free: Pro is $9 a month and includes 60 separations a month. Mixing two whole songs needs no separation: it runs entirely in your browser and uploads nothing."
     },
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "The site does not host a music library or fetch songs for you: you bring files you have the right to use. It does not publish, share or distribute what you make — a mashup is exported to your device and stays there. It does not record your listening history. And it is not a full digital audio workstation; if you need multitrack editing, you will move the exported MP3 into other software."
+      "body": "The site does not host a music library or fetch songs for you: you bring files you have the right to use. It does not publish, share or distribute what you make: a mashup is exported to your device and stays there. It does not record your listening history. And it is not a full digital audio workstation; if you need multitrack editing, you will move the exported MP3 into other software."
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "Mashup Maker Online Free is run independently by its owner. If a mix sounds wrong, a file will not load, or you want a feature it does not have, write through the form on the contact page — that is the fastest way to reach the person who can fix it."
+      "body": "Mashup Maker Online Free is run independently by its owner. If a mix sounds wrong, a file will not load, or you want a feature it does not have, write through the form on the contact page: that is the fastest way to reach the person who can fix it."
     }
   ],
   "faq": [
     {
       "question": "Is Mashup Maker Online Free really free?",
-      "answer": "Yes. Mixing two songs, previewing the blend and downloading the finished MP3 all cost nothing, with no account and no card. The paid Pro plan — cloud stem separation, WAV export and 12-minute songs — is coming soon."
+      "answer": "Yes. Mixing two songs, previewing the blend and downloading the finished MP3 all cost nothing, with no account and no card. The paid Pro plan (cloud stem separation, WAV export and 12-minute songs) is coming soon."
     },
     {
       "question": "Do I need to sign up?",
@@ -71,7 +71,7 @@
     },
     {
       "question": "Are my songs uploaded to a server?",
-      "answer": "No. The free mix runs entirely in your browser and neither file is ever uploaded. Only Pro's cloud stem separation passes audio anywhere — to the cloud separation provider for that one processing run — and that step is not part of the free mix."
+      "answer": "No. The free mix runs entirely in your browser and neither file is ever uploaded. Only Pro's cloud stem separation passes audio anywhere (to the cloud separation provider for that one processing run) and that step is not part of the free mix."
     },
     {
       "question": "What audio files can I use?",

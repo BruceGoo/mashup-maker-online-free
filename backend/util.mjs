@@ -79,20 +79,66 @@ function cookieHeader(name, value, maxAge) {
   return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
-// Reads the signed-in visitor's email from the session cookie, or null.
-export async function sessionEmail(env, request) {
-  const id = getCookie(request, SESSION_COOKIE);
-  if (!id || !env.DB) return null;
-  const row = await env.DB
-    .prepare("SELECT account_email, expires_at FROM shipsite_sessions WHERE id = ?")
-    .bind(id)
-    .first();
-  if (!row) return null;
-  if (row.expires_at < Date.now()) {
-    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(id).run();
-    return null;
+// The platform sign-in bridge kit writes its session rows (id, token_hash,
+// user_sub, user_email, expires_at ISO) into the same shipsite_sessions table
+// migrations/0004 gives the site's own direct sign-in rows.
+export const SHIPSITE_SESSION_COOKIE = "shipsite_session";
+export const SHIPSITE_SESSION_HINT_COOKIE = "shipsite_session_hint";
+
+// Reads the signed-in visitor's session row, or null. Two cookies can carry a
+// session: shipsite_session (the platform bridge kit) and the site's own
+// direct sign-in cookie mm_session. Both resolve to the standard
+// shipsite_sessions shape; rows carried over from the pre-migration direct
+// shape (no token hash of their cookie) are found by their row id.
+export async function readSession(env, request) {
+  if (!env.DB) return null;
+  const token =
+    getCookie(request, SHIPSITE_SESSION_COOKIE) ?? getCookie(request, SESSION_COOKIE);
+  if (token) {
+    const hash = await sha256Hex(token);
+    const row = await env.DB
+      .prepare("SELECT id, user_email FROM shipsite_sessions WHERE token_hash = ?")
+      .bind(hash)
+      .first()
+      .catch(() => null);
+    if (row && !(await sessionExpired(env, row.id))) {
+      return { email: row.user_email, name: null, picture: null };
+    }
   }
-  return row.account_email;
+  const id = getCookie(request, SESSION_COOKIE);
+  if (!id) return null;
+  const row = await env.DB
+    .prepare("SELECT id, user_email FROM shipsite_sessions WHERE id = ?")
+    .bind(id)
+    .first()
+    .catch(() => null);
+  if (!row || (await sessionExpired(env, row.id))) return null;
+  return { email: row.user_email, name: null, picture: null };
+}
+
+// True when the row's expiry has passed (it is then deleted), false otherwise.
+// expires_at is an ISO timestamp in the standard shape and was milliseconds
+// before migrations/0004.
+async function sessionExpired(env, id) {
+  const row = await env.DB
+    .prepare("SELECT expires_at FROM shipsite_sessions WHERE id = ?")
+    .bind(id)
+    .first()
+    .catch(() => null);
+  if (!row) return true;
+  const raw = row.expires_at;
+  // Legacy rows stored a ms integer; some runtimes hand it back as a string.
+  let expires = typeof raw === "number" ? raw : Number(raw);
+  if (!Number.isFinite(expires)) expires = new Date(raw).getTime();
+  if (!Number.isFinite(expires) || expires <= Date.now()) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(id).run().catch(() => {});
+    return true;
+  }
+  return false;
+}
+
+export async function sessionEmail(env, request) {
+  return (await readSession(env, request))?.email ?? null;
 }
 
 export async function createSession(env, email) {
@@ -100,8 +146,10 @@ export async function createSession(env, email) {
     crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
   const days30 = 30 * 24 * 3600;
   await env.DB
-    .prepare("INSERT INTO shipsite_sessions (id, account_email, expires_at) VALUES (?, ?, ?)")
-    .bind(id, email, Date.now() + days30 * 1000)
+    .prepare(
+      "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)"
+    )
+    .bind(id, await sha256Hex(id), `direct:${email}`, email, new Date(Date.now() + days30 * 1000).toISOString())
     .run();
   return cookieHeader(SESSION_COOKIE, id, days30);
 }

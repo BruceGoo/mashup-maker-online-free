@@ -1,4 +1,18 @@
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+
+// The platform sign-in bridge and payment relay answer before the site's own
+// API; anything they do not claim falls through to handleApi, which keeps
+// /api/auth/me, /api/auth/logout, /api/pay/webhook and the site's own Google
+// handlers.
+async function bridgeResponse(response, env) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  if (env.SHIPSITE_ENVIRONMENT !== "production") headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -166,6 +180,15 @@ export default {
         }
       } catch {}
     }
+    // The platform's sign-in bridge and payment relay run first. Neither
+    // requires a Google or Stripe credential to be mounted: they turn on when
+    // the platform binds the bridge pair. Whatever they do not claim reaches
+    // the site's own handlers below — never a fallback onto a broker error.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return bridgeResponse(authResponse, env);
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return bridgeResponse(relayResponse, env);
+
     // The site's own API (accounts, payments, contact). Responses keep the
     // security headers; on the preview they stay out of search as well.
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {

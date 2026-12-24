@@ -75,11 +75,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           if (section.id === "formats" || section.id === "files-local") {
             return (
               <section className="container section" id={section.id} key={section.id}>
-                <div className="two-col">
-                  <div>
-                    <h2 className="section-title">{section.title}</h2>
-                    {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
-                    {section.items ? (
+                {/* Headline and lede span the full container measure; the grid
+                below pairs the card list with the drawn diagram. A headline
+                confined to one grid column wrapped past two lines. */}
+            <h2 className="section-title">{section.title}</h2>
+            {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+            <div className="two-col">
+              <div>
+                {section.items ? (
                       <ul className="cards">
                         {section.items.map((item) => (
                           <li key={item.title}>

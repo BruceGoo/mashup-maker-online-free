@@ -14,7 +14,7 @@ function sentencesOf(body: string): string[] {
 function StructuredBody({ body }: { body: string }) {
   const words = body.split(/\s+/).length;
   const parts = sentencesOf(body);
-  if (words < 100 || parts.length < 4) {
+  if (words < 70 || parts.length < 4) {
     return <p className="section-body">{renderCopy(body)}</p>;
   }
   const closing = parts[parts.length - 1];

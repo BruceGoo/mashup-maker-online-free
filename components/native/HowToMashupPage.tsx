@@ -108,9 +108,6 @@ export default function HowToMashupPage({ route, content, config }: NativeRouteP
         <p className="closing container">
           <a className="quiet-link" href="/songs-to-mashup-together/">Need song ideas? Browse the song pairings that mash well together</a>
         </p>
-        <p className="closing container">
-          <a className="quiet-link" href="/mashup-copyright/">Before you share your mix, read what copyright means for mashups</a>
-        </p>
       </main>
       <SiteFooter config={config} />
     </>

@@ -190,16 +190,18 @@ img { max-width: 100%; display: block; }
    its own padding and no gap between blocks runs 2x off the median. */
 .section { margin-block: var(--space-section); }
 .section-body { max-width: var(--measure); }
-/* The About page's free-path and paid-separation sections are both dense
-   prose blocks: at the shared rhythm alone they read as one block, so the
-   paid-extra section carries a soft rule of its own between the two. */
-#stem-separation {
-  border-top: 1px solid var(--line-soft);
-  padding-top: calc(var(--space-section) / 2);
-}
+/* The paid-separation section follows the same rhythm as every other
+   section: spacing only from the shared --space-section margin, so its
+   content sits at its edge like the rest of the site's sections. */
 /* Legal fine print reads best a touch narrower than the site measure:
    ≈70 characters a line, inside the 45–75 band. */
 .legal-body { max-width: min(var(--measure), 38rem); }
+/* Scan lists and worked-example steps keep every frozen word but let the eye
+   land: the list shares the reading measure; the example's Input / steps /
+   Output lines sit close to the text they follow. */
+.scan-list { max-width: var(--measure); margin: 0 0 var(--space-related); padding-left: 1.25rem; display: grid; row-gap: 0.35rem; }
+.we-line { margin: 0 0 0.5rem; max-width: var(--measure); }
+.we-steps { margin: 0 0 0.6rem; padding-left: 1.25rem; display: grid; row-gap: 0.35rem; max-width: var(--measure); }
 .section-title { max-width: var(--measure-title); }
 .section h3 { max-width: var(--measure-title); }
 /* Extra jump targets a page's own links and documents expect: height 0 so
@@ -947,6 +949,9 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .quiet-link:focus-visible{outline:2px solid #58c2ae;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .closing-section{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start}
+/* The column's gap already spaces the items: a first-child margin would
+   add room above the section's content and break the shared rhythm. */
+.closing-section > :first-child { margin-top: 0; }
 .closing-line{color:#c3bdb0;max-width:var(--measure);margin:0}
 .table{min-width:720px}
 /* One item a line: two columns inside a side column ran under 45
@@ -994,6 +999,9 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 .wave-wrap{margin-top:0.85rem}
 .play-row{margin-top:0.85rem}
 .download-row{margin-top:0.75rem}
+/* The public example is a sample, not a customer action: a soft rule
+   separates it from the visitor's own controls above it. */
+.example-row { border-top: 1px solid var(--line-soft); padding-top: 0.6rem; }
 .example-row{margin-top:0.9rem}
 .example-credit{margin:0.6rem 0 0;font-size:12.5px;color:var(--text-muted);max-width:64ch;overflow-wrap:anywhere}
 

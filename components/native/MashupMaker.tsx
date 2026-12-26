@@ -564,6 +564,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       className="tool"
       noValidate
       data-tool
+      data-product-demo="public-sample"
       data-state={state === "success" && !downloadUrl ? "encoding" : state}
       data-capability="mashup-maker"
       data-operation="tool-spec"
@@ -761,7 +762,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
           </aside>
         ) : null}
         {state === "success" && result ? (
-          <div className="result">
+          <div className="result" data-demo-result>
             <dl className="readouts">
               <div className="readout">
                 <dt>{s.tempoLabel}</dt>
@@ -833,6 +834,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
           type="button"
           className="example-btn"
           data-shipsite-example
+          data-demo-sample
           onClick={loadExample}
           disabled={example === "loading"}
         >

@@ -141,22 +141,16 @@
         "@type": "Product",
         "name": "Mashup Maker Online Free Pro",
         "description": "Paid plan for the browser mashup maker: cloud stem separations, WAV export, longer songs.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "9",
-            "priceCurrency": "USD",
-            "category": "subscription"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "90",
-            "priceCurrency": "USD",
-            "category": "subscription"
-          }
-        ]
+        "image": "https://site.example/images/derived/share/booth-hands.9a33c077.1200x630.jpg",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "9",
+          "highPrice": "90",
+          "priceCurrency": "USD",
+          "offerCount": 2,
+          "availability": "https://schema.org/PreOrder",
+          "priceValidUntil": "2027-12-31"
+        }
       },
       {
         "@type": "FAQPage",

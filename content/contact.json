@@ -12,6 +12,11 @@
   ],
   "sections": [
     {
+      "id": "contact-form",
+      "title": "Message the operator",
+      "body": "The form below is the site's direct line to its owner. No account or sign-in is needed: write the message, leave an email address if you want a reply, and send. Messages land in the site's own message store, are read by the owner, and most get a reply within a few days. Nothing you send is added to a mailing list or used for anything except answering you."
+    },
+    {
       "id": "what-to-write-about",
       "title": "What to write about",
       "body": "Tell us when something does not work as described, when you want a feature, or when you have a question about your plan.",
@@ -38,12 +43,22 @@
       "id": "what-we-cannot-help-with",
       "title": "What the site cannot help with",
       "body": "The site cannot clear the rights to a song for you, and cannot advise on whether your mashup is legal to publish: that is between you and the rights holders, as the copyright page explains. It also cannot recover files you did not export before closing the browser tab."
+    },
+    {
+      "id": "reaching-the-operator",
+      "title": "How to reach the operator",
+      "body": "The contact form is the way in: it is read by the person who runs the site, and it is the fastest route to an answer. The site publishes no phone number and no office address — it is a small web tool, not a company with a support desk. Many questions are already answered on the site: what the tool keeps is the job of the [privacy policy](/privacy/), rights to your songs belong on the [copyright page](/copyright/), and what using the site means is set out in the [terms](/terms/)."
+    },
+    {
+      "id": "what-happens-to-your-message",
+      "title": "What happens to your message",
+      "body": "Your message is kept in the site's own message store so it can be answered: what you wrote, plus the email address if you chose to give one, and nothing else. It is not shared, not published and not used for marketing. Say the word and it is deleted — a request through this same form is enough, exactly as the [privacy policy](/privacy/) describes."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact Mashup Maker Online Free",
+    "headline": "Contact",
     "author": {
       "@type": "Organization",
       "name": "Mashup Maker Online Free"

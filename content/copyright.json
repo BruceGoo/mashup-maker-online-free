@@ -20,6 +20,16 @@
       "id": "dmca",
       "title": "Filing a DMCA notice",
       "body": "The site does not host or publish user uploads or exports, so there is normally nothing here to take down. If you believe otherwise (that content made with or from your recordings appears on this site) send a notice through the contact form with the work you own, the material you believe infringes it, where it appears, your contact details, and a statement made in good faith, and it will be handled as a DMCA notice. False claims carry liability under the DMCA's own terms."
+    },
+    {
+      "id": "stance",
+      "title": "The site's copyright stance",
+      "body": "This site stores no music, publishes no mashups and hosts no audio from visitors. A mix is made entirely on the visitor's own device: the two songs come in from the visitor's computer, and the finished file goes out to the same computer, so nothing a visitor mixes is ever on a server here. The site claims no ownership of what a visitor makes and takes none."
+    },
+    {
+      "id": "for-rights-holders",
+      "title": "What that means for rights holders",
+      "body": "Because the tool never holds or distributes recordings, there is no library of works here to license, search or take down, and no catalogue of user uploads to police. If you believe material connected to your recordings appears on this site anyway, the DMCA route above is the way to raise it, and it is handled as such."
     }
   ],
   "schema": {

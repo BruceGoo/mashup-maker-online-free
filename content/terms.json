@@ -30,6 +30,21 @@
       "id": "liability",
       "title": "Liability",
       "body": "The site is provided as it is, with no promise that every file will mix cleanly or that a result will sound the way you hoped. To the fullest extent the law allows, the owner is not liable for losses that come from using or being unable to use the site. This site is independent and is not affiliated with, endorsed by, or connected to any record label, artist or music platform it may be used with."
+    },
+    {
+      "id": "service",
+      "title": "What the service is",
+      "body": "Mashup Maker Online Free mixes two audio files you choose into one track, in your browser, free and without an account. A paid plan (cloud stem separation, WAV export, longer songs) is planned; until it is switched on, nothing on the site takes a payment and no plan is billed, so there is no subscription to cancel in the meantime."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms live on this page, and the page is always the current version. When they change, the change takes effect when it is published here, and continuing to use the site after that means you accept it. Files you already exported stay on your own device; a later change to these terms does not reach them."
+    },
+    {
+      "id": "availability",
+      "title": "Availability",
+      "body": "The site is offered as it is, when it is up. Mixing runs on your own device, so a pause on the server side does not touch a mix that is already running in your browser: once your two files are loaded, the job finishes even if the site goes down before it is done. There is no promised uptime."
     }
   ],
   "schema": {

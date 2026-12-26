@@ -30,6 +30,21 @@
       "id": "your-files",
       "title": "Your Files",
       "body": "On the free tier your audio never leaves the browser. The paid stem-separation step is the only one that sends a file anywhere: the file is passed to the site's server and from there to the cloud separation service for the processing run only, and it is deleted as soon as the job finishes, the server keeps no audio library. Mixing that runs on your device sends nothing at all. The site records only an anonymous summary of each job (its length, format and whether it succeeded), never a file's contents or name."
+    },
+    {
+      "id": "not-collected",
+      "title": "What the site does not collect",
+      "body": "Free mixing needs no account and no sign-in, and the site never asks for a name or an address to let you mix. Your songs and your finished MP3 never leave your browser on the free path, so there is no server copy of them to leak, sell or hand over. The tool also keeps no audio in any browser storage: the only thing it stores locally is a short-lived session id, in sessionStorage, that keeps anonymous usage counts from counting one visit twice, and it disappears when you close the tab."
+    },
+    {
+      "id": "usage-events",
+      "title": "Anonymous usage events",
+      "body": "The site records a small, anonymous event for each job the tool runs — for example that a mix was started, that an MP3 was exported, and whether it succeeded. An event carries no file contents, no file names and nothing that identifies you; the events exist so the owner can see which steps of the tool work and which fail. The visit id that groups events lives in sessionStorage only and is gone when the tab closes."
+    },
+    {
+      "id": "deletion-requests",
+      "title": "Asking for a deletion",
+      "body": "Everything the site holds that can be tied to you comes from a message you sent: the message text and the email address you chose to give. Send a deletion request through the [contact form](/contact/) — a plain \"delete my message\" is enough, and no proof of identity is demanded — and the message is removed from the site's message store."
     }
   ],
   "schema": {

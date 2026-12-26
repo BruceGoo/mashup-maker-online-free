@@ -3,6 +3,68 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { renderCopy } from "../../lib/copy";
 import type { NativeRouteProps } from "./registry";
 
+// A wall of prose reads less: these renderers keep every word of the frozen
+// copy but give it a structure a visitor can scan — a long item-less body
+// becomes a lead sentence, a list and a closing line; the worked example
+// becomes Input / steps / Output.
+function sentencesOf(body: string): string[] {
+  return body.split(/(?<=[.!?])\s+(?=["A-Z])/).map((sentence) => sentence.trim()).filter(Boolean);
+}
+
+function StructuredBody({ body }: { body: string }) {
+  const words = body.split(/\s+/).length;
+  const parts = sentencesOf(body);
+  if (words < 100 || parts.length < 4) {
+    return <p className="section-body">{renderCopy(body)}</p>;
+  }
+  const closing = parts[parts.length - 1];
+  const middle = parts.slice(1, -1);
+  return (
+    <>
+      <p className="section-body">{renderCopy(parts[0])}</p>
+      <ul className="scan-list">
+        {middle.map((sentence, i) => (
+          <li key={i}>{renderCopy(sentence)}</li>
+        ))}
+      </ul>
+      <p className="section-body">{renderCopy(closing)}</p>
+    </>
+  );
+}
+
+function WorkedExampleSteps({ body }: { body: string }) {
+  const stepsAt = body.indexOf(" Load ");
+  const outputAt = body.indexOf("Output:");
+  if (stepsAt < 0 || outputAt < 0 || stepsAt > outputAt) {
+    return <p>{renderCopy(body)}</p>;
+  }
+  const input = body.slice(0, stepsAt).trim();
+  const middle = body.slice(stepsAt, outputAt).trim().replace(/\.$/, "");
+  const output = body.slice(outputAt).trim();
+  const steps = middle
+    .split(/,\s+/)
+    .map((step) => step.replace(/^and\s+/, ""))
+    .map((step) => (step.endsWith(".") ? step : `${step}.`))
+    .map((step) => step.charAt(0).toUpperCase() + step.slice(1));
+  return (
+    <>
+      <p className="we-line">
+        <strong>{input.slice(0, input.indexOf(":") + 1)}</strong>{" "}
+        {renderCopy(input.slice(input.indexOf(":") + 1).trim())}
+      </p>
+      <ol className="we-steps">
+        {steps.map((step, i) => (
+          <li key={i}>{renderCopy(step)}</li>
+        ))}
+      </ol>
+      <p className="we-line">
+        <strong>{output.slice(0, output.indexOf(":") + 1)}</strong>{" "}
+        {renderCopy(output.slice(output.indexOf(":") + 1).trim())}
+      </p>
+    </>
+  );
+}
+
 // The mashup-copyright guide: a content page in the same family as
 // /how-to-make-a-mashup-of-two-songs/ — same header, footer, hero, section
 // and plan-card classes — with the copy agent's frozen words rendered as
@@ -60,13 +122,17 @@ export default function MashupCopyrightPage({ route, content, config }: NativeRo
               </div>
             ) : (
               <>
-                {section.body ? <p className="section-body">{renderCopy(section.body)}</p> : null}
+                {section.body ? <StructuredBody body={section.body} /> : null}
                 {section.items?.length ? (
                   <div className="two-col">
                     {section.items.map((item) => (
                       <div className="plan" key={item.title}>
                         <h3>{item.title}</h3>
-                        <p>{renderCopy(item.body)}</p>
+                        {item.body.startsWith("Input:") ? (
+                          <WorkedExampleSteps body={item.body} />
+                        ) : (
+                          <p>{renderCopy(item.body)}</p>
+                        )}
                       </div>
                     ))}
                   </div>

@@ -44,6 +44,8 @@ export type UiStrings = {
   exampleVia: string;
   exampleLoading: string;
   exampleFail: string;
+  exampleIdle: string;
+  exampleDone: string;
   startOver: string;
   errors: {
     needA: string;
@@ -125,6 +127,8 @@ const en: UiStrings = {
   exampleVia: "via Jamendo",
   exampleLoading: "Loading the example songs…",
   exampleFail: "The example songs could not load — check your connection and try again.",
+  exampleIdle: "Press the sample: two free-licence songs load into the decks above and mix there — the sample's tempo, key and length show here.",
+  exampleDone: "Sample mixed: {bpm} BPM · {key} · {time} — play and download it in the tool above.",
   startOver: "Start over",
   errors: {
     needA: "Choose Song A first — that deck is still empty.",

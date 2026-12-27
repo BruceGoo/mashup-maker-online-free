@@ -240,9 +240,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
         <section className="container section section-half closing-section">
           {primaryCta ? (
-            <p className="closing">
-              <a className="closing-link" href="#tool">{primaryCta.label}</a>
-            </p>
+            <div>
+              <p className="closing-line">{s.closingLine}</p>
+              <p className="closing">
+                <a className="closing-link" href="#tool">{primaryCta.label}</a>
+              </p>
+            </div>
           ) : null}
         </section>
       </main>

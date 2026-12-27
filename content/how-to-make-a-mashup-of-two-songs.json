@@ -47,6 +47,11 @@
       "body": "[Beat matching](https://en.wikipedia.org/wiki/Beatmatching) and pitch shift carry this step. Beat matching nudges the tempos together so the drum hits land at the same time; pitch shift moves one song into the other's key without you hearing it strain, the same [harmonic mixing](https://mixedinkey.com/harmonic-mixing-guide/) rule DJs follow. In practice: turn both on, listen to the first eight bars, and the two songs should already sound like one track instead of two playing side by side."
     },
     {
+      "id": "picking-pair",
+      "title": "Stuck picking which two songs to mash up?",
+      "body": "Start from two tracks that already share a tempo range or sit in related keys, and Step 3 has very little stretching or shifting left to do. Contrast works in your favour, too: a vocal-led song laid over an instrumental one gives each half of the mashup its own space to live in. Two songs that both lean hard on lead vocals fight for the same vocal space, and no amount of blending separates them cleanly. For tested pairings and what makes them work, see our [list of songs to mashup together](/songs-to-mashup-together/)."
+    },
+    {
       "id": "step-4-blend",
       "title": "Step 4: Blend song one into song two",
       "body": "Now the creative part. The mix slider sets how much of each song you hear, and the offset slider decides where song two comes in relative to song one, drop it so the chorus of song two lands on the chorus of song one, or stagger them for a call-and-response feel. Finish with the crossfade to carry the listener smoothly from song one into song two instead of switching hard between them.",

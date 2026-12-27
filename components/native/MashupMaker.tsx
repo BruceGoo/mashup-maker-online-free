@@ -564,7 +564,6 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
       className="tool"
       noValidate
       data-tool
-      data-product-demo="public-sample"
       data-state={state === "success" && !downloadUrl ? "encoding" : state}
       data-capability="mashup-maker"
       data-operation="tool-spec"
@@ -762,7 +761,7 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
           </aside>
         ) : null}
         {state === "success" && result ? (
-          <div className="result" data-demo-result>
+          <div className="result">
             <dl className="readouts">
               <div className="readout">
                 <dt>{s.tempoLabel}</dt>
@@ -829,6 +828,9 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
         ) : null}
       </div>
 
+    </form>
+
+    <div className="sample-area" data-product-demo="public-sample">
       <div className="example-row">
         <button
           type="button"
@@ -841,22 +843,29 @@ export default function MashupMaker({ s }: { s: UiStrings }) {
           {example === "loading" ? s.exampleLoading : s.exampleLabel}
         </button>
       </div>
-    </form>
-      <p className="example-credit" data-shipsite-example-credit>
+      <p className="example-result" data-demo-result role="status">
         {example === "error" ? (
           <span className="example-fail">{s.exampleFail}</span>
+        ) : example === "done" && result ? (
+          formatMessage(s.exampleDone, {
+            bpm: Math.round(result.bpm),
+            key: result.keyLabel,
+            time: formatTime(result.duration),
+          })
         ) : (
-          <>
-            <a href="https://www.jamendo.com/track/20237" target="_blank" rel="noopener noreferrer">{s.exampleLinkA}</a>
-            {" · "}
-            <a href="https://www.jamendo.com/track/785434" target="_blank" rel="noopener noreferrer">{s.exampleLinkB}</a>
-            {" · "}
-            <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{s.exampleLicence}</a>
-            {" · "}
-            {s.exampleVia}
-          </>
+          s.exampleIdle
         )}
       </p>
+      <p className="example-credit" data-shipsite-example-credit>
+        <a href="https://www.jamendo.com/track/20237" target="_blank" rel="noopener noreferrer">{s.exampleLinkA}</a>
+        {" · "}
+        <a href="https://www.jamendo.com/track/785434" target="_blank" rel="noopener noreferrer">{s.exampleLinkB}</a>
+        {" · "}
+        <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">{s.exampleLicence}</a>
+        {" · "}
+        {s.exampleVia}
+      </p>
+    </div>
     </>
   );
 }
